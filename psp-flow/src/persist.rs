@@ -1,8 +1,9 @@
 //! Typed persistence structures for the PSP flow.
 //!
 //! This module provides:
-//! - `FlowContext`: Cross-segment locals (e.g., is_high_value)
 //! - `FlowEvent`: Categorized events (source, target, method)
+//!
+//! FlowContext is generated from the DSL and re-exported here.
 //!
 //! Message classification (re-exported from driver-framework):
 //! - Source/Target: User | ThisSystem | ExternalSystem
@@ -14,31 +15,8 @@ use serde::{Deserialize, Serialize};
 // Re-export classification types from driver-framework for consistent usage
 pub use driver_framework::{Actor, MessageRecord, MessageStatus, Method};
 
-// ============================================================================
-// Flow Context (cross-segment locals)
-// ============================================================================
-
-/// Cross-segment local variables for the PSP flow.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct FlowContext {
-    /// High-value transaction flag.
-    /// Set in Authenticated segment when `amount > HIGH_VALUE_THRESHOLD`.
-    #[serde(default)]
-    pub is_high_value: bool,
-}
-
-impl FlowContext {
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    pub fn with_high_value(is_high_value: bool) -> Self {
-        Self { is_high_value }
-    }
-}
-
-/// Threshold for high-value transactions (in smallest currency unit).
-pub const HIGH_VALUE_THRESHOLD: u64 = 100_000;
+// Re-export FlowContext (now generated in machine.rs)
+pub use crate::FlowContext;
 
 // ============================================================================
 // Flow Event (top-level categorized enum)

@@ -9,6 +9,10 @@ pub struct Initiated { pub payer: PayerId }
 
 #[derive(Clone, Copy)]
 #[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
+pub struct Validated { pub payer: PayerId, pub intent: ValidIntent }
+
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
 pub struct Authenticated { pub payer: PayerId, pub intent: ValidIntent, pub mpin: Mpin }
 
 #[derive(Clone, Copy)]
@@ -66,8 +70,17 @@ impl Txn<Initiated> {
     pub fn abandon(self) -> Txn<Abandoned> {
         Txn { id: self.id, data: Abandoned { payer: self.data.payer } }
     }
-    pub fn authenticate(self, intent: ValidIntent, mpin: Mpin) -> Txn<Authenticated> {
-        Txn { id: self.id, data: Authenticated { payer: self.data.payer, intent, mpin } }
+    pub fn validate(self, intent: ValidIntent) -> Txn<Validated> {
+        Txn { id: self.id, data: Validated { payer: self.data.payer, intent } }
+    }
+}
+
+impl Txn<Validated> {
+    pub fn abandon(self) -> Txn<Abandoned> {
+        Txn { id: self.id, data: Abandoned { payer: self.data.payer } }
+    }
+    pub fn authenticate(self, mpin: Mpin) -> Txn<Authenticated> {
+        Txn { id: self.id, data: Authenticated { payer: self.data.payer, intent: self.data.intent, mpin } }
     }
 }
 

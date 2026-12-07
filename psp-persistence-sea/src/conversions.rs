@@ -93,6 +93,11 @@ pub fn entity_to_model(id: TxnId, entity: &EntitySnapshot) -> upi_txn::ActiveMod
         EntitySnapshot::Initiated(e) => {
             model.payer = Set(e.payer.0 as i64);
         }
+        EntitySnapshot::Validated(e) => {
+            model.payer = Set(e.payer.0 as i64);
+            model.payee = Set(Some(e.intent.payee.0 as i64));
+            model.amount = Set(Some(e.intent.amount.0 as i64));
+        }
         EntitySnapshot::Authenticated(e) => {
             model.payer = Set(e.payer.0 as i64);
             model.payee = Set(Some(e.intent.payee.0 as i64));
@@ -154,6 +159,24 @@ pub fn model_to_entity(model: &upi_txn::Model) -> Result<EntitySnapshot, Convers
         "Uninitialized" => Ok(EntitySnapshot::Uninitialized(UninitializedEntity { id })),
 
         "Initiated" => Ok(EntitySnapshot::Initiated(InitiatedEntity { id, payer })),
+
+        "Validated" => {
+            let payee = Vpa(
+                model
+                    .payee
+                    .ok_or(ConversionError::MissingField("payee"))? as u64,
+            );
+            let amount = Amount(
+                model
+                    .amount
+                    .ok_or(ConversionError::MissingField("amount"))? as u64,
+            );
+            Ok(EntitySnapshot::Validated(ValidatedEntity {
+                id,
+                payer,
+                intent: ValidIntent { payee, amount },
+            }))
+        }
 
         "Authenticated" => {
             let payee = Vpa(

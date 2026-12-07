@@ -31,7 +31,7 @@ macro_rules! wait_point {
 wait_point!(AtInit                 { id: TxnId });
 wait_point!(AtGetPaymentIntent     { txn: Txn<Initiated> });
 wait_point!(AtShowError            { txn: Txn<Initiated>, reason: Reason });
-wait_point!(AtCollectMpin          { txn: Txn<Initiated>, intent: ValidIntent });
+wait_point!(AtCollectMpin          { txn: Txn<Validated> });
 // High-value verification wait points
 wait_point!(AtAwaitOtp             { txn: Txn<Authenticated>, req: PayRequest });
 wait_point!(AtAwaitApproval        { txn: Txn<Authenticated>, req: PayRequest });
@@ -116,7 +116,7 @@ impl WaitPoint<PayerPay, Txn<Terminal>, FlowConfig> for AtGetPaymentIntent {
     fn resume(self, raw: <GetPaymentIntent as Event>::Response, _cfg: &FlowConfig) -> Next {
         match validate_pay_intent(self.txn.data.payer, raw) {
             Err(reason) => Next::Wait(PayerPay::AtShowError(AtShowError { txn: self.txn, reason })),
-            Ok(intent) => Next::Wait(PayerPay::AtCollectMpin(AtCollectMpin { txn: self.txn, intent })),
+            Ok(intent) => Next::Wait(PayerPay::AtCollectMpin(AtCollectMpin { txn: self.txn.validate(intent) })),
         }
     }}
 
@@ -134,10 +134,10 @@ impl WaitPoint<PayerPay, Txn<Terminal>, FlowConfig> for AtShowError {
 impl WaitPoint<PayerPay, Txn<Terminal>, FlowConfig> for AtCollectMpin {
     type Event = CollectMpin;
     fn event(&self) -> CollectMpin {
-        CollectMpin { payer: self.txn.data.payer, intent: self.intent }
+        CollectMpin { payer: self.txn.data.payer, intent: self.txn.data.intent }
     }
     fn resume(self, mpin: <CollectMpin as Event>::Response, cfg: &FlowConfig) -> Next {
-        let txn = self.txn.authenticate(self.intent, mpin);
+        let txn = self.txn.authenticate(mpin);
         let req = txn.build_req_pay();
         let is_high_value = req.amount.0 > HIGH_VALUE_THRESHOLD;
 

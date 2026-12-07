@@ -12,6 +12,7 @@ set_option linter.unusedVariables false
 set_option linter.style.whitespace false
 set_option linter.style.setOption false
 set_option linter.style.longLine false
+-- set_option linter.internalConstructors false -- Not supported
 
 /- You can set the `maxHeartbeats` value with the `-max-heartbeats` CLI option -/
 set_option maxHeartbeats 1000000
@@ -24,228 +25,261 @@ noncomputable section
 
 namespace psp_flow
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Initiated}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 6:9-6:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Initiated}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 6:9-6:14
     Visibility: public -/
-def entity.Initiated.Insts.CoreCloneClone.clone
-  (self : entity.Initiated) : Result entity.Initiated := do
+def generated.entity.Initiated.Insts.CoreCloneClone.clone
+  (self : generated.entity.Initiated) : Result generated.entity.Initiated := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Initiated}]
-    Source: 'psp-flow/src/entity.rs', lines 6:9-6:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Initiated}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 6:9-6:14 -/
 @[reducible]
-def entity.Initiated.Insts.CoreCloneClone : core.clone.Clone entity.Initiated
-  := {
-  clone := entity.Initiated.Insts.CoreCloneClone.clone
+def generated.entity.Initiated.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Initiated := {
+  clone := generated.entity.Initiated.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Initiated}]
-    Source: 'psp-flow/src/entity.rs', lines 6:16-6:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Initiated}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 6:16-6:20 -/
 @[reducible]
-def entity.Initiated.Insts.CoreMarkerCopy : core.marker.Copy entity.Initiated
-  := {
-  cloneInst := entity.Initiated.Insts.CoreCloneClone
+def generated.entity.Initiated.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Initiated := {
+  cloneInst := generated.entity.Initiated.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Authenticated}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 10:9-10:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Validated}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 12:9-12:14
     Visibility: public -/
-def entity.Authenticated.Insts.CoreCloneClone.clone
-  (self : entity.Authenticated) : Result entity.Authenticated := do
+def generated.entity.Validated.Insts.CoreCloneClone.clone
+  (self : generated.entity.Validated) : Result generated.entity.Validated := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Authenticated}]
-    Source: 'psp-flow/src/entity.rs', lines 10:9-10:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Validated}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 12:9-12:14 -/
 @[reducible]
-def entity.Authenticated.Insts.CoreCloneClone : core.clone.Clone
-  entity.Authenticated := {
-  clone := entity.Authenticated.Insts.CoreCloneClone.clone
+def generated.entity.Validated.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Validated := {
+  clone := generated.entity.Validated.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Authenticated}]
-    Source: 'psp-flow/src/entity.rs', lines 10:16-10:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Validated}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 12:16-12:20 -/
 @[reducible]
-def entity.Authenticated.Insts.CoreMarkerCopy : core.marker.Copy
-  entity.Authenticated := {
-  cloneInst := entity.Authenticated.Insts.CoreCloneClone
+def generated.entity.Validated.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Validated := {
+  cloneInst := generated.entity.Validated.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Submitted}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 14:9-14:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Authenticated}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 19:9-19:14
     Visibility: public -/
-def entity.Submitted.Insts.CoreCloneClone.clone
-  (self : entity.Submitted) : Result entity.Submitted := do
+def generated.entity.Authenticated.Insts.CoreCloneClone.clone
+  (self : generated.entity.Authenticated) :
+  Result generated.entity.Authenticated
+  := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Submitted}]
-    Source: 'psp-flow/src/entity.rs', lines 14:9-14:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Authenticated}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 19:9-19:14 -/
 @[reducible]
-def entity.Submitted.Insts.CoreCloneClone : core.clone.Clone entity.Submitted
-  := {
-  clone := entity.Submitted.Insts.CoreCloneClone.clone
+def generated.entity.Authenticated.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Authenticated := {
+  clone := generated.entity.Authenticated.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Submitted}]
-    Source: 'psp-flow/src/entity.rs', lines 14:16-14:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Authenticated}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 19:16-19:20 -/
 @[reducible]
-def entity.Submitted.Insts.CoreMarkerCopy : core.marker.Copy entity.Submitted
-  := {
-  cloneInst := entity.Submitted.Insts.CoreCloneClone
+def generated.entity.Authenticated.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Authenticated := {
+  cloneInst := generated.entity.Authenticated.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Deemed}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 18:9-18:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Submitted}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 27:9-27:14
     Visibility: public -/
-def entity.Deemed.Insts.CoreCloneClone.clone
-  (self : entity.Deemed) : Result entity.Deemed := do
+def generated.entity.Submitted.Insts.CoreCloneClone.clone
+  (self : generated.entity.Submitted) : Result generated.entity.Submitted := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Deemed}]
-    Source: 'psp-flow/src/entity.rs', lines 18:9-18:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Submitted}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 27:9-27:14 -/
 @[reducible]
-def entity.Deemed.Insts.CoreCloneClone : core.clone.Clone entity.Deemed := {
-  clone := entity.Deemed.Insts.CoreCloneClone.clone
+def generated.entity.Submitted.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Submitted := {
+  clone := generated.entity.Submitted.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Deemed}]
-    Source: 'psp-flow/src/entity.rs', lines 18:16-18:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Submitted}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 27:16-27:20 -/
 @[reducible]
-def entity.Deemed.Insts.CoreMarkerCopy : core.marker.Copy entity.Deemed := {
-  cloneInst := entity.Deemed.Insts.CoreCloneClone
+def generated.entity.Submitted.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Submitted := {
+  cloneInst := generated.entity.Submitted.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::ReversalPending}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 22:9-22:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Deemed}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 33:9-33:14
     Visibility: public -/
-def entity.ReversalPending.Insts.CoreCloneClone.clone
-  (self : entity.ReversalPending) : Result entity.ReversalPending := do
+def generated.entity.Deemed.Insts.CoreCloneClone.clone
+  (self : generated.entity.Deemed) : Result generated.entity.Deemed := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::ReversalPending}]
-    Source: 'psp-flow/src/entity.rs', lines 22:9-22:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Deemed}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 33:9-33:14 -/
 @[reducible]
-def entity.ReversalPending.Insts.CoreCloneClone : core.clone.Clone
-  entity.ReversalPending := {
-  clone := entity.ReversalPending.Insts.CoreCloneClone.clone
+def generated.entity.Deemed.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Deemed := {
+  clone := generated.entity.Deemed.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::ReversalPending}]
-    Source: 'psp-flow/src/entity.rs', lines 22:16-22:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Deemed}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 33:16-33:20 -/
 @[reducible]
-def entity.ReversalPending.Insts.CoreMarkerCopy : core.marker.Copy
-  entity.ReversalPending := {
-  cloneInst := entity.ReversalPending.Insts.CoreCloneClone
+def generated.entity.Deemed.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Deemed := {
+  cloneInst := generated.entity.Deemed.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Success}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 26:9-26:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::ReversalPending}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 39:9-39:14
     Visibility: public -/
-def entity.Success.Insts.CoreCloneClone.clone
-  (self : entity.Success) : Result entity.Success := do
+def generated.entity.ReversalPending.Insts.CoreCloneClone.clone
+  (self : generated.entity.ReversalPending) :
+  Result generated.entity.ReversalPending
+  := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Success}]
-    Source: 'psp-flow/src/entity.rs', lines 26:9-26:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::ReversalPending}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 39:9-39:14 -/
 @[reducible]
-def entity.Success.Insts.CoreCloneClone : core.clone.Clone entity.Success := {
-  clone := entity.Success.Insts.CoreCloneClone.clone
+def generated.entity.ReversalPending.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.ReversalPending := {
+  clone := generated.entity.ReversalPending.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Success}]
-    Source: 'psp-flow/src/entity.rs', lines 26:16-26:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::ReversalPending}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 39:16-39:20 -/
 @[reducible]
-def entity.Success.Insts.CoreMarkerCopy : core.marker.Copy entity.Success := {
-  cloneInst := entity.Success.Insts.CoreCloneClone
+def generated.entity.ReversalPending.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.ReversalPending := {
+  cloneInst := generated.entity.ReversalPending.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Failed}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 30:9-30:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Success}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 45:9-45:14
     Visibility: public -/
-def entity.Failed.Insts.CoreCloneClone.clone
-  (self : entity.Failed) : Result entity.Failed := do
+def generated.entity.Success.Insts.CoreCloneClone.clone
+  (self : generated.entity.Success) : Result generated.entity.Success := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Failed}]
-    Source: 'psp-flow/src/entity.rs', lines 30:9-30:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Success}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 45:9-45:14 -/
 @[reducible]
-def entity.Failed.Insts.CoreCloneClone : core.clone.Clone entity.Failed := {
-  clone := entity.Failed.Insts.CoreCloneClone.clone
+def generated.entity.Success.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Success := {
+  clone := generated.entity.Success.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Failed}]
-    Source: 'psp-flow/src/entity.rs', lines 30:16-30:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Success}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 45:16-45:20 -/
 @[reducible]
-def entity.Failed.Insts.CoreMarkerCopy : core.marker.Copy entity.Failed := {
-  cloneInst := entity.Failed.Insts.CoreCloneClone
+def generated.entity.Success.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Success := {
+  cloneInst := generated.entity.Success.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Reversed}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 34:9-34:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Failed}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 53:9-53:14
     Visibility: public -/
-def entity.Reversed.Insts.CoreCloneClone.clone
-  (self : entity.Reversed) : Result entity.Reversed := do
+def generated.entity.Failed.Insts.CoreCloneClone.clone
+  (self : generated.entity.Failed) : Result generated.entity.Failed := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Reversed}]
-    Source: 'psp-flow/src/entity.rs', lines 34:9-34:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Failed}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 53:9-53:14 -/
 @[reducible]
-def entity.Reversed.Insts.CoreCloneClone : core.clone.Clone entity.Reversed
-  := {
-  clone := entity.Reversed.Insts.CoreCloneClone.clone
+def generated.entity.Failed.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Failed := {
+  clone := generated.entity.Failed.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Reversed}]
-    Source: 'psp-flow/src/entity.rs', lines 34:16-34:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Failed}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 53:16-53:20 -/
 @[reducible]
-def entity.Reversed.Insts.CoreMarkerCopy : core.marker.Copy entity.Reversed
-  := {
-  cloneInst := entity.Reversed.Insts.CoreCloneClone
+def generated.entity.Failed.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Failed := {
+  cloneInst := generated.entity.Failed.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Abandoned}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 38:9-38:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Reversed}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 60:9-60:14
     Visibility: public -/
-def entity.Abandoned.Insts.CoreCloneClone.clone
-  (self : entity.Abandoned) : Result entity.Abandoned := do
+def generated.entity.Reversed.Insts.CoreCloneClone.clone
+  (self : generated.entity.Reversed) : Result generated.entity.Reversed := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Abandoned}]
-    Source: 'psp-flow/src/entity.rs', lines 38:9-38:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Reversed}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 60:9-60:14 -/
 @[reducible]
-def entity.Abandoned.Insts.CoreCloneClone : core.clone.Clone entity.Abandoned
-  := {
-  clone := entity.Abandoned.Insts.CoreCloneClone.clone
+def generated.entity.Reversed.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Reversed := {
+  clone := generated.entity.Reversed.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Abandoned}]
-    Source: 'psp-flow/src/entity.rs', lines 38:16-38:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Reversed}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 60:16-60:20 -/
 @[reducible]
-def entity.Abandoned.Insts.CoreMarkerCopy : core.marker.Copy entity.Abandoned
-  := {
-  cloneInst := entity.Abandoned.Insts.CoreCloneClone
+def generated.entity.Reversed.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Reversed := {
+  cloneInst := generated.entity.Reversed.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Terminal}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 43:9-43:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Abandoned}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 66:9-66:14
     Visibility: public -/
-def entity.Terminal.Insts.CoreCloneClone.clone
-  (self : entity.Terminal) : Result entity.Terminal := do
+def generated.entity.Abandoned.Insts.CoreCloneClone.clone
+  (self : generated.entity.Abandoned) : Result generated.entity.Abandoned := do
   ok self
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Terminal}]
-    Source: 'psp-flow/src/entity.rs', lines 43:9-43:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Abandoned}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 66:9-66:14 -/
 @[reducible]
-def entity.Terminal.Insts.CoreCloneClone : core.clone.Clone entity.Terminal
-  := {
-  clone := entity.Terminal.Insts.CoreCloneClone.clone
+def generated.entity.Abandoned.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Abandoned := {
+  clone := generated.entity.Abandoned.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Terminal}]
-    Source: 'psp-flow/src/entity.rs', lines 43:16-43:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Abandoned}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 66:16-66:20 -/
 @[reducible]
-def entity.Terminal.Insts.CoreMarkerCopy : core.marker.Copy entity.Terminal
-  := {
-  cloneInst := entity.Terminal.Insts.CoreCloneClone
+def generated.entity.Abandoned.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Abandoned := {
+  cloneInst := generated.entity.Abandoned.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Terminal}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 73:9-73:14
+    Visibility: public -/
+def generated.entity.Terminal.Insts.CoreCloneClone.clone
+  (self : generated.entity.Terminal) : Result generated.entity.Terminal := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Terminal}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 73:9-73:14 -/
+@[reducible]
+def generated.entity.Terminal.Insts.CoreCloneClone : core.clone.Clone
+  generated.entity.Terminal := {
+  clone := generated.entity.Terminal.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Terminal}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 73:16-73:20 -/
+@[reducible]
+def generated.entity.Terminal.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.entity.Terminal := {
+  cloneInst := generated.entity.Terminal.Insts.CoreCloneClone
 }
 
 /-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::TxnId}::clone]:
@@ -255,67 +289,174 @@ def values.TxnId.Insts.CoreCloneClone.clone
   (self : values.TxnId) : Result values.TxnId := do
   ok self
 
-/-- [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Txn<S>}::clone]:
-    Source: 'psp-flow/src/entity.rs', lines 55:9-55:14
+/-- [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Txn<S>}::clone]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 83:9-83:14
     Visibility: public -/
-def entity.Txn.Insts.CoreCloneClone.clone
-  {S : Type _} (corecloneCloneInst : core.clone.Clone S) (self : entity.Txn S)
-  :
-  Result (entity.Txn S)
+def generated.entity.Txn.Insts.CoreCloneClone.clone
+  {S : Type _} (corecloneCloneInst : core.clone.Clone S)
+  (self : generated.entity.Txn S) :
+  Result (generated.entity.Txn S)
   := do
   let ti ← values.TxnId.Insts.CoreCloneClone.clone self.id
   let t ← corecloneCloneInst.clone self.data
   ok { id := ti, data := t }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::clone::Clone for psp_flow::entity::Txn<S>}]
-    Source: 'psp-flow/src/entity.rs', lines 55:9-55:14 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::clone::Clone for psp_flow::generated::entity::Txn<S>}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 83:9-83:14 -/
 @[reducible]
-def entity.Txn.Insts.CoreCloneClone {S : Type _} (corecloneCloneInst :
-  core.clone.Clone S) : core.clone.Clone (entity.Txn S) := {
-  clone := entity.Txn.Insts.CoreCloneClone.clone corecloneCloneInst
+def generated.entity.Txn.Insts.CoreCloneClone {S : Type _} (corecloneCloneInst
+  : core.clone.Clone S) : core.clone.Clone (generated.entity.Txn S) := {
+  clone := generated.entity.Txn.Insts.CoreCloneClone.clone corecloneCloneInst
 }
 
-/-- Trait implementation: [psp_flow::entity::{impl core::marker::Copy for psp_flow::entity::Txn<S>}]
-    Source: 'psp-flow/src/entity.rs', lines 55:16-55:20 -/
+/-- Trait implementation: [psp_flow::generated::entity::{impl core::marker::Copy for psp_flow::generated::entity::Txn<S>}]
+    Source: 'psp-flow/src/generated/entity.rs', lines 83:16-83:20 -/
 @[reducible]
-def entity.Txn.Insts.CoreMarkerCopy {S : Type _} (coremarkerCopyInst :
-  core.marker.Copy S) : core.marker.Copy (entity.Txn S) := {
-  cloneInst := entity.Txn.Insts.CoreCloneClone coremarkerCopyInst.cloneInst
+def generated.entity.Txn.Insts.CoreMarkerCopy {S : Type _} (coremarkerCopyInst
+  : core.marker.Copy S) : core.marker.Copy (generated.entity.Txn S) := {
+  cloneInst := generated.entity.Txn.Insts.CoreCloneClone
+    coremarkerCopyInst.cloneInst
 }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Initiated>}::new]:
-    Source: 'psp-flow/src/entity.rs', lines 63:4-65:5
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Initiated>}::new]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 91:4-96:5
     Visibility: public -/
-def entity.TxnInitiated.new
+def generated.entity.TxnInitiated.new
   (id : values.TxnId) (payer : values.PayerId) :
-  Result (entity.Txn entity.Initiated)
+  Result (generated.entity.Txn generated.entity.Initiated)
   := do
   ok { id, data := { payer } }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Initiated>}::abandon]:
-    Source: 'psp-flow/src/entity.rs', lines 66:4-68:5
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Authenticated>}::submit]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 99:4-104:5
     Visibility: public -/
-def entity.TxnInitiated.abandon
-  (self : entity.Txn entity.Initiated) :
-  Result (entity.Txn entity.Abandoned)
+def generated.entity.TxnAuthenticated.submit
+  (self : generated.entity.Txn generated.entity.Authenticated)
+  (req : values.PayRequest) :
+  Result (generated.entity.Txn generated.entity.Submitted)
+  := do
+  ok { id := self.id, data := { req } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Authenticated>}::reject]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 105:4-110:5
+    Visibility: public -/
+def generated.entity.TxnAuthenticated.reject
+  (self : generated.entity.Txn generated.entity.Authenticated)
+  (req : values.PayRequest) (reason : values.Reason) :
+  Result (generated.entity.Txn generated.entity.Failed)
+  := do
+  ok { id := self.id, data := { req, reason } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Validated>}::authenticate]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 113:4-122:5
+    Visibility: public -/
+def generated.entity.TxnValidated.authenticate
+  (self : generated.entity.Txn generated.entity.Validated) (mpin : values.Mpin)
+  :
+  Result (generated.entity.Txn generated.entity.Authenticated)
+  := do
+  ok
+    {
+      id := self.id,
+      data := { payer := self.data.payer, intent := self.data.intent, mpin }
+    }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Submitted>}::deem]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 125:4-130:5
+    Visibility: public -/
+def generated.entity.TxnSubmitted.deem
+  (self : generated.entity.Txn generated.entity.Submitted) :
+  Result (generated.entity.Txn generated.entity.Deemed)
+  := do
+  ok { id := self.id, data := { req := self.data.req } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Submitted>}::succeed]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 131:4-140:5
+    Visibility: public -/
+def generated.entity.TxnSubmitted.succeed
+  (self : generated.entity.Txn generated.entity.Submitted)
+  (debit_ref : Option values.Ref) (credit_ref : values.Ref) :
+  Result (generated.entity.Txn generated.entity.Success)
+  := do
+  ok { id := self.id, data := { req := self.data.req, debit_ref, credit_ref } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Submitted>}::fail]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 141:4-149:5
+    Visibility: public -/
+def generated.entity.TxnSubmitted.fail
+  (self : generated.entity.Txn generated.entity.Submitted)
+  (reason : values.Reason) :
+  Result (generated.entity.Txn generated.entity.Failed)
+  := do
+  ok { id := self.id, data := { req := self.data.req, reason } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Deemed>}::escalate_reversal]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 152:4-157:5
+    Visibility: public -/
+def generated.entity.TxnDeemed.escalate_reversal
+  (self : generated.entity.Txn generated.entity.Deemed) :
+  Result (generated.entity.Txn generated.entity.ReversalPending)
+  := do
+  ok { id := self.id, data := { req := self.data.req } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Deemed>}::confirm]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 158:4-167:5
+    Visibility: public -/
+def generated.entity.TxnDeemed.confirm
+  (self : generated.entity.Txn generated.entity.Deemed)
+  (credit_ref : values.Ref) :
+  Result (generated.entity.Txn generated.entity.Success)
+  := do
+  ok
+    {
+      id := self.id,
+      data := { req := self.data.req, debit_ref := none, credit_ref }
+    }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Deemed>}::reverse]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 168:4-173:5
+    Visibility: public -/
+def generated.entity.TxnDeemed.reverse
+  (self : generated.entity.Txn generated.entity.Deemed) :
+  Result (generated.entity.Txn generated.entity.Reversed)
+  := do
+  ok { id := self.id, data := { req := self.data.req } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::ReversalPending>}::reversed]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 176:4-181:5
+    Visibility: public -/
+def generated.entity.TxnReversalPending.reversed
+  (self : generated.entity.Txn generated.entity.ReversalPending) :
+  Result (generated.entity.Txn generated.entity.Reversed)
+  := do
+  ok { id := self.id, data := { req := self.data.req } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Initiated>}::validate]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 184:4-192:5
+    Visibility: public -/
+def generated.entity.TxnInitiated.validate
+  (self : generated.entity.Txn generated.entity.Initiated)
+  (intent : values.ValidIntent) :
+  Result (generated.entity.Txn generated.entity.Validated)
+  := do
+  ok { id := self.id, data := { payer := self.data.payer, intent } }
+
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Initiated>}::abandon]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 193:4-200:5
+    Visibility: public -/
+def generated.entity.TxnInitiated.abandon
+  (self : generated.entity.Txn generated.entity.Initiated) :
+  Result (generated.entity.Txn generated.entity.Abandoned)
   := do
   ok { id := self.id, data := { payer := self.data.payer } }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Initiated>}::authenticate]:
-    Source: 'psp-flow/src/entity.rs', lines 69:4-71:5
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Authenticated>}::build_req_pay]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 203:4-210:5
     Visibility: public -/
-def entity.TxnInitiated.authenticate
-  (self : entity.Txn entity.Initiated) (intent : values.ValidIntent)
-  (mpin : values.Mpin) :
-  Result (entity.Txn entity.Authenticated)
+def generated.entity.TxnAuthenticated.build_req_pay
+  (self : generated.entity.Txn generated.entity.Authenticated) :
+  Result values.PayRequest
   := do
-  ok { id := self.id, data := { payer := self.data.payer, intent, mpin } }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Authenticated>}::build_req_pay]:
-    Source: 'psp-flow/src/entity.rs', lines 76:4-83:5
-    Visibility: public -/
-def entity.TxnAuthenticated.build_req_pay
-  (self : entity.Txn entity.Authenticated) : Result values.PayRequest := do
   ok
     {
       payer := self.data.payer,
@@ -324,1265 +465,1104 @@ def entity.TxnAuthenticated.build_req_pay
       mpin := self.data.mpin
     }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Authenticated>}::submit]:
-    Source: 'psp-flow/src/entity.rs', lines 84:4-86:5
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Success>}::terminal]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 213:4-218:5
     Visibility: public -/
-def entity.TxnAuthenticated.submit
-  (self : entity.Txn entity.Authenticated) (req : values.PayRequest) :
-  Result (entity.Txn entity.Submitted)
+def generated.entity.TxnSuccess.terminal
+  (self : generated.entity.Txn generated.entity.Success) :
+  Result (generated.entity.Txn generated.entity.Terminal)
   := do
-  ok { id := self.id, data := { req } }
+  ok { id := self.id, data := (generated.entity.Terminal.Success self.data) }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Authenticated>}::reject]:
-    Source: 'psp-flow/src/entity.rs', lines 87:4-89:5
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Failed>}::terminal]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 221:4-226:5
     Visibility: public -/
-def entity.TxnAuthenticated.reject
-  (self : entity.Txn entity.Authenticated) (req : values.PayRequest)
-  (reason : values.Reason) :
-  Result (entity.Txn entity.Failed)
+def generated.entity.TxnFailed.terminal
+  (self : generated.entity.Txn generated.entity.Failed) :
+  Result (generated.entity.Txn generated.entity.Terminal)
   := do
-  ok { id := self.id, data := { req, reason } }
+  ok { id := self.id, data := (generated.entity.Terminal.Failed self.data) }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Submitted>}::succeed]:
-    Source: 'psp-flow/src/entity.rs', lines 93:4-95:5
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Reversed>}::terminal]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 229:4-234:5
     Visibility: public -/
-def entity.TxnSubmitted.succeed
-  (self : entity.Txn entity.Submitted) (debit_ref : values.Ref)
-  (credit_ref : values.Ref) :
-  Result (entity.Txn entity.Success)
+def generated.entity.TxnReversed.terminal
+  (self : generated.entity.Txn generated.entity.Reversed) :
+  Result (generated.entity.Txn generated.entity.Terminal)
   := do
-  ok
-    {
-      id := self.id,
-      data :=
-        { req := self.data.req, debit_ref := (some debit_ref), credit_ref }
-    }
+  ok { id := self.id, data := (generated.entity.Terminal.Reversed self.data) }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Submitted>}::fail]:
-    Source: 'psp-flow/src/entity.rs', lines 96:4-98:5
+/-- [psp_flow::generated::entity::{psp_flow::generated::entity::Txn<psp_flow::generated::entity::Abandoned>}::terminal]:
+    Source: 'psp-flow/src/generated/entity.rs', lines 237:4-242:5
     Visibility: public -/
-def entity.TxnSubmitted.fail
-  (self : entity.Txn entity.Submitted) (reason : values.Reason) :
-  Result (entity.Txn entity.Failed)
+def generated.entity.TxnAbandoned.terminal
+  (self : generated.entity.Txn generated.entity.Abandoned) :
+  Result (generated.entity.Txn generated.entity.Terminal)
   := do
-  ok { id := self.id, data := { req := self.data.req, reason } }
+  ok { id := self.id, data := (generated.entity.Terminal.Abandoned self.data) }
 
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Submitted>}::deem]:
-    Source: 'psp-flow/src/entity.rs', lines 99:4-101:5
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::GetPaymentIntent}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 9:13-9:18
     Visibility: public -/
-def entity.TxnSubmitted.deem
-  (self : entity.Txn entity.Submitted) :
-  Result (entity.Txn entity.Deemed)
-  := do
-  ok { id := self.id, data := { req := self.data.req } }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Deemed>}::confirm]:
-    Source: 'psp-flow/src/entity.rs', lines 105:4-107:5
-    Visibility: public -/
-def entity.TxnDeemed.confirm
-  (self : entity.Txn entity.Deemed) (credit_ref : values.Ref) :
-  Result (entity.Txn entity.Success)
-  := do
-  ok
-    {
-      id := self.id,
-      data := { req := self.data.req, debit_ref := none, credit_ref }
-    }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Deemed>}::reverse]:
-    Source: 'psp-flow/src/entity.rs', lines 108:4-110:5
-    Visibility: public -/
-def entity.TxnDeemed.reverse
-  (self : entity.Txn entity.Deemed) : Result (entity.Txn entity.Reversed) := do
-  ok { id := self.id, data := { req := self.data.req } }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Deemed>}::escalate_reversal]:
-    Source: 'psp-flow/src/entity.rs', lines 111:4-113:5
-    Visibility: public -/
-def entity.TxnDeemed.escalate_reversal
-  (self : entity.Txn entity.Deemed) :
-  Result (entity.Txn entity.ReversalPending)
-  := do
-  ok { id := self.id, data := { req := self.data.req } }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::ReversalPending>}::reversed]:
-    Source: 'psp-flow/src/entity.rs', lines 117:4-119:5
-    Visibility: public -/
-def entity.TxnReversalPending.reversed
-  (self : entity.Txn entity.ReversalPending) :
-  Result (entity.Txn entity.Reversed)
-  := do
-  ok { id := self.id, data := { req := self.data.req } }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Success>}::terminal]:
-    Source: 'psp-flow/src/entity.rs', lines 123:22-123:120
-    Visibility: public -/
-def entity.TxnSuccess.terminal
-  (self : entity.Txn entity.Success) :
-  Result (entity.Txn entity.Terminal)
-  := do
-  ok { id := self.id, data := (entity.Terminal.Success self.data) }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Failed>}::terminal]:
-    Source: 'psp-flow/src/entity.rs', lines 124:22-124:119
-    Visibility: public -/
-def entity.TxnFailed.terminal
-  (self : entity.Txn entity.Failed) : Result (entity.Txn entity.Terminal) := do
-  ok { id := self.id, data := (entity.Terminal.Failed self.data) }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Reversed>}::terminal]:
-    Source: 'psp-flow/src/entity.rs', lines 125:22-125:121
-    Visibility: public -/
-def entity.TxnReversed.terminal
-  (self : entity.Txn entity.Reversed) :
-  Result (entity.Txn entity.Terminal)
-  := do
-  ok { id := self.id, data := (entity.Terminal.Reversed self.data) }
-
-/-- [psp_flow::entity::{psp_flow::entity::Txn<psp_flow::entity::Abandoned>}::terminal]:
-    Source: 'psp-flow/src/entity.rs', lines 126:22-126:122
-    Visibility: public -/
-def entity.TxnAbandoned.terminal
-  (self : entity.Txn entity.Abandoned) :
-  Result (entity.Txn entity.Terminal)
-  := do
-  ok { id := self.id, data := (entity.Terminal.Abandoned self.data) }
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Party}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 14:9-14:14
-    Visibility: public -/
-def events.Party.Insts.CoreCloneClone.clone
-  (self : events.Party) : Result events.Party := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Party}]
-    Source: 'psp-flow/src/events.rs', lines 14:9-14:14 -/
-@[reducible]
-def events.Party.Insts.CoreCloneClone : core.clone.Clone events.Party := {
-  clone := events.Party.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::Party}]
-    Source: 'psp-flow/src/events.rs', lines 14:16-14:20 -/
-@[reducible]
-def events.Party.Insts.CoreMarkerCopy : core.marker.Copy events.Party := {
-  cloneInst := events.Party.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Init}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 21:9-21:14
-    Visibility: public -/
-def events.Init.Insts.CoreCloneClone.clone
-  (self : events.Init) : Result events.Init := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Init}]
-    Source: 'psp-flow/src/events.rs', lines 21:9-21:14 -/
-@[reducible]
-def events.Init.Insts.CoreCloneClone : core.clone.Clone events.Init := {
-  clone := events.Init.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::Init}]
-    Source: 'psp-flow/src/events.rs', lines 21:16-21:20 -/
-@[reducible]
-def events.Init.Insts.CoreMarkerCopy : core.marker.Copy events.Init := {
-  cloneInst := events.Init.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::values::PayerId> for psp_flow::events::Init}]
-    Source: 'psp-flow/src/events.rs', lines 24:0-24:48 -/
-@[reducible]
-def events.Init.Insts.Driver_frameworkMachineEventPayerId :
-  driver_framework.machine.Event events.Init values.PayerId := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::GetPaymentIntent}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 28:9-28:14
-    Visibility: public -/
-def events.GetPaymentIntent.Insts.CoreCloneClone.clone
-  (self : events.GetPaymentIntent) : Result events.GetPaymentIntent := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::GetPaymentIntent}]
-    Source: 'psp-flow/src/events.rs', lines 28:9-28:14 -/
-@[reducible]
-def events.GetPaymentIntent.Insts.CoreCloneClone : core.clone.Clone
-  events.GetPaymentIntent := {
-  clone := events.GetPaymentIntent.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::GetPaymentIntent}]
-    Source: 'psp-flow/src/events.rs', lines 28:16-28:20 -/
-@[reducible]
-def events.GetPaymentIntent.Insts.CoreMarkerCopy : core.marker.Copy
-  events.GetPaymentIntent := {
-  cloneInst := events.GetPaymentIntent.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::values::RawIntent> for psp_flow::events::GetPaymentIntent}]
-    Source: 'psp-flow/src/events.rs', lines 31:0-31:62 -/
-@[reducible]
-def events.GetPaymentIntent.Insts.Driver_frameworkMachineEventRawIntent :
-  driver_framework.machine.Event events.GetPaymentIntent values.RawIntent := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ShowError}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 33:9-33:14
-    Visibility: public -/
-def events.ShowError.Insts.CoreCloneClone.clone
-  (self : events.ShowError) : Result events.ShowError := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ShowError}]
-    Source: 'psp-flow/src/events.rs', lines 33:9-33:14 -/
-@[reducible]
-def events.ShowError.Insts.CoreCloneClone : core.clone.Clone events.ShowError
-  := {
-  clone := events.ShowError.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::ShowError}]
-    Source: 'psp-flow/src/events.rs', lines 33:16-33:20 -/
-@[reducible]
-def events.ShowError.Insts.CoreMarkerCopy : core.marker.Copy events.ShowError
-  := {
-  cloneInst := events.ShowError.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<()> for psp_flow::events::ShowError}]
-    Source: 'psp-flow/src/events.rs', lines 36:0-36:48 -/
-@[reducible]
-def events.ShowError.Insts.Driver_frameworkMachineEventTuple :
-  driver_framework.machine.Event events.ShowError Unit := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::CollectMpin}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 38:9-38:14
-    Visibility: public -/
-def events.CollectMpin.Insts.CoreCloneClone.clone
-  (self : events.CollectMpin) : Result events.CollectMpin := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::CollectMpin}]
-    Source: 'psp-flow/src/events.rs', lines 38:9-38:14 -/
-@[reducible]
-def events.CollectMpin.Insts.CoreCloneClone : core.clone.Clone
-  events.CollectMpin := {
-  clone := events.CollectMpin.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::CollectMpin}]
-    Source: 'psp-flow/src/events.rs', lines 38:16-38:20 -/
-@[reducible]
-def events.CollectMpin.Insts.CoreMarkerCopy : core.marker.Copy
-  events.CollectMpin := {
-  cloneInst := events.CollectMpin.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::values::Mpin> for psp_flow::events::CollectMpin}]
-    Source: 'psp-flow/src/events.rs', lines 41:0-41:52 -/
-@[reducible]
-def events.CollectMpin.Insts.Driver_frameworkMachineEventMpin :
-  driver_framework.machine.Event events.CollectMpin values.Mpin := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Notify}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 43:9-43:14
-    Visibility: public -/
-def events.Notify.Insts.CoreCloneClone.clone
-  (self : events.Notify) : Result events.Notify := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Notify}]
-    Source: 'psp-flow/src/events.rs', lines 43:9-43:14 -/
-@[reducible]
-def events.Notify.Insts.CoreCloneClone : core.clone.Clone events.Notify := {
-  clone := events.Notify.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::Notify}]
-    Source: 'psp-flow/src/events.rs', lines 43:16-43:20 -/
-@[reducible]
-def events.Notify.Insts.CoreMarkerCopy : core.marker.Copy events.Notify := {
-  cloneInst := events.Notify.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<()> for psp_flow::events::Notify}]
-    Source: 'psp-flow/src/events.rs', lines 46:0-46:45 -/
-@[reducible]
-def events.Notify.Insts.Driver_frameworkMachineEventTuple :
-  driver_framework.machine.Event events.Notify Unit := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitOtp}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 51:9-51:14
-    Visibility: public -/
-def events.AwaitOtp.Insts.CoreCloneClone.clone
-  (self : events.AwaitOtp) : Result events.AwaitOtp := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitOtp}]
-    Source: 'psp-flow/src/events.rs', lines 51:9-51:14 -/
-@[reducible]
-def events.AwaitOtp.Insts.CoreCloneClone : core.clone.Clone events.AwaitOtp
-  := {
-  clone := events.AwaitOtp.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::AwaitOtp}]
-    Source: 'psp-flow/src/events.rs', lines 51:16-51:20 -/
-@[reducible]
-def events.AwaitOtp.Insts.CoreMarkerCopy : core.marker.Copy events.AwaitOtp
-  := {
-  cloneInst := events.AwaitOtp.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::OtpResult}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 54:9-54:14
-    Visibility: public -/
-def events.OtpResult.Insts.CoreCloneClone.clone
-  (self : events.OtpResult) : Result events.OtpResult := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::OtpResult}]
-    Source: 'psp-flow/src/events.rs', lines 54:9-54:14 -/
-@[reducible]
-def events.OtpResult.Insts.CoreCloneClone : core.clone.Clone events.OtpResult
-  := {
-  clone := events.OtpResult.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::OtpResult}]
-    Source: 'psp-flow/src/events.rs', lines 54:16-54:20 -/
-@[reducible]
-def events.OtpResult.Insts.CoreMarkerCopy : core.marker.Copy events.OtpResult
-  := {
-  cloneInst := events.OtpResult.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::events::OtpResult> for psp_flow::events::AwaitOtp}]
-    Source: 'psp-flow/src/events.rs', lines 61:0-61:54 -/
-@[reducible]
-def events.AwaitOtp.Insts.Driver_frameworkMachineEventOtpResult :
-  driver_framework.machine.Event events.AwaitOtp events.OtpResult := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitApproval}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 64:9-64:14
-    Visibility: public -/
-def events.AwaitApproval.Insts.CoreCloneClone.clone
-  (self : events.AwaitApproval) : Result events.AwaitApproval := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitApproval}]
-    Source: 'psp-flow/src/events.rs', lines 64:9-64:14 -/
-@[reducible]
-def events.AwaitApproval.Insts.CoreCloneClone : core.clone.Clone
-  events.AwaitApproval := {
-  clone := events.AwaitApproval.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::AwaitApproval}]
-    Source: 'psp-flow/src/events.rs', lines 64:16-64:20 -/
-@[reducible]
-def events.AwaitApproval.Insts.CoreMarkerCopy : core.marker.Copy
-  events.AwaitApproval := {
-  cloneInst := events.AwaitApproval.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ApprovalResult}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 67:9-67:14
-    Visibility: public -/
-def events.ApprovalResult.Insts.CoreCloneClone.clone
-  (self : events.ApprovalResult) : Result events.ApprovalResult := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ApprovalResult}]
-    Source: 'psp-flow/src/events.rs', lines 67:9-67:14 -/
-@[reducible]
-def events.ApprovalResult.Insts.CoreCloneClone : core.clone.Clone
-  events.ApprovalResult := {
-  clone := events.ApprovalResult.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::ApprovalResult}]
-    Source: 'psp-flow/src/events.rs', lines 67:16-67:20 -/
-@[reducible]
-def events.ApprovalResult.Insts.CoreMarkerCopy : core.marker.Copy
-  events.ApprovalResult := {
-  cloneInst := events.ApprovalResult.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::events::ApprovalResult> for psp_flow::events::AwaitApproval}]
-    Source: 'psp-flow/src/events.rs', lines 74:0-74:64 -/
-@[reducible]
-def events.AwaitApproval.Insts.Driver_frameworkMachineEventApprovalResult :
-  driver_framework.machine.Event events.AwaitApproval events.ApprovalResult
-  := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::EscalateToOps}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 79:9-79:14
-    Visibility: public -/
-def events.EscalateToOps.Insts.CoreCloneClone.clone
-  (self : events.EscalateToOps) : Result events.EscalateToOps := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::EscalateToOps}]
-    Source: 'psp-flow/src/events.rs', lines 79:9-79:14 -/
-@[reducible]
-def events.EscalateToOps.Insts.CoreCloneClone : core.clone.Clone
-  events.EscalateToOps := {
-  clone := events.EscalateToOps.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::EscalateToOps}]
-    Source: 'psp-flow/src/events.rs', lines 79:16-79:20 -/
-@[reducible]
-def events.EscalateToOps.Insts.CoreMarkerCopy : core.marker.Copy
-  events.EscalateToOps := {
-  cloneInst := events.EscalateToOps.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::OpsDecision}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 82:9-82:14
-    Visibility: public -/
-def events.OpsDecision.Insts.CoreCloneClone.clone
-  (self : events.OpsDecision) : Result events.OpsDecision := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::OpsDecision}]
-    Source: 'psp-flow/src/events.rs', lines 82:9-82:14 -/
-@[reducible]
-def events.OpsDecision.Insts.CoreCloneClone : core.clone.Clone
-  events.OpsDecision := {
-  clone := events.OpsDecision.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::OpsDecision}]
-    Source: 'psp-flow/src/events.rs', lines 82:16-82:20 -/
-@[reducible]
-def events.OpsDecision.Insts.CoreMarkerCopy : core.marker.Copy
-  events.OpsDecision := {
-  cloneInst := events.OpsDecision.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::events::OpsDecision> for psp_flow::events::EscalateToOps}]
-    Source: 'psp-flow/src/events.rs', lines 92:0-92:61 -/
-@[reducible]
-def events.EscalateToOps.Insts.Driver_frameworkMachineEventOpsDecision :
-  driver_framework.machine.Event events.EscalateToOps events.OpsDecision := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ReqPay}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 96:9-96:14
-    Visibility: public -/
-def events.ReqPay.Insts.CoreCloneClone.clone
-  (self : events.ReqPay) : Result events.ReqPay := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ReqPay}]
-    Source: 'psp-flow/src/events.rs', lines 96:9-96:14 -/
-@[reducible]
-def events.ReqPay.Insts.CoreCloneClone : core.clone.Clone events.ReqPay := {
-  clone := events.ReqPay.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::ReqPay}]
-    Source: 'psp-flow/src/events.rs', lines 96:16-96:20 -/
-@[reducible]
-def events.ReqPay.Insts.CoreMarkerCopy : core.marker.Copy events.ReqPay := {
-  cloneInst := events.ReqPay.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ReqPayResponse}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 99:9-99:14
-    Visibility: public -/
-def events.ReqPayResponse.Insts.CoreCloneClone.clone
-  (self : events.ReqPayResponse) : Result events.ReqPayResponse := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::ReqPayResponse}]
-    Source: 'psp-flow/src/events.rs', lines 99:9-99:14 -/
-@[reducible]
-def events.ReqPayResponse.Insts.CoreCloneClone : core.clone.Clone
-  events.ReqPayResponse := {
-  clone := events.ReqPayResponse.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::ReqPayResponse}]
-    Source: 'psp-flow/src/events.rs', lines 99:16-99:20 -/
-@[reducible]
-def events.ReqPayResponse.Insts.CoreMarkerCopy : core.marker.Copy
-  events.ReqPayResponse := {
-  cloneInst := events.ReqPayResponse.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::events::ReqPayResponse> for psp_flow::events::ReqPay}]
-    Source: 'psp-flow/src/events.rs', lines 102:0-102:57 -/
-@[reducible]
-def events.ReqPay.Insts.Driver_frameworkMachineEventReqPayResponse :
-  driver_framework.machine.Event events.ReqPay events.ReqPayResponse := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitCallback}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 104:9-104:14
-    Visibility: public -/
-def events.AwaitCallback.Insts.CoreCloneClone.clone
-  (self : events.AwaitCallback) : Result events.AwaitCallback := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitCallback}]
-    Source: 'psp-flow/src/events.rs', lines 104:9-104:14 -/
-@[reducible]
-def events.AwaitCallback.Insts.CoreCloneClone : core.clone.Clone
-  events.AwaitCallback := {
-  clone := events.AwaitCallback.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::AwaitCallback}]
-    Source: 'psp-flow/src/events.rs', lines 104:16-104:20 -/
-@[reducible]
-def events.AwaitCallback.Insts.CoreMarkerCopy : core.marker.Copy
-  events.AwaitCallback := {
-  cloneInst := events.AwaitCallback.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Callback}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 107:9-107:14
-    Visibility: public -/
-def events.Callback.Insts.CoreCloneClone.clone
-  (self : events.Callback) : Result events.Callback := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Callback}]
-    Source: 'psp-flow/src/events.rs', lines 107:9-107:14 -/
-@[reducible]
-def events.Callback.Insts.CoreCloneClone : core.clone.Clone events.Callback
-  := {
-  clone := events.Callback.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::Callback}]
-    Source: 'psp-flow/src/events.rs', lines 107:16-107:20 -/
-@[reducible]
-def events.Callback.Insts.CoreMarkerCopy : core.marker.Copy events.Callback
-  := {
-  cloneInst := events.Callback.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::events::Callback> for psp_flow::events::AwaitCallback}]
-    Source: 'psp-flow/src/events.rs', lines 115:0-115:58 -/
-@[reducible]
-def events.AwaitCallback.Insts.Driver_frameworkMachineEventCallback :
-  driver_framework.machine.Event events.AwaitCallback events.Callback := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitDeemedResolution}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 117:9-117:14
-    Visibility: public -/
-def events.AwaitDeemedResolution.Insts.CoreCloneClone.clone
-  (self : events.AwaitDeemedResolution) :
-  Result events.AwaitDeemedResolution
+def generated.machine_gen.events.GetPaymentIntent.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.GetPaymentIntent) :
+  Result generated.machine_gen.events.GetPaymentIntent
   := do
   ok self
 
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitDeemedResolution}]
-    Source: 'psp-flow/src/events.rs', lines 117:9-117:14 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::GetPaymentIntent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 9:13-9:18 -/
 @[reducible]
-def events.AwaitDeemedResolution.Insts.CoreCloneClone : core.clone.Clone
-  events.AwaitDeemedResolution := {
-  clone := events.AwaitDeemedResolution.Insts.CoreCloneClone.clone
+def generated.machine_gen.events.GetPaymentIntent.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.GetPaymentIntent := {
+  clone :=
+    generated.machine_gen.events.GetPaymentIntent.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::AwaitDeemedResolution}]
-    Source: 'psp-flow/src/events.rs', lines 117:16-117:20 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::GetPaymentIntent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 9:20-9:24 -/
 @[reducible]
-def events.AwaitDeemedResolution.Insts.CoreMarkerCopy : core.marker.Copy
-  events.AwaitDeemedResolution := {
-  cloneInst := events.AwaitDeemedResolution.Insts.CoreCloneClone
+def generated.machine_gen.events.GetPaymentIntent.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.GetPaymentIntent := {
+  cloneInst :=
+    generated.machine_gen.events.GetPaymentIntent.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Resolution}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 120:9-120:14
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::RawIntent> for psp_flow::generated::machine_gen::events::GetPaymentIntent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 14:4-16:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.GetPaymentIntent.Insts.Driver_frameworkMachineEventRawIntent
+  : driver_framework.machine.Event
+  generated.machine_gen.events.GetPaymentIntent values.RawIntent := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::ShowError}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 17:13-17:18
     Visibility: public -/
-def events.Resolution.Insts.CoreCloneClone.clone
-  (self : events.Resolution) : Result events.Resolution := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::Resolution}]
-    Source: 'psp-flow/src/events.rs', lines 120:9-120:14 -/
-@[reducible]
-def events.Resolution.Insts.CoreCloneClone : core.clone.Clone events.Resolution
-  := {
-  clone := events.Resolution.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::Resolution}]
-    Source: 'psp-flow/src/events.rs', lines 120:16-120:20 -/
-@[reducible]
-def events.Resolution.Insts.CoreMarkerCopy : core.marker.Copy events.Resolution
-  := {
-  cloneInst := events.Resolution.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<psp_flow::events::Resolution> for psp_flow::events::AwaitDeemedResolution}]
-    Source: 'psp-flow/src/events.rs', lines 127:0-127:68 -/
-@[reducible]
-def events.AwaitDeemedResolution.Insts.Driver_frameworkMachineEventResolution :
-  driver_framework.machine.Event events.AwaitDeemedResolution events.Resolution
-  := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitForcedReversal}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 129:9-129:14
-    Visibility: public -/
-def events.AwaitForcedReversal.Insts.CoreCloneClone.clone
-  (self : events.AwaitForcedReversal) : Result events.AwaitForcedReversal := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AwaitForcedReversal}]
-    Source: 'psp-flow/src/events.rs', lines 129:9-129:14 -/
-@[reducible]
-def events.AwaitForcedReversal.Insts.CoreCloneClone : core.clone.Clone
-  events.AwaitForcedReversal := {
-  clone := events.AwaitForcedReversal.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::AwaitForcedReversal}]
-    Source: 'psp-flow/src/events.rs', lines 129:16-129:20 -/
-@[reducible]
-def events.AwaitForcedReversal.Insts.CoreMarkerCopy : core.marker.Copy
-  events.AwaitForcedReversal := {
-  cloneInst := events.AwaitForcedReversal.Insts.CoreCloneClone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl driver_framework::machine::Event<()> for psp_flow::events::AwaitForcedReversal}]
-    Source: 'psp-flow/src/events.rs', lines 132:0-132:58 -/
-@[reducible]
-def events.AwaitForcedReversal.Insts.Driver_frameworkMachineEventTuple :
-  driver_framework.machine.Event events.AwaitForcedReversal Unit := {
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AnyEvent}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 137:9-137:14
-    Visibility: public -/
-def events.AnyEvent.Insts.CoreCloneClone.clone
-  (self : events.AnyEvent) : Result events.AnyEvent := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AnyEvent}]
-    Source: 'psp-flow/src/events.rs', lines 137:9-137:14 -/
-@[reducible]
-def events.AnyEvent.Insts.CoreCloneClone : core.clone.Clone events.AnyEvent
-  := {
-  clone := events.AnyEvent.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::AnyEvent}]
-    Source: 'psp-flow/src/events.rs', lines 137:16-137:20 -/
-@[reducible]
-def events.AnyEvent.Insts.CoreMarkerCopy : core.marker.Copy events.AnyEvent
-  := {
-  cloneInst := events.AnyEvent.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AnyResponse}::clone]:
-    Source: 'psp-flow/src/events.rs', lines 159:9-159:14
-    Visibility: public -/
-def events.AnyResponse.Insts.CoreCloneClone.clone
-  (self : events.AnyResponse) : Result events.AnyResponse := do
-  ok self
-
-/-- Trait implementation: [psp_flow::events::{impl core::clone::Clone for psp_flow::events::AnyResponse}]
-    Source: 'psp-flow/src/events.rs', lines 159:9-159:14 -/
-@[reducible]
-def events.AnyResponse.Insts.CoreCloneClone : core.clone.Clone
-  events.AnyResponse := {
-  clone := events.AnyResponse.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::events::{impl core::marker::Copy for psp_flow::events::AnyResponse}]
-    Source: 'psp-flow/src/events.rs', lines 159:16-159:20 -/
-@[reducible]
-def events.AnyResponse.Insts.CoreMarkerCopy : core.marker.Copy
-  events.AnyResponse := {
-  cloneInst := events.AnyResponse.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::events::{psp_flow::events::AnyEvent}::party]:
-    Source: 'psp-flow/src/events.rs', lines 178:4-193:5
-    Visibility: public -/
-def events.AnyEvent.party (self : events.AnyEvent) : Result events.Party := do
-  match self with
-  | events.AnyEvent.Init _ => ok events.Party.System
-  | events.AnyEvent.GetPaymentIntent _ => ok events.Party.User
-  | events.AnyEvent.ShowError _ => ok events.Party.User
-  | events.AnyEvent.CollectMpin _ => ok events.Party.User
-  | events.AnyEvent.Notify _ => ok events.Party.User
-  | events.AnyEvent.AwaitOtp _ => ok events.Party.User
-  | events.AnyEvent.AwaitApproval _ => ok events.Party.User
-  | events.AnyEvent.ReqPay _ => ok events.Party.Npci
-  | events.AnyEvent.AwaitCallback _ => ok events.Party.Npci
-  | events.AnyEvent.AwaitDeemedResolution _ => ok events.Party.Npci
-  | events.AnyEvent.AwaitForcedReversal _ => ok events.Party.Npci
-  | events.AnyEvent.EscalateToOps _ => ok events.Party.System
-
-/-- [psp_flow::events::{psp_flow::events::AnyEvent}::is_user_notification]:
-    Source: 'psp-flow/src/events.rs', lines 196:4-201:5
-    Visibility: public -/
-def events.AnyEvent.is_user_notification
-  (self : events.AnyEvent) : Result Bool := do
-  match self with
-  | events.AnyEvent.Init _ => ok false
-  | events.AnyEvent.GetPaymentIntent _ => ok false
-  | events.AnyEvent.ShowError _ => ok true
-  | events.AnyEvent.CollectMpin _ => ok false
-  | events.AnyEvent.Notify _ => ok true
-  | events.AnyEvent.AwaitOtp _ => ok false
-  | events.AnyEvent.AwaitApproval _ => ok false
-  | events.AnyEvent.ReqPay _ => ok false
-  | events.AnyEvent.AwaitCallback _ => ok false
-  | events.AnyEvent.AwaitDeemedResolution _ => ok false
-  | events.AnyEvent.AwaitForcedReversal _ => ok false
-  | events.AnyEvent.EscalateToOps _ => ok false
-
-/-- [psp_flow::machine::CALLBACK_TIMEOUT_SECS]
-    Source: 'psp-flow/src/machine.rs', lines 17:0-17:42
-    Visibility: public -/
-@[global_simps, irreducible]
-def machine.CALLBACK_TIMEOUT_SECS : Std.U64 := 30#u64
-
-/-- [psp_flow::machine::DEEMED_DEADLINE_DAYS]
-    Source: 'psp-flow/src/machine.rs', lines 18:0-18:40
-    Visibility: public -/
-@[global_simps, irreducible]
-def machine.DEEMED_DEADLINE_DAYS : Std.U64 := 3#u64
-
-/-- [psp_flow::machine::FORCED_REVERSAL_DEADLINE_DAYS]
-    Source: 'psp-flow/src/machine.rs', lines 19:0-19:49
-    Visibility: public -/
-@[global_simps, irreducible]
-def machine.FORCED_REVERSAL_DEADLINE_DAYS : Std.U64 := 5#u64
-
-/-- [psp_flow::machine::MAX_OPS_RETRIES]
-    Source: 'psp-flow/src/machine.rs', lines 20:0-20:34
-    Visibility: public -/
-@[global_simps, irreducible] def machine.MAX_OPS_RETRIES : Std.U8 := 3#u8
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtInit}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 31:0-31:49
-    Visibility: public -/
-def machine.AtInit.Insts.CoreCloneClone.clone
-  (self : machine.AtInit) : Result machine.AtInit := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtInit}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 31:0-31:49 -/
-@[reducible]
-def machine.AtInit.Insts.CoreCloneClone : core.clone.Clone machine.AtInit := {
-  clone := machine.AtInit.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtInit}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 31:0-31:49 -/
-@[reducible]
-def machine.AtInit.Insts.CoreMarkerCopy : core.marker.Copy machine.AtInit := {
-  cloneInst := machine.AtInit.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtGetPaymentIntent}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 32:0-32:59
-    Visibility: public -/
-def machine.AtGetPaymentIntent.Insts.CoreCloneClone.clone
-  (self : machine.AtGetPaymentIntent) : Result machine.AtGetPaymentIntent := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtGetPaymentIntent}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 32:0-32:59 -/
-@[reducible]
-def machine.AtGetPaymentIntent.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtGetPaymentIntent := {
-  clone := machine.AtGetPaymentIntent.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtGetPaymentIntent}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 32:0-32:59 -/
-@[reducible]
-def machine.AtGetPaymentIntent.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtGetPaymentIntent := {
-  cloneInst := machine.AtGetPaymentIntent.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtShowError}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 33:0-33:75
-    Visibility: public -/
-def machine.AtShowError.Insts.CoreCloneClone.clone
-  (self : machine.AtShowError) : Result machine.AtShowError := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtShowError}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 33:0-33:75 -/
-@[reducible]
-def machine.AtShowError.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtShowError := {
-  clone := machine.AtShowError.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtShowError}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 33:0-33:75 -/
-@[reducible]
-def machine.AtShowError.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtShowError := {
-  cloneInst := machine.AtShowError.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtCollectMpin}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 34:0-34:80
-    Visibility: public -/
-def machine.AtCollectMpin.Insts.CoreCloneClone.clone
-  (self : machine.AtCollectMpin) : Result machine.AtCollectMpin := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtCollectMpin}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 34:0-34:80 -/
-@[reducible]
-def machine.AtCollectMpin.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtCollectMpin := {
-  clone := machine.AtCollectMpin.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtCollectMpin}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 34:0-34:80 -/
-@[reducible]
-def machine.AtCollectMpin.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtCollectMpin := {
-  cloneInst := machine.AtCollectMpin.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitOtp}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 36:0-36:80
-    Visibility: public -/
-def machine.AtAwaitOtp.Insts.CoreCloneClone.clone
-  (self : machine.AtAwaitOtp) : Result machine.AtAwaitOtp := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitOtp}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 36:0-36:80 -/
-@[reducible]
-def machine.AtAwaitOtp.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtAwaitOtp := {
-  clone := machine.AtAwaitOtp.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtAwaitOtp}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 36:0-36:80 -/
-@[reducible]
-def machine.AtAwaitOtp.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtAwaitOtp := {
-  cloneInst := machine.AtAwaitOtp.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitApproval}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 37:0-37:80
-    Visibility: public -/
-def machine.AtAwaitApproval.Insts.CoreCloneClone.clone
-  (self : machine.AtAwaitApproval) : Result machine.AtAwaitApproval := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitApproval}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 37:0-37:80 -/
-@[reducible]
-def machine.AtAwaitApproval.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtAwaitApproval := {
-  clone := machine.AtAwaitApproval.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtAwaitApproval}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 37:0-37:80 -/
-@[reducible]
-def machine.AtAwaitApproval.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtAwaitApproval := {
-  cloneInst := machine.AtAwaitApproval.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtReqPay}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 38:0-38:80
-    Visibility: public -/
-def machine.AtReqPay.Insts.CoreCloneClone.clone
-  (self : machine.AtReqPay) : Result machine.AtReqPay := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtReqPay}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 38:0-38:80 -/
-@[reducible]
-def machine.AtReqPay.Insts.CoreCloneClone : core.clone.Clone machine.AtReqPay
-  := {
-  clone := machine.AtReqPay.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtReqPay}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 38:0-38:80 -/
-@[reducible]
-def machine.AtReqPay.Insts.CoreMarkerCopy : core.marker.Copy machine.AtReqPay
-  := {
-  cloneInst := machine.AtReqPay.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyRejected}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 39:0-39:96
-    Visibility: public -/
-def machine.AtNotifyRejected.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifyRejected) : Result machine.AtNotifyRejected := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyRejected}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 39:0-39:96 -/
-@[reducible]
-def machine.AtNotifyRejected.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifyRejected := {
-  clone := machine.AtNotifyRejected.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifyRejected}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 39:0-39:96 -/
-@[reducible]
-def machine.AtNotifyRejected.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifyRejected := {
-  cloneInst := machine.AtNotifyRejected.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitCallback}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 40:0-40:59
-    Visibility: public -/
-def machine.AtAwaitCallback.Insts.CoreCloneClone.clone
-  (self : machine.AtAwaitCallback) : Result machine.AtAwaitCallback := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitCallback}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 40:0-40:59 -/
-@[reducible]
-def machine.AtAwaitCallback.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtAwaitCallback := {
-  clone := machine.AtAwaitCallback.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtAwaitCallback}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 40:0-40:59 -/
-@[reducible]
-def machine.AtAwaitCallback.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtAwaitCallback := {
-  cloneInst := machine.AtAwaitCallback.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifySuccess}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 41:0-41:92
-    Visibility: public -/
-def machine.AtNotifySuccess.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifySuccess) : Result machine.AtNotifySuccess := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifySuccess}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 41:0-41:92 -/
-@[reducible]
-def machine.AtNotifySuccess.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifySuccess := {
-  clone := machine.AtNotifySuccess.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifySuccess}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 41:0-41:92 -/
-@[reducible]
-def machine.AtNotifySuccess.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifySuccess := {
-  cloneInst := machine.AtNotifySuccess.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyFailed}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 42:0-42:75
-    Visibility: public -/
-def machine.AtNotifyFailed.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifyFailed) : Result machine.AtNotifyFailed := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyFailed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 42:0-42:75 -/
-@[reducible]
-def machine.AtNotifyFailed.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifyFailed := {
-  clone := machine.AtNotifyFailed.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifyFailed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 42:0-42:75 -/
-@[reducible]
-def machine.AtNotifyFailed.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifyFailed := {
-  cloneInst := machine.AtNotifyFailed.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyProcessing}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 43:0-43:59
-    Visibility: public -/
-def machine.AtNotifyProcessing.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifyProcessing) : Result machine.AtNotifyProcessing := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyProcessing}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 43:0-43:59 -/
-@[reducible]
-def machine.AtNotifyProcessing.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifyProcessing := {
-  clone := machine.AtNotifyProcessing.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifyProcessing}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 43:0-43:59 -/
-@[reducible]
-def machine.AtNotifyProcessing.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifyProcessing := {
-  cloneInst := machine.AtNotifyProcessing.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitDeemed}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 44:0-44:56
-    Visibility: public -/
-def machine.AtAwaitDeemed.Insts.CoreCloneClone.clone
-  (self : machine.AtAwaitDeemed) : Result machine.AtAwaitDeemed := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitDeemed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 44:0-44:56 -/
-@[reducible]
-def machine.AtAwaitDeemed.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtAwaitDeemed := {
-  clone := machine.AtAwaitDeemed.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtAwaitDeemed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 44:0-44:56 -/
-@[reducible]
-def machine.AtAwaitDeemed.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtAwaitDeemed := {
-  cloneInst := machine.AtAwaitDeemed.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtEscalateToOps}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 46:0-46:79
-    Visibility: public -/
-def machine.AtEscalateToOps.Insts.CoreCloneClone.clone
-  (self : machine.AtEscalateToOps) : Result machine.AtEscalateToOps := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtEscalateToOps}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 46:0-46:79 -/
-@[reducible]
-def machine.AtEscalateToOps.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtEscalateToOps := {
-  clone := machine.AtEscalateToOps.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtEscalateToOps}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 46:0-46:79 -/
-@[reducible]
-def machine.AtEscalateToOps.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtEscalateToOps := {
-  cloneInst := machine.AtEscalateToOps.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyConfirmed}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 47:0-47:73
-    Visibility: public -/
-def machine.AtNotifyConfirmed.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifyConfirmed) : Result machine.AtNotifyConfirmed := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyConfirmed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 47:0-47:73 -/
-@[reducible]
-def machine.AtNotifyConfirmed.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifyConfirmed := {
-  clone := machine.AtNotifyConfirmed.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifyConfirmed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 47:0-47:73 -/
-@[reducible]
-def machine.AtNotifyConfirmed.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifyConfirmed := {
-  cloneInst := machine.AtNotifyConfirmed.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyDeemedReversed}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 48:0-48:56
-    Visibility: public -/
-def machine.AtNotifyDeemedReversed.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifyDeemedReversed) :
-  Result machine.AtNotifyDeemedReversed
+def generated.machine_gen.events.ShowError.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.ShowError) :
+  Result generated.machine_gen.events.ShowError
   := do
   ok self
 
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyDeemedReversed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 48:0-48:56 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::ShowError}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 17:13-17:18 -/
 @[reducible]
-def machine.AtNotifyDeemedReversed.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifyDeemedReversed := {
-  clone := machine.AtNotifyDeemedReversed.Insts.CoreCloneClone.clone
+def generated.machine_gen.events.ShowError.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.ShowError := {
+  clone := generated.machine_gen.events.ShowError.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifyDeemedReversed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 48:0-48:56 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::ShowError}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 17:20-17:24 -/
 @[reducible]
-def machine.AtNotifyDeemedReversed.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifyDeemedReversed := {
-  cloneInst := machine.AtNotifyDeemedReversed.Insts.CoreCloneClone
+def generated.machine_gen.events.ShowError.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.ShowError := {
+  cloneInst := generated.machine_gen.events.ShowError.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyReversalStart}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 49:0-49:65
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<()> for psp_flow::generated::machine_gen::events::ShowError}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 22:4-24:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.ShowError.Insts.Driver_frameworkMachineEventTuple
+  : driver_framework.machine.Event generated.machine_gen.events.ShowError Unit
+  := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::CollectMpin}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 25:13-25:18
     Visibility: public -/
-def machine.AtNotifyReversalStart.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifyReversalStart) :
-  Result machine.AtNotifyReversalStart
+def generated.machine_gen.events.CollectMpin.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.CollectMpin) :
+  Result generated.machine_gen.events.CollectMpin
   := do
   ok self
 
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyReversalStart}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 49:0-49:65 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::CollectMpin}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 25:13-25:18 -/
 @[reducible]
-def machine.AtNotifyReversalStart.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifyReversalStart := {
-  clone := machine.AtNotifyReversalStart.Insts.CoreCloneClone.clone
+def generated.machine_gen.events.CollectMpin.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.CollectMpin := {
+  clone := generated.machine_gen.events.CollectMpin.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifyReversalStart}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 49:0-49:65 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::CollectMpin}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 25:20-25:24 -/
 @[reducible]
-def machine.AtNotifyReversalStart.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifyReversalStart := {
-  cloneInst := machine.AtNotifyReversalStart.Insts.CoreCloneClone
+def generated.machine_gen.events.CollectMpin.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.CollectMpin := {
+  cloneInst := generated.machine_gen.events.CollectMpin.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitForcedReversal}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 50:0-50:65
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::Mpin> for psp_flow::generated::machine_gen::events::CollectMpin}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 31:4-33:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.CollectMpin.Insts.Driver_frameworkMachineEventMpin
+  : driver_framework.machine.Event generated.machine_gen.events.CollectMpin
+  values.Mpin := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::Notify}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 34:13-34:18
     Visibility: public -/
-def machine.AtAwaitForcedReversal.Insts.CoreCloneClone.clone
-  (self : machine.AtAwaitForcedReversal) :
-  Result machine.AtAwaitForcedReversal
+def generated.machine_gen.events.Notify.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.Notify) :
+  Result generated.machine_gen.events.Notify
   := do
   ok self
 
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtAwaitForcedReversal}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 50:0-50:65 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::Notify}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 34:13-34:18 -/
 @[reducible]
-def machine.AtAwaitForcedReversal.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtAwaitForcedReversal := {
-  clone := machine.AtAwaitForcedReversal.Insts.CoreCloneClone.clone
+def generated.machine_gen.events.Notify.Insts.CoreCloneClone : core.clone.Clone
+  generated.machine_gen.events.Notify := {
+  clone := generated.machine_gen.events.Notify.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtAwaitForcedReversal}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 50:0-50:65 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::Notify}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 34:20-34:24 -/
 @[reducible]
-def machine.AtAwaitForcedReversal.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtAwaitForcedReversal := {
-  cloneInst := machine.AtAwaitForcedReversal.Insts.CoreCloneClone
+def generated.machine_gen.events.Notify.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.machine_gen.events.Notify := {
+  cloneInst := generated.machine_gen.events.Notify.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyReversed}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 51:0-51:65
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<()> for psp_flow::generated::machine_gen::events::Notify}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 39:4-41:5 -/
+@[reducible]
+def generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
+  : driver_framework.machine.Event generated.machine_gen.events.Notify Unit
+  := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitOtp}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 42:13-42:18
     Visibility: public -/
-def machine.AtNotifyReversed.Insts.CoreCloneClone.clone
-  (self : machine.AtNotifyReversed) : Result machine.AtNotifyReversed := do
+def generated.machine_gen.events.AwaitOtp.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.AwaitOtp) :
+  Result generated.machine_gen.events.AwaitOtp
+  := do
   ok self
 
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::AtNotifyReversed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:17-24:22; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 51:0-51:65 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitOtp}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 42:13-42:18 -/
 @[reducible]
-def machine.AtNotifyReversed.Insts.CoreCloneClone : core.clone.Clone
-  machine.AtNotifyReversed := {
-  clone := machine.AtNotifyReversed.Insts.CoreCloneClone.clone
+def generated.machine_gen.events.AwaitOtp.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.AwaitOtp := {
+  clone := generated.machine_gen.events.AwaitOtp.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::AtNotifyReversed}]
-    Source: 'psp-flow/src/machine.rs', lines 24:24-24:28; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 51:0-51:65 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::AwaitOtp}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 42:20-42:24 -/
 @[reducible]
-def machine.AtNotifyReversed.Insts.CoreMarkerCopy : core.marker.Copy
-  machine.AtNotifyReversed := {
-  cloneInst := machine.AtNotifyReversed.Insts.CoreCloneClone
+def generated.machine_gen.events.AwaitOtp.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.AwaitOtp := {
+  cloneInst := generated.machine_gen.events.AwaitOtp.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::PayerPay}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 54:9-54:14
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::OtpResult> for psp_flow::generated::machine_gen::events::AwaitOtp}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 47:4-49:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.AwaitOtp.Insts.Driver_frameworkMachineEventOtpResult
+  : driver_framework.machine.Event generated.machine_gen.events.AwaitOtp
+  values.OtpResult := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitApproval}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 50:13-50:18
     Visibility: public -/
-def machine.PayerPay.Insts.CoreCloneClone.clone
-  (self : machine.PayerPay) : Result machine.PayerPay := do
+def generated.machine_gen.events.AwaitApproval.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.AwaitApproval) :
+  Result generated.machine_gen.events.AwaitApproval
+  := do
   ok self
 
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::PayerPay}]
-    Source: 'psp-flow/src/machine.rs', lines 54:9-54:14 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitApproval}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 50:13-50:18 -/
 @[reducible]
-def machine.PayerPay.Insts.CoreCloneClone : core.clone.Clone machine.PayerPay
-  := {
-  clone := machine.PayerPay.Insts.CoreCloneClone.clone
+def generated.machine_gen.events.AwaitApproval.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.AwaitApproval := {
+  clone :=
+    generated.machine_gen.events.AwaitApproval.Insts.CoreCloneClone.clone
 }
 
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::PayerPay}]
-    Source: 'psp-flow/src/machine.rs', lines 54:16-54:20 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::AwaitApproval}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 50:20-50:24 -/
 @[reducible]
-def machine.PayerPay.Insts.CoreMarkerCopy : core.marker.Copy machine.PayerPay
-  := {
-  cloneInst := machine.PayerPay.Insts.CoreCloneClone
+def generated.machine_gen.events.AwaitApproval.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.AwaitApproval := {
+  cloneInst := generated.machine_gen.events.AwaitApproval.Insts.CoreCloneClone
 }
 
-/-- [psp_flow::machine::initial]:
-    Source: 'psp-flow/src/machine.rs', lines 85:0-87:1
-    Visibility: public -/
-def machine.initial (id : values.TxnId) : Result machine.PayerPay := do
-  ok (machine.PayerPay.AtInit { id })
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::ApprovalResult> for psp_flow::generated::machine_gen::events::AwaitApproval}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 55:4-57:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.AwaitApproval.Insts.Driver_frameworkMachineEventApprovalResult
+  : driver_framework.machine.Event generated.machine_gen.events.AwaitApproval
+  values.ApprovalResult := {
+}
 
-/-- [psp_flow::machine::start]:
-    Source: 'psp-flow/src/machine.rs', lines 91:0-93:1
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::ReqPay}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 58:13-58:18
     Visibility: public -/
-def machine.start
-  (id : values.TxnId) (payer : values.PayerId) : Result machine.PayerPay := do
-  let t ← entity.TxnInitiated.new id payer
-  ok (machine.PayerPay.AtGetPaymentIntent { txn := t })
+def generated.machine_gen.events.ReqPay.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.ReqPay) :
+  Result generated.machine_gen.events.ReqPay
+  := do
+  ok self
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Init, psp_flow::values::PayerId> for psp_flow::machine::AtInit}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 102:4-106:5
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::ReqPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 58:13-58:18 -/
+@[reducible]
+def generated.machine_gen.events.ReqPay.Insts.CoreCloneClone : core.clone.Clone
+  generated.machine_gen.events.ReqPay := {
+  clone := generated.machine_gen.events.ReqPay.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::ReqPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 58:20-58:24 -/
+@[reducible]
+def generated.machine_gen.events.ReqPay.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.machine_gen.events.ReqPay := {
+  cloneInst := generated.machine_gen.events.ReqPay.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::ReqPayResponse> for psp_flow::generated::machine_gen::events::ReqPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 63:4-65:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.ReqPay.Insts.Driver_frameworkMachineEventReqPayResponse
+  : driver_framework.machine.Event generated.machine_gen.events.ReqPay
+  values.ReqPayResponse := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitCallback}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 66:13-66:18
+    Visibility: public -/
+def generated.machine_gen.events.AwaitCallback.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.AwaitCallback) :
+  Result generated.machine_gen.events.AwaitCallback
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitCallback}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 66:13-66:18 -/
+@[reducible]
+def generated.machine_gen.events.AwaitCallback.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.AwaitCallback := {
+  clone :=
+    generated.machine_gen.events.AwaitCallback.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::AwaitCallback}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 66:20-66:24 -/
+@[reducible]
+def generated.machine_gen.events.AwaitCallback.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.AwaitCallback := {
+  cloneInst := generated.machine_gen.events.AwaitCallback.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::Callback> for psp_flow::generated::machine_gen::events::AwaitCallback}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 71:4-73:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.AwaitCallback.Insts.Driver_frameworkMachineEventCallback
+  : driver_framework.machine.Event generated.machine_gen.events.AwaitCallback
+  values.Callback := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitDeemedResolution}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 74:13-74:18
     Visibility: public -/
 def
-  machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.resume
-  (self : machine.AtInit) (payer : values.PayerId) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.events.AwaitDeemedResolution.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.AwaitDeemedResolution) :
+  Result generated.machine_gen.events.AwaitDeemedResolution
   := do
-  let t ← entity.TxnInitiated.new self.id payer
-  ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtGetPaymentIntent
-    { txn := t }))
+  ok self
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Init, psp_flow::values::PayerId> for psp_flow::machine::AtInit}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 99:4-101:5
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitDeemedResolution}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 74:13-74:18 -/
+@[reducible]
+def generated.machine_gen.events.AwaitDeemedResolution.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.AwaitDeemedResolution := {
+  clone :=
+    generated.machine_gen.events.AwaitDeemedResolution.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::AwaitDeemedResolution}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 74:20-74:24 -/
+@[reducible]
+def generated.machine_gen.events.AwaitDeemedResolution.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.AwaitDeemedResolution := {
+  cloneInst :=
+    generated.machine_gen.events.AwaitDeemedResolution.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::Resolution> for psp_flow::generated::machine_gen::events::AwaitDeemedResolution}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 79:4-81:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.AwaitDeemedResolution.Insts.Driver_frameworkMachineEventResolution
+  : driver_framework.machine.Event
+  generated.machine_gen.events.AwaitDeemedResolution values.Resolution := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::EscalateToOps}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 82:13-82:18
+    Visibility: public -/
+def generated.machine_gen.events.EscalateToOps.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.EscalateToOps) :
+  Result generated.machine_gen.events.EscalateToOps
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::EscalateToOps}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 82:13-82:18 -/
+@[reducible]
+def generated.machine_gen.events.EscalateToOps.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.EscalateToOps := {
+  clone :=
+    generated.machine_gen.events.EscalateToOps.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::EscalateToOps}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 82:20-82:24 -/
+@[reducible]
+def generated.machine_gen.events.EscalateToOps.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.EscalateToOps := {
+  cloneInst := generated.machine_gen.events.EscalateToOps.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::OpsDecision> for psp_flow::generated::machine_gen::events::EscalateToOps}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 87:4-89:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.EscalateToOps.Insts.Driver_frameworkMachineEventOpsDecision
+  : driver_framework.machine.Event generated.machine_gen.events.EscalateToOps
+  values.OpsDecision := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitForcedReversal}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 90:13-90:18
+    Visibility: public -/
+def generated.machine_gen.events.AwaitForcedReversal.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.AwaitForcedReversal) :
+  Result generated.machine_gen.events.AwaitForcedReversal
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AwaitForcedReversal}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 90:13-90:18 -/
+@[reducible]
+def generated.machine_gen.events.AwaitForcedReversal.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.AwaitForcedReversal := {
+  clone :=
+    generated.machine_gen.events.AwaitForcedReversal.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::AwaitForcedReversal}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 90:20-90:24 -/
+@[reducible]
+def generated.machine_gen.events.AwaitForcedReversal.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.AwaitForcedReversal := {
+  cloneInst :=
+    generated.machine_gen.events.AwaitForcedReversal.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<()> for psp_flow::generated::machine_gen::events::AwaitForcedReversal}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 95:4-97:5 -/
+@[reducible]
+def
+  generated.machine_gen.events.AwaitForcedReversal.Insts.Driver_frameworkMachineEventTuple
+  : driver_framework.machine.Event
+  generated.machine_gen.events.AwaitForcedReversal Unit := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::Init}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 98:13-98:18
+    Visibility: public -/
+def generated.machine_gen.events.Init.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.Init) :
+  Result generated.machine_gen.events.Init
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::Init}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 98:13-98:18 -/
+@[reducible]
+def generated.machine_gen.events.Init.Insts.CoreCloneClone : core.clone.Clone
+  generated.machine_gen.events.Init := {
+  clone := generated.machine_gen.events.Init.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::Init}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 98:20-98:24 -/
+@[reducible]
+def generated.machine_gen.events.Init.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.machine_gen.events.Init := {
+  cloneInst := generated.machine_gen.events.Init.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl driver_framework::machine::Event<psp_flow::values::PayerId> for psp_flow::generated::machine_gen::events::Init}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 103:4-105:5 -/
+@[reducible]
+def generated.machine_gen.events.Init.Insts.Driver_frameworkMachineEventPayerId
+  : driver_framework.machine.Event generated.machine_gen.events.Init
+  values.PayerId := {
+}
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AnyEvent}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 107:13-107:18
+    Visibility: public -/
+def generated.machine_gen.events.AnyEvent.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.AnyEvent) :
+  Result generated.machine_gen.events.AnyEvent
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AnyEvent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 107:13-107:18 -/
+@[reducible]
+def generated.machine_gen.events.AnyEvent.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.AnyEvent := {
+  clone := generated.machine_gen.events.AnyEvent.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::AnyEvent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 107:20-107:24 -/
+@[reducible]
+def generated.machine_gen.events.AnyEvent.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.AnyEvent := {
+  cloneInst := generated.machine_gen.events.AnyEvent.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::events::{psp_flow::generated::machine_gen::events::AnyEvent}::is_user_notification]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 125:8-130:9
+    Visibility: public -/
+def generated.machine_gen.events.AnyEvent.is_user_notification
+  (self : generated.machine_gen.events.AnyEvent) : Result Bool := do
+  match self with
+  | generated.machine_gen.events.AnyEvent.Init _ => ok false
+  | generated.machine_gen.events.AnyEvent.GetPaymentIntent _ => ok false
+  | generated.machine_gen.events.AnyEvent.ShowError _ => ok true
+  | generated.machine_gen.events.AnyEvent.CollectMpin _ => ok false
+  | generated.machine_gen.events.AnyEvent.Notify _ => ok true
+  | generated.machine_gen.events.AnyEvent.AwaitOtp _ => ok false
+  | generated.machine_gen.events.AnyEvent.AwaitApproval _ => ok false
+  | generated.machine_gen.events.AnyEvent.ReqPay _ => ok false
+  | generated.machine_gen.events.AnyEvent.AwaitCallback _ => ok false
+  | generated.machine_gen.events.AnyEvent.AwaitDeemedResolution _ => ok false
+  | generated.machine_gen.events.AnyEvent.EscalateToOps _ => ok false
+  | generated.machine_gen.events.AnyEvent.AwaitForcedReversal _ => ok false
+
+/-- [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AnyResponse}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 133:13-133:18
+    Visibility: public -/
+def generated.machine_gen.events.AnyResponse.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.events.AnyResponse) :
+  Result generated.machine_gen.events.AnyResponse
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::clone::Clone for psp_flow::generated::machine_gen::events::AnyResponse}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 133:13-133:18 -/
+@[reducible]
+def generated.machine_gen.events.AnyResponse.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.events.AnyResponse := {
+  clone := generated.machine_gen.events.AnyResponse.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::events::{impl core::marker::Copy for psp_flow::generated::machine_gen::events::AnyResponse}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 133:20-133:24 -/
+@[reducible]
+def generated.machine_gen.events.AnyResponse.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.events.AnyResponse := {
+  cloneInst := generated.machine_gen.events.AnyResponse.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtInit}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 152:13-152:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtInit.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtInit) :
+  Result generated.machine_gen.machine.AtInit
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtInit}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 152:13-152:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtInit.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtInit := {
+  clone := generated.machine_gen.machine.AtInit.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtInit}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 152:20-152:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtInit.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtInit := {
+  cloneInst := generated.machine_gen.machine.AtInit.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtGetPaymentIntent}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 157:13-157:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtGetPaymentIntent.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtGetPaymentIntent) :
+  Result generated.machine_gen.machine.AtGetPaymentIntent
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtGetPaymentIntent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 157:13-157:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtGetPaymentIntent.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtGetPaymentIntent := {
+  clone :=
+    generated.machine_gen.machine.AtGetPaymentIntent.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtGetPaymentIntent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 157:20-157:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtGetPaymentIntent.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtGetPaymentIntent := {
+  cloneInst :=
+    generated.machine_gen.machine.AtGetPaymentIntent.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtShowError}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 162:13-162:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtShowError.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtShowError) :
+  Result generated.machine_gen.machine.AtShowError
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtShowError}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 162:13-162:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtShowError.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtShowError := {
+  clone := generated.machine_gen.machine.AtShowError.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtShowError}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 162:20-162:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtShowError.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtShowError := {
+  cloneInst := generated.machine_gen.machine.AtShowError.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtCollectMpin}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 168:13-168:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtCollectMpin.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtCollectMpin) :
+  Result generated.machine_gen.machine.AtCollectMpin
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtCollectMpin}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 168:13-168:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtCollectMpin.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtCollectMpin := {
+  clone :=
+    generated.machine_gen.machine.AtCollectMpin.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtCollectMpin}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 168:20-168:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtCollectMpin.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtCollectMpin := {
+  cloneInst := generated.machine_gen.machine.AtCollectMpin.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitOtp}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 173:13-173:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtAwaitOtp.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtAwaitOtp) :
+  Result generated.machine_gen.machine.AtAwaitOtp
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitOtp}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 173:13-173:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitOtp.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtAwaitOtp := {
+  clone := generated.machine_gen.machine.AtAwaitOtp.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtAwaitOtp}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 173:20-173:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitOtp.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtAwaitOtp := {
+  cloneInst := generated.machine_gen.machine.AtAwaitOtp.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitApproval}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 179:13-179:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtAwaitApproval.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtAwaitApproval) :
+  Result generated.machine_gen.machine.AtAwaitApproval
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitApproval}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 179:13-179:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitApproval.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtAwaitApproval := {
+  clone :=
+    generated.machine_gen.machine.AtAwaitApproval.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtAwaitApproval}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 179:20-179:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitApproval.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtAwaitApproval := {
+  cloneInst :=
+    generated.machine_gen.machine.AtAwaitApproval.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtReqPay}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 185:13-185:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtReqPay.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtReqPay) :
+  Result generated.machine_gen.machine.AtReqPay
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtReqPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 185:13-185:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtReqPay.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtReqPay := {
+  clone := generated.machine_gen.machine.AtReqPay.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtReqPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 185:20-185:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtReqPay.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtReqPay := {
+  cloneInst := generated.machine_gen.machine.AtReqPay.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyRejected}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 191:13-191:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtNotifyRejected.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifyRejected) :
+  Result generated.machine_gen.machine.AtNotifyRejected
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyRejected}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 191:13-191:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyRejected.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifyRejected := {
+  clone :=
+    generated.machine_gen.machine.AtNotifyRejected.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifyRejected}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 191:20-191:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyRejected.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifyRejected := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifyRejected.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitCallback}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 198:13-198:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtAwaitCallback.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtAwaitCallback) :
+  Result generated.machine_gen.machine.AtAwaitCallback
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitCallback}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 198:13-198:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitCallback.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtAwaitCallback := {
+  clone :=
+    generated.machine_gen.machine.AtAwaitCallback.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtAwaitCallback}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 198:20-198:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitCallback.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtAwaitCallback := {
+  cloneInst :=
+    generated.machine_gen.machine.AtAwaitCallback.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifySuccess}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 203:13-203:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtNotifySuccess.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifySuccess) :
+  Result generated.machine_gen.machine.AtNotifySuccess
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifySuccess}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 203:13-203:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifySuccess.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifySuccess := {
+  clone :=
+    generated.machine_gen.machine.AtNotifySuccess.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifySuccess}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 203:20-203:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifySuccess.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifySuccess := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifySuccess.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyFailed}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 210:13-210:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtNotifyFailed.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifyFailed) :
+  Result generated.machine_gen.machine.AtNotifyFailed
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyFailed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 210:13-210:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyFailed.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifyFailed := {
+  clone :=
+    generated.machine_gen.machine.AtNotifyFailed.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifyFailed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 210:20-210:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyFailed.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifyFailed := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifyFailed.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyProcessing}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 216:13-216:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtNotifyProcessing.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifyProcessing) :
+  Result generated.machine_gen.machine.AtNotifyProcessing
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyProcessing}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 216:13-216:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyProcessing.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifyProcessing := {
+  clone :=
+    generated.machine_gen.machine.AtNotifyProcessing.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifyProcessing}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 216:20-216:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyProcessing.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifyProcessing := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifyProcessing.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitDeemed}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 221:13-221:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtAwaitDeemed.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtAwaitDeemed) :
+  Result generated.machine_gen.machine.AtAwaitDeemed
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitDeemed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 221:13-221:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitDeemed.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtAwaitDeemed := {
+  clone :=
+    generated.machine_gen.machine.AtAwaitDeemed.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtAwaitDeemed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 221:20-221:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitDeemed.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtAwaitDeemed := {
+  cloneInst := generated.machine_gen.machine.AtAwaitDeemed.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtEscalateToOps}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 226:13-226:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtEscalateToOps.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtEscalateToOps) :
+  Result generated.machine_gen.machine.AtEscalateToOps
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtEscalateToOps}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 226:13-226:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtEscalateToOps.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtEscalateToOps := {
+  clone :=
+    generated.machine_gen.machine.AtEscalateToOps.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtEscalateToOps}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 226:20-226:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtEscalateToOps.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtEscalateToOps := {
+  cloneInst :=
+    generated.machine_gen.machine.AtEscalateToOps.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyConfirmed}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 232:13-232:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtNotifyConfirmed.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifyConfirmed) :
+  Result generated.machine_gen.machine.AtNotifyConfirmed
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyConfirmed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 232:13-232:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyConfirmed.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifyConfirmed := {
+  clone :=
+    generated.machine_gen.machine.AtNotifyConfirmed.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifyConfirmed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 232:20-232:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyConfirmed.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifyConfirmed := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifyConfirmed.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyDeemedReversed}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 238:13-238:18
     Visibility: public -/
 def
-  machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.event
-  (self : machine.AtInit) : Result events.Init := do
+  generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifyDeemedReversed) :
+  Result generated.machine_gen.machine.AtNotifyDeemedReversed
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyDeemedReversed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 238:13-238:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifyDeemedReversed := {
+  clone :=
+    generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifyDeemedReversed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 238:20-238:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifyDeemedReversed := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyReversalStart}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 243:13-243:18
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtNotifyReversalStart.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifyReversalStart) :
+  Result generated.machine_gen.machine.AtNotifyReversalStart
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyReversalStart}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 243:13-243:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyReversalStart.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifyReversalStart := {
+  clone :=
+    generated.machine_gen.machine.AtNotifyReversalStart.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifyReversalStart}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 243:20-243:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyReversalStart.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifyReversalStart := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifyReversalStart.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitForcedReversal}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 248:13-248:18
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtAwaitForcedReversal.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtAwaitForcedReversal) :
+  Result generated.machine_gen.machine.AtAwaitForcedReversal
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtAwaitForcedReversal}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 248:13-248:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitForcedReversal.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtAwaitForcedReversal := {
+  clone :=
+    generated.machine_gen.machine.AtAwaitForcedReversal.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtAwaitForcedReversal}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 248:20-248:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtAwaitForcedReversal.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtAwaitForcedReversal := {
+  cloneInst :=
+    generated.machine_gen.machine.AtAwaitForcedReversal.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyReversed}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 253:13-253:18
+    Visibility: public -/
+def generated.machine_gen.machine.AtNotifyReversed.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.AtNotifyReversed) :
+  Result generated.machine_gen.machine.AtNotifyReversed
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::AtNotifyReversed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 253:13-253:18 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyReversed.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.AtNotifyReversed := {
+  clone :=
+    generated.machine_gen.machine.AtNotifyReversed.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::AtNotifyReversed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 253:20-253:24 -/
+@[reducible]
+def generated.machine_gen.machine.AtNotifyReversed.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.AtNotifyReversed := {
+  cloneInst :=
+    generated.machine_gen.machine.AtNotifyReversed.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::PayerPay}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 259:13-259:18
+    Visibility: public -/
+def generated.machine_gen.machine.PayerPay.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.PayerPay) :
+  Result generated.machine_gen.machine.PayerPay
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::PayerPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 259:13-259:18 -/
+@[reducible]
+def generated.machine_gen.machine.PayerPay.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.PayerPay := {
+  clone := generated.machine_gen.machine.PayerPay.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::PayerPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 259:20-259:24 -/
+@[reducible]
+def generated.machine_gen.machine.PayerPay.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.PayerPay := {
+  cloneInst := generated.machine_gen.machine.PayerPay.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::machine::initial]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 285:4-287:5
+    Visibility: public -/
+def generated.machine_gen.machine.initial
+  (id : values.TxnId) : Result generated.machine_gen.machine.PayerPay := do
+  ok (generated.machine_gen.machine.PayerPay.AtInit { id })
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Init, psp_flow::values::PayerId> for psp_flow::generated::machine_gen::machine::AtInit}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 293:8-297:9
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.resume
+  (self : generated.machine_gen.machine.AtInit) (payer : values.PayerId)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
+  := do
+  let t ← generated.entity.TxnInitiated.new self.id payer
+  ok (driver_framework.machine.Next.Wait
+    (generated.machine_gen.machine.PayerPay.AtGetPaymentIntent { txn := t }))
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Init, psp_flow::values::PayerId> for psp_flow::generated::machine_gen::machine::AtInit}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 290:8-292:9
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.event
+  (self : generated.machine_gen.machine.AtInit) :
+  Result generated.machine_gen.events.Init
+  := do
   ok { id := self.id }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Init, psp_flow::values::PayerId> for psp_flow::machine::AtInit}]
-    Source: 'psp-flow/src/machine.rs', lines 97:0-107:1 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Init, psp_flow::values::PayerId> for psp_flow::generated::machine_gen::machine::AtInit}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 288:4-298:5 -/
 @[reducible]
 def
-  machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId
-  : driver_framework.machine.WaitPoint machine.AtInit machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.Init values.PayerId
-  := {
-  EventInst := events.Init.Insts.Driver_frameworkMachineEventPayerId
+  generated.machine_gen.machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId
+  : driver_framework.machine.WaitPoint generated.machine_gen.machine.AtInit
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Init values.PayerId := {
+  EventInst :=
+    generated.machine_gen.events.Init.Insts.Driver_frameworkMachineEventPayerId
   event :=
-    machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.event
+    generated.machine_gen.machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.event
   resume :=
-    machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.resume
+    generated.machine_gen.machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.resume
 }
 
 /-- [psp_flow::values::MAX_AMOUNT_PAISE]
@@ -1592,7 +1572,7 @@ def
 def values.MAX_AMOUNT_PAISE : Std.U64 := 10000000#u64
 
 /-- [psp_flow::values::validate_pay_intent]:
-    Source: 'psp-flow/src/values.rs', lines 139:0-150:1
+    Source: 'psp-flow/src/values.rs', lines 238:0-249:1
     Visibility: public -/
 def values.validate_pay_intent
   (payer : values.PayerId) (raw : values.RawIntent) :
@@ -1615,1365 +1595,1699 @@ def values.validate_pay_intent
           ok (core.result.Result.Ok
             { payee := raw.payee, amount := raw.amount })
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::GetPaymentIntent, psp_flow::values::RawIntent> for psp_flow::machine::AtGetPaymentIntent}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 116:4-121:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::GetPaymentIntent, psp_flow::values::RawIntent> for psp_flow::generated::machine_gen::machine::AtGetPaymentIntent}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 306:8-318:9
     Visibility: public -/
 def
-  machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.resume
-  (self : machine.AtGetPaymentIntent) (raw : values.RawIntent)
-  (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.resume
+  (self : generated.machine_gen.machine.AtGetPaymentIntent)
+  (raw : values.RawIntent) (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   let r ← values.validate_pay_intent self.txn.data.payer raw
   match r with
   | core.result.Result.Ok intent =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtCollectMpin
-      { txn := self.txn, intent }))
+    let txn ← generated.entity.TxnInitiated.validate self.txn intent
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtCollectMpin { txn }))
   | core.result.Result.Err reason =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtShowError
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtShowError
       { txn := self.txn, reason }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::GetPaymentIntent, psp_flow::values::RawIntent> for psp_flow::machine::AtGetPaymentIntent}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 113:4-115:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::GetPaymentIntent, psp_flow::values::RawIntent> for psp_flow::generated::machine_gen::machine::AtGetPaymentIntent}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 301:8-305:9
     Visibility: public -/
 def
-  machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.event
-  (self : machine.AtGetPaymentIntent) : Result events.GetPaymentIntent := do
+  generated.machine_gen.machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.event
+  (self : generated.machine_gen.machine.AtGetPaymentIntent) :
+  Result generated.machine_gen.events.GetPaymentIntent
+  := do
   ok { payer := self.txn.data.payer }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::GetPaymentIntent, psp_flow::values::RawIntent> for psp_flow::machine::AtGetPaymentIntent}]
-    Source: 'psp-flow/src/machine.rs', lines 111:0-121:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::GetPaymentIntent, psp_flow::values::RawIntent> for psp_flow::generated::machine_gen::machine::AtGetPaymentIntent}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 299:4-319:5 -/
 @[reducible]
 def
-  machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent
-  : driver_framework.machine.WaitPoint machine.AtGetPaymentIntent
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig
-  events.GetPaymentIntent values.RawIntent := {
+  generated.machine_gen.machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtGetPaymentIntent
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.GetPaymentIntent values.RawIntent := {
   EventInst :=
-    events.GetPaymentIntent.Insts.Driver_frameworkMachineEventRawIntent
+    generated.machine_gen.events.GetPaymentIntent.Insts.Driver_frameworkMachineEventRawIntent
   event :=
-    machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.event
+    generated.machine_gen.machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.event
   resume :=
-    machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.resume
+    generated.machine_gen.machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::ShowError, ()> for psp_flow::machine::AtShowError}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 128:4-130:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::ShowError, ()> for psp_flow::generated::machine_gen::machine::AtShowError}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 327:8-331:9
     Visibility: public -/
 def
-  machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.resume
-  (self : machine.AtShowError) (_ : Unit) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.resume
+  (self : generated.machine_gen.machine.AtShowError) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnInitiated.abandon self.txn
-  let t1 ← entity.TxnAbandoned.terminal t
-  ok (driver_framework.machine.Next.Done t1)
+  let txn ← generated.entity.TxnInitiated.abandon self.txn
+  let t ← generated.entity.TxnAbandoned.terminal txn
+  ok (driver_framework.machine.Next.Done t)
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::ShowError, ()> for psp_flow::machine::AtShowError}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 125:4-127:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::ShowError, ()> for psp_flow::generated::machine_gen::machine::AtShowError}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 322:8-326:9
     Visibility: public -/
 def
-  machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.event
-  (self : machine.AtShowError) : Result events.ShowError := do
+  generated.machine_gen.machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.event
+  (self : generated.machine_gen.machine.AtShowError) :
+  Result generated.machine_gen.events.ShowError
+  := do
   ok { reason := self.reason }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::ShowError, ()> for psp_flow::machine::AtShowError}]
-    Source: 'psp-flow/src/machine.rs', lines 123:0-130:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::ShowError, ()> for psp_flow::generated::machine_gen::machine::AtShowError}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 320:4-332:5 -/
 @[reducible]
 def
-  machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple
-  : driver_framework.machine.WaitPoint machine.AtShowError machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.ShowError Unit := {
-  EventInst := events.ShowError.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtShowError
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.ShowError Unit := {
+  EventInst :=
+    generated.machine_gen.events.ShowError.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.event
+    generated.machine_gen.machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.event
   resume :=
-    machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.resume
+    generated.machine_gen.machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.resume
 }
 
-/-- [psp_flow::values::HIGH_VALUE_THRESHOLD]
-    Source: 'psp-flow/src/values.rs', lines 90:0-90:46
-    Visibility: public -/
-@[global_simps, irreducible]
-def values.HIGH_VALUE_THRESHOLD : Std.U64 := 100000#u64
-
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::CollectMpin, psp_flow::values::Mpin> for psp_flow::machine::AtCollectMpin}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 139:4-153:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::CollectMpin, psp_flow::values::Mpin> for psp_flow::generated::machine_gen::machine::AtCollectMpin}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 341:8-346:9
     Visibility: public -/
 def
-  machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.resume
-  (self : machine.AtCollectMpin) (mpin : values.Mpin) (cfg : values.FlowConfig)
-  :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
-  := do
-  let txn ← entity.TxnInitiated.authenticate self.txn self.intent mpin
-  let req ← entity.TxnAuthenticated.build_req_pay txn
-  let i := req.amount
-  if i > values.HIGH_VALUE_THRESHOLD
-  then
-    match cfg.high_value_mode with
-    | values.HighValueMode.Standard =>
-      ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtReqPay
-        { txn, req }))
-    | values.HighValueMode.RequireOtp =>
-      ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtAwaitOtp
-        { txn, req }))
-    | values.HighValueMode.RequireApproval =>
-      ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtAwaitApproval
-        { txn, req }))
-  else
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtReqPay
-      { txn, req }))
-
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::CollectMpin, psp_flow::values::Mpin> for psp_flow::machine::AtCollectMpin}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 136:4-138:5
-    Visibility: public -/
-def
-  machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.event
-  (self : machine.AtCollectMpin) : Result events.CollectMpin := do
-  ok { payer := self.txn.data.payer, intent := self.intent }
-
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::CollectMpin, psp_flow::values::Mpin> for psp_flow::machine::AtCollectMpin}]
-    Source: 'psp-flow/src/machine.rs', lines 134:0-153:6 -/
-@[reducible]
-def
-  machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin
-  : driver_framework.machine.WaitPoint machine.AtCollectMpin machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.CollectMpin values.Mpin
-  := {
-  EventInst := events.CollectMpin.Insts.Driver_frameworkMachineEventMpin
-  event :=
-    machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.event
-  resume :=
-    machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.resume
-}
-
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitOtp, psp_flow::events::OtpResult> for psp_flow::machine::AtAwaitOtp}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 162:4-173:5
-    Visibility: public -/
-def
-  machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.resume
-  (self : machine.AtAwaitOtp) (result : events.OtpResult)
+  generated.machine_gen.machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.resume
+  (self : generated.machine_gen.machine.AtCollectMpin) (mpin : values.Mpin)
   (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
+  := do
+  let txn ← generated.entity.TxnValidated.authenticate self.txn mpin
+  let req ← generated.entity.TxnAuthenticated.build_req_pay txn
+  ok (driver_framework.machine.Next.Wait
+    (generated.machine_gen.machine.PayerPay.AtReqPay { txn, req }))
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::CollectMpin, psp_flow::values::Mpin> for psp_flow::generated::machine_gen::machine::AtCollectMpin}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 335:8-340:9
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.event
+  (self : generated.machine_gen.machine.AtCollectMpin) :
+  Result generated.machine_gen.events.CollectMpin
+  := do
+  ok { payer := self.txn.data.payer, intent := self.txn.data.intent }
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::CollectMpin, psp_flow::values::Mpin> for psp_flow::generated::machine_gen::machine::AtCollectMpin}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 333:4-347:5 -/
+@[reducible]
+def
+  generated.machine_gen.machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtCollectMpin
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.CollectMpin values.Mpin := {
+  EventInst :=
+    generated.machine_gen.events.CollectMpin.Insts.Driver_frameworkMachineEventMpin
+  event :=
+    generated.machine_gen.machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.event
+  resume :=
+    generated.machine_gen.machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.resume
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitOtp, psp_flow::values::OtpResult> for psp_flow::generated::machine_gen::machine::AtAwaitOtp}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 355:8-370:9
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.resume
+  (self : generated.machine_gen.machine.AtAwaitOtp) (result : values.OtpResult)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   match result with
-  | events.OtpResult.Valid =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtReqPay
+  | values.OtpResult.Valid =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtReqPay
       { txn := self.txn, req := self.req }))
-  | events.OtpResult.Invalid =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyRejected
+  | values.OtpResult.Invalid =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyRejected
       { txn := self.txn, req := self.req, reason := values.Reason.RiskRejected
       }))
-  | events.OtpResult.Timeout =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyRejected
+  | values.OtpResult.Timeout =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyRejected
       { txn := self.txn, req := self.req, reason := values.Reason.RiskRejected
       }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitOtp, psp_flow::events::OtpResult> for psp_flow::machine::AtAwaitOtp}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 159:4-161:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitOtp, psp_flow::values::OtpResult> for psp_flow::generated::machine_gen::machine::AtAwaitOtp}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 350:8-354:9
     Visibility: public -/
 def
-  machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.event
-  (self : machine.AtAwaitOtp) : Result events.AwaitOtp := do
+  generated.machine_gen.machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.event
+  (self : generated.machine_gen.machine.AtAwaitOtp) :
+  Result generated.machine_gen.events.AwaitOtp
+  := do
   ok { payer := self.req.payer }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitOtp, psp_flow::events::OtpResult> for psp_flow::machine::AtAwaitOtp}]
-    Source: 'psp-flow/src/machine.rs', lines 157:0-173:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitOtp, psp_flow::values::OtpResult> for psp_flow::generated::machine_gen::machine::AtAwaitOtp}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 348:4-371:5 -/
 @[reducible]
 def
-  machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult
-  : driver_framework.machine.WaitPoint machine.AtAwaitOtp machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.AwaitOtp
-  events.OtpResult := {
-  EventInst := events.AwaitOtp.Insts.Driver_frameworkMachineEventOtpResult
+  generated.machine_gen.machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult
+  : driver_framework.machine.WaitPoint generated.machine_gen.machine.AtAwaitOtp
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.AwaitOtp values.OtpResult := {
+  EventInst :=
+    generated.machine_gen.events.AwaitOtp.Insts.Driver_frameworkMachineEventOtpResult
   event :=
-    machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.event
+    generated.machine_gen.machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.event
   resume :=
-    machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.resume
+    generated.machine_gen.machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitApproval, psp_flow::events::ApprovalResult> for psp_flow::machine::AtAwaitApproval}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 180:4-191:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitApproval, psp_flow::values::ApprovalResult> for psp_flow::generated::machine_gen::machine::AtAwaitApproval}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 377:8-398:9
     Visibility: public -/
 def
-  machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.resume
-  (self : machine.AtAwaitApproval) (result : events.ApprovalResult)
-  (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.resume
+  (self : generated.machine_gen.machine.AtAwaitApproval)
+  (result : values.ApprovalResult) (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   match result with
-  | events.ApprovalResult.Approved =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtReqPay
+  | values.ApprovalResult.Approved =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtReqPay
       { txn := self.txn, req := self.req }))
-  | events.ApprovalResult.Rejected =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyRejected
+  | values.ApprovalResult.Rejected =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyRejected
       { txn := self.txn, req := self.req, reason := values.Reason.RiskRejected
       }))
-  | events.ApprovalResult.Timeout =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyRejected
+  | values.ApprovalResult.Timeout =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyRejected
       { txn := self.txn, req := self.req, reason := values.Reason.RiskRejected
       }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitApproval, psp_flow::events::ApprovalResult> for psp_flow::machine::AtAwaitApproval}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 177:4-179:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitApproval, psp_flow::values::ApprovalResult> for psp_flow::generated::machine_gen::machine::AtAwaitApproval}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 374:8-376:9
     Visibility: public -/
 def
-  machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.event
-  (self : machine.AtAwaitApproval) : Result events.AwaitApproval := do
+  generated.machine_gen.machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.event
+  (self : generated.machine_gen.machine.AtAwaitApproval) :
+  Result generated.machine_gen.events.AwaitApproval
+  := do
   ok { req := self.req }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitApproval, psp_flow::events::ApprovalResult> for psp_flow::machine::AtAwaitApproval}]
-    Source: 'psp-flow/src/machine.rs', lines 175:0-191:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitApproval, psp_flow::values::ApprovalResult> for psp_flow::generated::machine_gen::machine::AtAwaitApproval}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 372:4-399:5 -/
 @[reducible]
 def
-  machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult
-  : driver_framework.machine.WaitPoint machine.AtAwaitApproval machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.AwaitApproval
-  events.ApprovalResult := {
+  generated.machine_gen.machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtAwaitApproval
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.AwaitApproval values.ApprovalResult := {
   EventInst :=
-    events.AwaitApproval.Insts.Driver_frameworkMachineEventApprovalResult
+    generated.machine_gen.events.AwaitApproval.Insts.Driver_frameworkMachineEventApprovalResult
   event :=
-    machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.event
+    generated.machine_gen.machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.event
   resume :=
-    machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.resume
+    generated.machine_gen.machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::ReqPay, psp_flow::events::ReqPayResponse> for psp_flow::machine::AtReqPay}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 200:4-207:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::ReqPay, psp_flow::values::ReqPayResponse> for psp_flow::generated::machine_gen::machine::AtReqPay}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 405:8-420:9
     Visibility: public -/
 def
-  machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.resume
-  (self : machine.AtReqPay) (resp : events.ReqPayResponse)
-  (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.resume
+  (self : generated.machine_gen.machine.AtReqPay)
+  (resp : values.ReqPayResponse) (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   match resp with
-  | events.ReqPayResponse.Ack =>
-    let t ← entity.TxnAuthenticated.submit self.txn self.req
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtAwaitCallback
-      { txn := t }))
-  | events.ReqPayResponse.Rejected reason =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyRejected
+  | values.ReqPayResponse.Ack =>
+    let txn ← generated.entity.TxnAuthenticated.submit self.txn self.req
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtAwaitCallback { txn }))
+  | values.ReqPayResponse.Rejected reason =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyRejected
       { txn := self.txn, req := self.req, reason }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::ReqPay, psp_flow::events::ReqPayResponse> for psp_flow::machine::AtReqPay}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 197:4-199:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::ReqPay, psp_flow::values::ReqPayResponse> for psp_flow::generated::machine_gen::machine::AtReqPay}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 402:8-404:9
     Visibility: public -/
 def
-  machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.event
-  (self : machine.AtReqPay) : Result events.ReqPay := do
+  generated.machine_gen.machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.event
+  (self : generated.machine_gen.machine.AtReqPay) :
+  Result generated.machine_gen.events.ReqPay
+  := do
   ok { req := self.req }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::ReqPay, psp_flow::events::ReqPayResponse> for psp_flow::machine::AtReqPay}]
-    Source: 'psp-flow/src/machine.rs', lines 195:0-207:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::ReqPay, psp_flow::values::ReqPayResponse> for psp_flow::generated::machine_gen::machine::AtReqPay}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 400:4-421:5 -/
 @[reducible]
 def
-  machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse
-  : driver_framework.machine.WaitPoint machine.AtReqPay machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.ReqPay
-  events.ReqPayResponse := {
-  EventInst := events.ReqPay.Insts.Driver_frameworkMachineEventReqPayResponse
+  generated.machine_gen.machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse
+  : driver_framework.machine.WaitPoint generated.machine_gen.machine.AtReqPay
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.ReqPay values.ReqPayResponse := {
+  EventInst :=
+    generated.machine_gen.events.ReqPay.Insts.Driver_frameworkMachineEventReqPayResponse
   event :=
-    machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.event
+    generated.machine_gen.machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.event
   resume :=
-    machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.resume
+    generated.machine_gen.machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyRejected}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 214:4-216:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyRejected}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 429:8-433:9
     Visibility: public -/
 def
-  machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifyRejected) (_ : Unit) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifyRejected) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnAuthenticated.reject self.txn self.req self.reason
-  let t1 ← entity.TxnFailed.terminal t
-  ok (driver_framework.machine.Next.Done t1)
+  let txn ←
+    generated.entity.TxnAuthenticated.reject self.txn self.req self.reason
+  let t ← generated.entity.TxnFailed.terminal txn
+  ok (driver_framework.machine.Next.Done t)
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyRejected}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 211:4-213:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyRejected}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 424:8-428:9
     Visibility: public -/
 def
-  machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifyRejected) : Result events.Notify := do
+  generated.machine_gen.machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifyRejected) :
+  Result generated.machine_gen.events.Notify
+  := do
   ok { status := (values.Status.Failed self.reason) }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyRejected}]
-    Source: 'psp-flow/src/machine.rs', lines 209:0-216:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyRejected}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 422:4-434:5 -/
 @[reducible]
 def
-  machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifyRejected
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig events.Notify
-  Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifyRejected
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
+  EventInst :=
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+    generated.machine_gen.machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+    generated.machine_gen.machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitCallback, psp_flow::events::Callback> for psp_flow::machine::AtAwaitCallback}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 225:4-234:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitCallback, psp_flow::values::Callback> for psp_flow::generated::machine_gen::machine::AtAwaitCallback}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 442:8-466:9
     Visibility: public -/
 def
-  machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.resume
-  (self : machine.AtAwaitCallback) (cb : events.Callback)
+  generated.machine_gen.machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.resume
+  (self : generated.machine_gen.machine.AtAwaitCallback) (cb : values.Callback)
   (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   match cb with
-  | events.Callback.Success debit_ref credit_ref =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifySuccess
+  | values.Callback.Success debit_ref credit_ref =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifySuccess
       { txn := self.txn, debit_ref, credit_ref }))
-  | events.Callback.Failed reason =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyFailed
+  | values.Callback.Failed reason =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyFailed
       { txn := self.txn, reason }))
-  | events.Callback.Deemed =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyProcessing
+  | values.Callback.Deemed =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyProcessing
       { txn := self.txn }))
-  | events.Callback.Timeout =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyProcessing
+  | values.Callback.Timeout =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyProcessing
       { txn := self.txn }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitCallback, psp_flow::events::Callback> for psp_flow::machine::AtAwaitCallback}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 222:4-224:5
+/-- [psp_flow::values::CALLBACK_TIMEOUT_SECS]
+    Source: 'psp-flow/src/values.rs', lines 93:0-93:42
+    Visibility: public -/
+@[global_simps, irreducible]
+def values.CALLBACK_TIMEOUT_SECS : Std.U64 := 30#u64
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitCallback, psp_flow::values::Callback> for psp_flow::generated::machine_gen::machine::AtAwaitCallback}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 437:8-441:9
     Visibility: public -/
 def
-  machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.event
-  (self : machine.AtAwaitCallback) : Result events.AwaitCallback := do
-  ok { timeout_secs := machine.CALLBACK_TIMEOUT_SECS }
+  generated.machine_gen.machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.event
+  (self : generated.machine_gen.machine.AtAwaitCallback) :
+  Result generated.machine_gen.events.AwaitCallback
+  := do
+  ok { timeout_secs := values.CALLBACK_TIMEOUT_SECS }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitCallback, psp_flow::events::Callback> for psp_flow::machine::AtAwaitCallback}]
-    Source: 'psp-flow/src/machine.rs', lines 220:0-234:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitCallback, psp_flow::values::Callback> for psp_flow::generated::machine_gen::machine::AtAwaitCallback}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 435:4-467:5 -/
 @[reducible]
 def
-  machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback
-  : driver_framework.machine.WaitPoint machine.AtAwaitCallback machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.AwaitCallback
-  events.Callback := {
-  EventInst := events.AwaitCallback.Insts.Driver_frameworkMachineEventCallback
+  generated.machine_gen.machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtAwaitCallback
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.AwaitCallback values.Callback := {
+  EventInst :=
+    generated.machine_gen.events.AwaitCallback.Insts.Driver_frameworkMachineEventCallback
   event :=
-    machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.event
+    generated.machine_gen.machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.event
   resume :=
-    machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.resume
+    generated.machine_gen.machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifySuccess}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 241:4-243:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifySuccess}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 475:8-479:9
     Visibility: public -/
 def
-  machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifySuccess) (_ : Unit) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifySuccess) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnSubmitted.succeed self.txn self.debit_ref self.credit_ref
-  let t1 ← entity.TxnSuccess.terminal t
-  ok (driver_framework.machine.Next.Done t1)
+  let txn ←
+    generated.entity.TxnSubmitted.succeed self.txn (some self.debit_ref)
+      self.credit_ref
+  let t ← generated.entity.TxnSuccess.terminal txn
+  ok (driver_framework.machine.Next.Done t)
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifySuccess}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 238:4-240:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifySuccess}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 470:8-474:9
     Visibility: public -/
 def
-  machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifySuccess) : Result events.Notify := do
+  generated.machine_gen.machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifySuccess) :
+  Result generated.machine_gen.events.Notify
+  := do
   ok { status := values.Status.Successful }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifySuccess}]
-    Source: 'psp-flow/src/machine.rs', lines 236:0-243:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifySuccess}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 468:4-480:5 -/
 @[reducible]
 def
-  machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifySuccess machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.Notify Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifySuccess
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
+  EventInst :=
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+    generated.machine_gen.machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+    generated.machine_gen.machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyFailed}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 250:4-252:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyFailed}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 488:8-492:9
     Visibility: public -/
 def
-  machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifyFailed) (_ : Unit) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifyFailed) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnSubmitted.fail self.txn self.reason
-  let t1 ← entity.TxnFailed.terminal t
-  ok (driver_framework.machine.Next.Done t1)
+  let txn ← generated.entity.TxnSubmitted.fail self.txn self.reason
+  let t ← generated.entity.TxnFailed.terminal txn
+  ok (driver_framework.machine.Next.Done t)
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyFailed}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 247:4-249:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyFailed}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 483:8-487:9
     Visibility: public -/
 def
-  machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifyFailed) : Result events.Notify := do
+  generated.machine_gen.machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifyFailed) :
+  Result generated.machine_gen.events.Notify
+  := do
   ok { status := (values.Status.Failed self.reason) }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyFailed}]
-    Source: 'psp-flow/src/machine.rs', lines 245:0-252:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyFailed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 481:4-493:5 -/
 @[reducible]
 def
-  machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifyFailed machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.Notify Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifyFailed
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
+  EventInst :=
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+    generated.machine_gen.machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+    generated.machine_gen.machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyProcessing}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 259:4-261:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyProcessing}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 501:8-505:9
     Visibility: public -/
 def
-  machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifyProcessing) (_ : Unit) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifyProcessing) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnSubmitted.deem self.txn
-  ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtAwaitDeemed
-    { txn := t }))
+  let txn ← generated.entity.TxnSubmitted.deem self.txn
+  ok (driver_framework.machine.Next.Wait
+    (generated.machine_gen.machine.PayerPay.AtAwaitDeemed { txn }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyProcessing}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 256:4-258:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyProcessing}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 496:8-500:9
     Visibility: public -/
 def
-  machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifyProcessing) : Result events.Notify := do
+  generated.machine_gen.machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifyProcessing) :
+  Result generated.machine_gen.events.Notify
+  := do
   ok { status := values.Status.Processing }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyProcessing}]
-    Source: 'psp-flow/src/machine.rs', lines 254:0-261:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyProcessing}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 494:4-506:5 -/
 @[reducible]
 def
-  machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifyProcessing
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig events.Notify
-  Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifyProcessing
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
+  EventInst :=
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+    generated.machine_gen.machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+    generated.machine_gen.machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitDeemedResolution, psp_flow::events::Resolution> for psp_flow::machine::AtAwaitDeemed}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 270:4-291:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitDeemedResolution, psp_flow::values::Resolution> for psp_flow::generated::machine_gen::machine::AtAwaitDeemed}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 514:8-539:9
     Visibility: public -/
 def
-  machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.resume
-  (self : machine.AtAwaitDeemed) (res : events.Resolution)
-  (cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.resume
+  (self : generated.machine_gen.machine.AtAwaitDeemed)
+  (res : values.Resolution) (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   match res with
-  | events.Resolution.DeemedSuccess credit_ref =>
-    ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyConfirmed
-      { txn := self.txn, credit_ref }))
-  | events.Resolution.DeemedFailed =>
+  | values.Resolution.DeemedSuccess credit_ref =>
     ok (driver_framework.machine.Next.Wait
-      (machine.PayerPay.AtNotifyDeemedReversed { txn := self.txn }))
-  | events.Resolution.DeadlineExpired =>
-    match cfg.deemed_policy with
-    | values.DeemedPolicy.WaitForResolution =>
-      let t ← entity.TxnDeemed.escalate_reversal self.txn
-      ok (driver_framework.machine.Next.Wait
-        (machine.PayerPay.AtNotifyReversalStart { txn := t }))
-    | values.DeemedPolicy.AutoReverse =>
-      ok (driver_framework.machine.Next.Wait
-        (machine.PayerPay.AtNotifyDeemedReversed { txn := self.txn }))
-    | values.DeemedPolicy.Escalate =>
-      ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtEscalateToOps
-        { txn := self.txn, retries_remaining := machine.MAX_OPS_RETRIES }))
+      (generated.machine_gen.machine.PayerPay.AtNotifyConfirmed
+      { txn := self.txn, credit_ref }))
+  | values.Resolution.DeemedFailed =>
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyDeemedReversed
+      { txn := self.txn }))
+  | values.Resolution.DeadlineExpired =>
+    let txn ← generated.entity.TxnDeemed.escalate_reversal self.txn
+    ok (driver_framework.machine.Next.Wait
+      (generated.machine_gen.machine.PayerPay.AtNotifyReversalStart { txn }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitDeemedResolution, psp_flow::events::Resolution> for psp_flow::machine::AtAwaitDeemed}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 267:4-269:5
+/-- [psp_flow::values::DEEMED_DEADLINE_DAYS]
+    Source: 'psp-flow/src/values.rs', lines 96:0-96:40
+    Visibility: public -/
+@[global_simps, irreducible] def values.DEEMED_DEADLINE_DAYS : Std.U64 := 3#u64
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitDeemedResolution, psp_flow::values::Resolution> for psp_flow::generated::machine_gen::machine::AtAwaitDeemed}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 509:8-513:9
     Visibility: public -/
 def
-  machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.event
-  (self : machine.AtAwaitDeemed) : Result events.AwaitDeemedResolution := do
-  ok { deadline_days := machine.DEEMED_DEADLINE_DAYS }
+  generated.machine_gen.machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.event
+  (self : generated.machine_gen.machine.AtAwaitDeemed) :
+  Result generated.machine_gen.events.AwaitDeemedResolution
+  := do
+  ok { deadline_days := values.DEEMED_DEADLINE_DAYS }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitDeemedResolution, psp_flow::events::Resolution> for psp_flow::machine::AtAwaitDeemed}]
-    Source: 'psp-flow/src/machine.rs', lines 265:0-291:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitDeemedResolution, psp_flow::values::Resolution> for psp_flow::generated::machine_gen::machine::AtAwaitDeemed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 507:4-540:5 -/
 @[reducible]
 def
-  machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution
-  : driver_framework.machine.WaitPoint machine.AtAwaitDeemed machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.AwaitDeemedResolution
-  events.Resolution := {
+  generated.machine_gen.machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtAwaitDeemed
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.AwaitDeemedResolution values.Resolution := {
   EventInst :=
-    events.AwaitDeemedResolution.Insts.Driver_frameworkMachineEventResolution
+    generated.machine_gen.events.AwaitDeemedResolution.Insts.Driver_frameworkMachineEventResolution
   event :=
-    machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.event
+    generated.machine_gen.machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.event
   resume :=
-    machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.resume
+    generated.machine_gen.machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::EscalateToOps, psp_flow::events::OpsDecision> for psp_flow::machine::AtEscalateToOps}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 298:4-321:5
+/-- [psp_flow::values::decr_retry]:
+    Source: 'psp-flow/src/values.rs', lines 116:0-118:1
+    Visibility: public -/
+def values.decr_retry (retries : Std.U8) : Result Std.U8 := do
+  ok (core.num.U8.saturating_sub retries 1#u8)
+
+/-- [psp_flow::values::can_retry]:
+    Source: 'psp-flow/src/values.rs', lines 110:0-112:1
+    Visibility: public -/
+def values.can_retry (retries : Std.U8) : Result Bool := do
+  ok (retries > 0#u8)
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::EscalateToOps, psp_flow::values::OpsDecision> for psp_flow::generated::machine_gen::machine::AtEscalateToOps}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 548:8-576:9
     Visibility: public -/
 def
-  machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.resume
-  (self : machine.AtEscalateToOps) (decision : events.OpsDecision)
-  (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.resume
+  (self : generated.machine_gen.machine.AtEscalateToOps)
+  (decision : values.OpsDecision) (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   match decision with
-  | events.OpsDecision.Reverse =>
-    let t ← entity.TxnDeemed.escalate_reversal self.txn
+  | values.OpsDecision.Reverse =>
+    let txn ← generated.entity.TxnDeemed.escalate_reversal self.txn
     ok (driver_framework.machine.Next.Wait
-      (machine.PayerPay.AtNotifyReversalStart { txn := t }))
-  | events.OpsDecision.Retry =>
-    if self.retries_remaining > 0#u8
+      (generated.machine_gen.machine.PayerPay.AtNotifyReversalStart { txn }))
+  | values.OpsDecision.Retry =>
+    let b ← values.can_retry self.retries_remaining
+    if b
     then
-      let i ← self.retries_remaining - 1#u8
-      ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtEscalateToOps
+      let i ← values.decr_retry self.retries_remaining
+      ok (driver_framework.machine.Next.Wait
+        (generated.machine_gen.machine.PayerPay.AtEscalateToOps
         { self with retries_remaining := i }))
     else
-      let t ← entity.TxnDeemed.escalate_reversal self.txn
+      let txn ← generated.entity.TxnDeemed.escalate_reversal self.txn
       ok (driver_framework.machine.Next.Wait
-        (machine.PayerPay.AtNotifyReversalStart { txn := t }))
-  | events.OpsDecision.Fail =>
+        (generated.machine_gen.machine.PayerPay.AtNotifyReversalStart 
+        { txn }))
+  | values.OpsDecision.Fail =>
     ok (driver_framework.machine.Next.Wait
-      (machine.PayerPay.AtNotifyDeemedReversed { txn := self.txn }))
+      (generated.machine_gen.machine.PayerPay.AtNotifyDeemedReversed
+      { txn := self.txn }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::EscalateToOps, psp_flow::events::OpsDecision> for psp_flow::machine::AtEscalateToOps}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 295:4-297:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::EscalateToOps, psp_flow::values::OpsDecision> for psp_flow::generated::machine_gen::machine::AtEscalateToOps}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 543:8-547:9
     Visibility: public -/
 def
-  machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.event
-  (self : machine.AtEscalateToOps) : Result events.EscalateToOps := do
+  generated.machine_gen.machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.event
+  (self : generated.machine_gen.machine.AtEscalateToOps) :
+  Result generated.machine_gen.events.EscalateToOps
+  := do
   ok { txn_id := self.txn.id }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::EscalateToOps, psp_flow::events::OpsDecision> for psp_flow::machine::AtEscalateToOps}]
-    Source: 'psp-flow/src/machine.rs', lines 293:0-321:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::EscalateToOps, psp_flow::values::OpsDecision> for psp_flow::generated::machine_gen::machine::AtEscalateToOps}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 541:4-577:5 -/
 @[reducible]
 def
-  machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision
-  : driver_framework.machine.WaitPoint machine.AtEscalateToOps machine.PayerPay
-  (entity.Txn entity.Terminal) values.FlowConfig events.EscalateToOps
-  events.OpsDecision := {
+  generated.machine_gen.machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtEscalateToOps
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.EscalateToOps values.OpsDecision := {
   EventInst :=
-    events.EscalateToOps.Insts.Driver_frameworkMachineEventOpsDecision
+    generated.machine_gen.events.EscalateToOps.Insts.Driver_frameworkMachineEventOpsDecision
   event :=
-    machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.event
+    generated.machine_gen.machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.event
   resume :=
-    machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.resume
+    generated.machine_gen.machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyConfirmed}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 328:4-330:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyConfirmed}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 585:8-589:9
     Visibility: public -/
 def
-  machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifyConfirmed) (_ : Unit) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifyConfirmed) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnDeemed.confirm self.txn self.credit_ref
-  let t1 ← entity.TxnSuccess.terminal t
-  ok (driver_framework.machine.Next.Done t1)
+  let txn ← generated.entity.TxnDeemed.confirm self.txn self.credit_ref
+  let t ← generated.entity.TxnSuccess.terminal txn
+  ok (driver_framework.machine.Next.Done t)
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyConfirmed}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 325:4-327:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyConfirmed}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 580:8-584:9
     Visibility: public -/
 def
-  machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifyConfirmed) : Result events.Notify := do
+  generated.machine_gen.machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifyConfirmed) :
+  Result generated.machine_gen.events.Notify
+  := do
   ok { status := values.Status.Confirmed }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyConfirmed}]
-    Source: 'psp-flow/src/machine.rs', lines 323:0-330:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyConfirmed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 578:4-590:5 -/
 @[reducible]
 def
-  machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifyConfirmed
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig events.Notify
-  Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifyConfirmed
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
+  EventInst :=
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+    generated.machine_gen.machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+    generated.machine_gen.machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyDeemedReversed}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 337:4-339:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyDeemedReversed}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 598:8-602:9
     Visibility: public -/
 def
-  machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifyDeemedReversed) (_ : Unit) (_cfg : values.FlowConfig)
-  :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifyDeemedReversed) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnDeemed.reverse self.txn
-  let t1 ← entity.TxnReversed.terminal t
-  ok (driver_framework.machine.Next.Done t1)
+  let txn ← generated.entity.TxnDeemed.reverse self.txn
+  let t ← generated.entity.TxnReversed.terminal txn
+  ok (driver_framework.machine.Next.Done t)
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyDeemedReversed}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 334:4-336:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyDeemedReversed}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 593:8-597:9
     Visibility: public -/
 def
-  machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifyDeemedReversed) : Result events.Notify := do
+  generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifyDeemedReversed) :
+  Result generated.machine_gen.events.Notify
+  := do
   ok { status := values.Status.Reversed }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyDeemedReversed}]
-    Source: 'psp-flow/src/machine.rs', lines 332:0-339:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyDeemedReversed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 591:4-603:5 -/
 @[reducible]
 def
-  machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifyDeemedReversed
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig events.Notify
-  Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifyDeemedReversed
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
+  EventInst :=
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+    generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+    generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyReversalStart}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 348:4-350:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyReversalStart}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 611:8-616:9
     Visibility: public -/
 def
-  machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifyReversalStart) (_ : Unit) (_cfg : values.FlowConfig)
-  :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifyReversalStart) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
   ok (driver_framework.machine.Next.Wait
-    (machine.PayerPay.AtAwaitForcedReversal { txn := self.txn }))
-
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyReversalStart}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 345:4-347:5
-    Visibility: public -/
-def
-  machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifyReversalStart) : Result events.Notify := do
-  ok { status := values.Status.ReversalInProgress }
-
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyReversalStart}]
-    Source: 'psp-flow/src/machine.rs', lines 343:0-350:6 -/
-@[reducible]
-def
-  machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifyReversalStart
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig events.Notify
-  Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
-  event :=
-    machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  resume :=
-    machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-}
-
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitForcedReversal, ()> for psp_flow::machine::AtAwaitForcedReversal}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 357:4-359:5
-    Visibility: public -/
-def
-  machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.resume
-  (self : machine.AtAwaitForcedReversal) (_ : Unit) (_cfg : values.FlowConfig)
-  :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
-  := do
-  ok (driver_framework.machine.Next.Wait (machine.PayerPay.AtNotifyReversed
+    (generated.machine_gen.machine.PayerPay.AtAwaitForcedReversal
     { txn := self.txn }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitForcedReversal, ()> for psp_flow::machine::AtAwaitForcedReversal}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 354:4-356:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyReversalStart}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 606:8-610:9
     Visibility: public -/
 def
-  machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.event
-  (self : machine.AtAwaitForcedReversal) :
-  Result events.AwaitForcedReversal
+  generated.machine_gen.machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifyReversalStart) :
+  Result generated.machine_gen.events.Notify
   := do
-  ok { deadline_days := machine.FORCED_REVERSAL_DEADLINE_DAYS }
+  ok { status := values.Status.ReversalInProgress }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::AwaitForcedReversal, ()> for psp_flow::machine::AtAwaitForcedReversal}]
-    Source: 'psp-flow/src/machine.rs', lines 352:0-359:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyReversalStart}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 604:4-617:5 -/
 @[reducible]
 def
-  machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple
-  : driver_framework.machine.WaitPoint machine.AtAwaitForcedReversal
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig
-  events.AwaitForcedReversal Unit := {
+  generated.machine_gen.machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifyReversalStart
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
   EventInst :=
-    events.AwaitForcedReversal.Insts.Driver_frameworkMachineEventTuple
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.event
+    generated.machine_gen.machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.resume
+    generated.machine_gen.machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyReversed}::resume]:
-    Source: 'psp-flow/src/machine.rs', lines 366:4-368:5
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitForcedReversal, ()> for psp_flow::generated::machine_gen::machine::AtAwaitForcedReversal}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 625:8-628:9
     Visibility: public -/
 def
-  machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
-  (self : machine.AtNotifyReversed) (_ : Unit) (_cfg : values.FlowConfig) :
-  Result (driver_framework.machine.Next machine.PayerPay (entity.Txn
-    entity.Terminal))
+  generated.machine_gen.machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.resume
+  (self : generated.machine_gen.machine.AtAwaitForcedReversal) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
   := do
-  let t ← entity.TxnReversalPending.reversed self.txn
-  let t1 ← entity.TxnReversed.terminal t
-  ok (driver_framework.machine.Next.Done t1)
+  ok (driver_framework.machine.Next.Wait
+    (generated.machine_gen.machine.PayerPay.AtNotifyReversed
+    { txn := self.txn }))
 
-/-- [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyReversed}::event]:
-    Source: 'psp-flow/src/machine.rs', lines 363:4-365:5
+/-- [psp_flow::values::FORCED_REVERSAL_DEADLINE_DAYS]
+    Source: 'psp-flow/src/values.rs', lines 99:0-99:49
+    Visibility: public -/
+@[global_simps, irreducible]
+def values.FORCED_REVERSAL_DEADLINE_DAYS : Std.U64 := 5#u64
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitForcedReversal, ()> for psp_flow::generated::machine_gen::machine::AtAwaitForcedReversal}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 620:8-624:9
     Visibility: public -/
 def
-  machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-  (self : machine.AtNotifyReversed) : Result events.Notify := do
+  generated.machine_gen.machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.event
+  (self : generated.machine_gen.machine.AtAwaitForcedReversal) :
+  Result generated.machine_gen.events.AwaitForcedReversal
+  := do
+  ok { deadline_days := values.FORCED_REVERSAL_DEADLINE_DAYS }
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::AwaitForcedReversal, ()> for psp_flow::generated::machine_gen::machine::AtAwaitForcedReversal}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 618:4-629:5 -/
+@[reducible]
+def
+  generated.machine_gen.machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtAwaitForcedReversal
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.AwaitForcedReversal Unit := {
+  EventInst :=
+    generated.machine_gen.events.AwaitForcedReversal.Insts.Driver_frameworkMachineEventTuple
+  event :=
+    generated.machine_gen.machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.event
+  resume :=
+    generated.machine_gen.machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.resume
+}
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyReversed}::resume]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 637:8-641:9
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+  (self : generated.machine_gen.machine.AtNotifyReversed) (_ : Unit)
+  (_cfg : values.FlowConfig) :
+  Result (driver_framework.machine.Next generated.machine_gen.machine.PayerPay
+    (generated.entity.Txn generated.entity.Terminal))
+  := do
+  let txn ← generated.entity.TxnReversalPending.reversed self.txn
+  let t ← generated.entity.TxnReversed.terminal txn
+  ok (driver_framework.machine.Next.Done t)
+
+/-- [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyReversed}::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 632:8-636:9
+    Visibility: public -/
+def
+  generated.machine_gen.machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+  (self : generated.machine_gen.machine.AtNotifyReversed) :
+  Result generated.machine_gen.events.Notify
+  := do
   ok { status := values.Status.Reversed }
 
-/-- Trait implementation: [psp_flow::machine::{impl driver_framework::machine::WaitPoint<psp_flow::machine::PayerPay, psp_flow::entity::Txn<psp_flow::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::events::Notify, ()> for psp_flow::machine::AtNotifyReversed}]
-    Source: 'psp-flow/src/machine.rs', lines 361:0-368:6 -/
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl driver_framework::machine::WaitPoint<psp_flow::generated::machine_gen::machine::PayerPay, psp_flow::generated::entity::Txn<psp_flow::generated::entity::Terminal>, psp_flow::values::FlowConfig, psp_flow::generated::machine_gen::events::Notify, ()> for psp_flow::generated::machine_gen::machine::AtNotifyReversed}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 630:4-642:5 -/
 @[reducible]
 def
-  machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
-  : driver_framework.machine.WaitPoint machine.AtNotifyReversed
-  machine.PayerPay (entity.Txn entity.Terminal) values.FlowConfig events.Notify
-  Unit := {
-  EventInst := events.Notify.Insts.Driver_frameworkMachineEventTuple
+  generated.machine_gen.machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple
+  : driver_framework.machine.WaitPoint
+  generated.machine_gen.machine.AtNotifyReversed
+  generated.machine_gen.machine.PayerPay (generated.entity.Txn
+  generated.entity.Terminal) values.FlowConfig
+  generated.machine_gen.events.Notify Unit := {
+  EventInst :=
+    generated.machine_gen.events.Notify.Insts.Driver_frameworkMachineEventTuple
   event :=
-    machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+    generated.machine_gen.machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
   resume :=
-    machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+    generated.machine_gen.machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
 }
 
-/-- [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::Mismatch}::clone]:
-    Source: 'psp-flow/src/machine.rs', lines 373:9-373:14
+/-- [psp_flow::generated::machine_gen::machine::event]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 644:4-666:5
     Visibility: public -/
-def machine.Mismatch.Insts.CoreCloneClone.clone
-  (self : machine.Mismatch) : Result machine.Mismatch := do
-  ok self
-
-/-- Trait implementation: [psp_flow::machine::{impl core::clone::Clone for psp_flow::machine::Mismatch}]
-    Source: 'psp-flow/src/machine.rs', lines 373:9-373:14 -/
-@[reducible]
-def machine.Mismatch.Insts.CoreCloneClone : core.clone.Clone machine.Mismatch
-  := {
-  clone := machine.Mismatch.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [psp_flow::machine::{impl core::marker::Copy for psp_flow::machine::Mismatch}]
-    Source: 'psp-flow/src/machine.rs', lines 373:16-373:20 -/
-@[reducible]
-def machine.Mismatch.Insts.CoreMarkerCopy : core.marker.Copy machine.Mismatch
-  := {
-  cloneInst := machine.Mismatch.Insts.CoreCloneClone
-}
-
-/-- [psp_flow::machine::event]:
-    Source: 'psp-flow/src/machine.rs', lines 380:0-404:1
-    Visibility: public -/
-def machine.event (s : machine.PayerPay) : Result events.AnyEvent := do
-  match s with
-  | machine.PayerPay.AtInit w =>
-    let i ←
-      machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.event
-        w
-    ok (events.AnyEvent.Init i)
-  | machine.PayerPay.AtGetPaymentIntent w =>
-    let gpi ←
-      machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.event
-        w
-    ok (events.AnyEvent.GetPaymentIntent gpi)
-  | machine.PayerPay.AtShowError w =>
-    let se ←
-      machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.event
-        w
-    ok (events.AnyEvent.ShowError se)
-  | machine.PayerPay.AtCollectMpin w =>
-    let cm ←
-      machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.event
-        w
-    ok (events.AnyEvent.CollectMpin cm)
-  | machine.PayerPay.AtAwaitOtp w =>
-    let ao ←
-      machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.event
-        w
-    ok (events.AnyEvent.AwaitOtp ao)
-  | machine.PayerPay.AtAwaitApproval w =>
-    let aa ←
-      machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.event
-        w
-    ok (events.AnyEvent.AwaitApproval aa)
-  | machine.PayerPay.AtReqPay w =>
-    let rp ←
-      machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.event
-        w
-    ok (events.AnyEvent.ReqPay rp)
-  | machine.PayerPay.AtNotifyRejected w =>
-    let n ←
-      machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-  | machine.PayerPay.AtAwaitCallback w =>
-    let ac ←
-      machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.event
-        w
-    ok (events.AnyEvent.AwaitCallback ac)
-  | machine.PayerPay.AtNotifySuccess w =>
-    let n ←
-      machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-  | machine.PayerPay.AtNotifyFailed w =>
-    let n ←
-      machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-  | machine.PayerPay.AtNotifyProcessing w =>
-    let n ←
-      machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-  | machine.PayerPay.AtAwaitDeemed w =>
-    let adr ←
-      machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.event
-        w
-    ok (events.AnyEvent.AwaitDeemedResolution adr)
-  | machine.PayerPay.AtEscalateToOps w =>
-    let eto ←
-      machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.event
-        w
-    ok (events.AnyEvent.EscalateToOps eto)
-  | machine.PayerPay.AtNotifyConfirmed w =>
-    let n ←
-      machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-  | machine.PayerPay.AtNotifyDeemedReversed w =>
-    let n ←
-      machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-  | machine.PayerPay.AtNotifyReversalStart w =>
-    let n ←
-      machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-  | machine.PayerPay.AtAwaitForcedReversal w =>
-    let afr ←
-      machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.event
-        w
-    ok (events.AnyEvent.AwaitForcedReversal afr)
-  | machine.PayerPay.AtNotifyReversed w =>
-    let n ←
-      machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
-        w
-    ok (events.AnyEvent.Notify n)
-
-/-- [psp_flow::machine::deliver]:
-    Source: 'psp-flow/src/machine.rs', lines 408:0-433:1
-    Visibility: public -/
-def machine.deliver
-  (s : machine.PayerPay) (r : events.AnyResponse) (cfg : values.FlowConfig) :
-  Result (core.result.Result (driver_framework.machine.Next machine.PayerPay
-    (entity.Txn entity.Terminal)) machine.Mismatch)
+def generated.machine_gen.machine.event
+  (s : generated.machine_gen.machine.PayerPay) :
+  Result generated.machine_gen.events.AnyEvent
   := do
   match s with
-  | machine.PayerPay.AtInit w =>
+  | generated.machine_gen.machine.PayerPay.AtInit w =>
+    let i ←
+      generated.machine_gen.machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Init i)
+  | generated.machine_gen.machine.PayerPay.AtGetPaymentIntent w =>
+    let gpi ←
+      generated.machine_gen.machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.GetPaymentIntent gpi)
+  | generated.machine_gen.machine.PayerPay.AtShowError w =>
+    let se ←
+      generated.machine_gen.machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.ShowError se)
+  | generated.machine_gen.machine.PayerPay.AtCollectMpin w =>
+    let cm ←
+      generated.machine_gen.machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.CollectMpin cm)
+  | generated.machine_gen.machine.PayerPay.AtAwaitOtp w =>
+    let ao ←
+      generated.machine_gen.machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.AwaitOtp ao)
+  | generated.machine_gen.machine.PayerPay.AtAwaitApproval w =>
+    let aa ←
+      generated.machine_gen.machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.AwaitApproval aa)
+  | generated.machine_gen.machine.PayerPay.AtReqPay w =>
+    let rp ←
+      generated.machine_gen.machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.ReqPay rp)
+  | generated.machine_gen.machine.PayerPay.AtNotifyRejected w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+  | generated.machine_gen.machine.PayerPay.AtAwaitCallback w =>
+    let ac ←
+      generated.machine_gen.machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.AwaitCallback ac)
+  | generated.machine_gen.machine.PayerPay.AtNotifySuccess w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+  | generated.machine_gen.machine.PayerPay.AtNotifyFailed w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+  | generated.machine_gen.machine.PayerPay.AtNotifyProcessing w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+  | generated.machine_gen.machine.PayerPay.AtAwaitDeemed w =>
+    let adr ←
+      generated.machine_gen.machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.AwaitDeemedResolution adr)
+  | generated.machine_gen.machine.PayerPay.AtEscalateToOps w =>
+    let eto ←
+      generated.machine_gen.machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.EscalateToOps eto)
+  | generated.machine_gen.machine.PayerPay.AtNotifyConfirmed w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+  | generated.machine_gen.machine.PayerPay.AtNotifyDeemedReversed w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+  | generated.machine_gen.machine.PayerPay.AtNotifyReversalStart w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+  | generated.machine_gen.machine.PayerPay.AtAwaitForcedReversal w =>
+    let afr ←
+      generated.machine_gen.machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.AwaitForcedReversal afr)
+  | generated.machine_gen.machine.PayerPay.AtNotifyReversed w =>
+    let n ←
+      generated.machine_gen.machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.event
+        w
+    ok (generated.machine_gen.events.AnyEvent.Notify n)
+
+/-- [psp_flow::generated::machine_gen::machine::deliver]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 668:4-691:5
+    Visibility: public -/
+def generated.machine_gen.machine.deliver
+  (s : generated.machine_gen.machine.PayerPay)
+  (r : generated.machine_gen.events.AnyResponse) (cfg : values.FlowConfig) :
+  Result (core.result.Result (driver_framework.machine.Next
+    generated.machine_gen.machine.PayerPay (generated.entity.Txn
+    generated.entity.Terminal)) generated.machine_gen.machine.Mismatch)
+  := do
+  match s with
+  | generated.machine_gen.machine.PayerPay.AtInit w =>
     match r with
-    | events.AnyResponse.Init payer =>
+    | generated.machine_gen.events.AnyResponse.PayerId r1 =>
       let n ←
-        machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.resume
-          w payer cfg
+        generated.machine_gen.machine.AtInit.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigInitPayerId.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtGetPaymentIntent w =>
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtGetPaymentIntent w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent raw =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent r1 =>
       let n ←
-        machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.resume
-          w raw cfg
+        generated.machine_gen.machine.AtGetPaymentIntent.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigGetPaymentIntentRawIntent.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtShowError w =>
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtShowError w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.resume
+        generated.machine_gen.machine.AtShowError.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigShowErrorTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtCollectMpin w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtCollectMpin w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin mpin =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin r1 =>
       let n ←
-        machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.resume
-          w mpin cfg
+        generated.machine_gen.machine.AtCollectMpin.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigCollectMpinMpin.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtAwaitOtp w =>
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtAwaitOtp w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp result =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult r1 =>
       let n ←
-        machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.resume
-          w result cfg
+        generated.machine_gen.machine.AtAwaitOtp.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitOtpOtpResult.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtAwaitApproval w =>
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtAwaitApproval w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval result =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult r1 =>
       let n ←
-        machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.resume
-          w result cfg
+        generated.machine_gen.machine.AtAwaitApproval.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitApprovalApprovalResult.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtReqPay w =>
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtReqPay w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay resp =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse r1 =>
       let n ←
-        machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.resume
-          w resp cfg
+        generated.machine_gen.machine.AtReqPay.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigReqPayReqPayResponse.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtNotifyRejected w =>
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtNotifyRejected w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifyRejected.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtAwaitCallback w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtAwaitCallback w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback cb =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback r1 =>
       let n ←
-        machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.resume
-          w cb cfg
+        generated.machine_gen.machine.AtAwaitCallback.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitCallbackCallback.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtNotifySuccess w =>
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtNotifySuccess w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifySuccess.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtNotifyFailed w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtNotifyFailed w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifyFailed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtNotifyProcessing w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtNotifyProcessing w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifyProcessing.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtAwaitDeemed w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtAwaitDeemed w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution res =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution r1 =>
       let n ←
-        machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.resume
-          w res cfg
+        generated.machine_gen.machine.AtAwaitDeemed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitDeemedResolutionResolution.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtEscalateToOps w =>
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtEscalateToOps w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision decision =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision r1 =>
       let n ←
-        machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.resume
-          w decision cfg
+        generated.machine_gen.machine.AtEscalateToOps.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigEscalateToOpsOpsDecision.resume
+          w r1 cfg
       ok (core.result.Result.Ok n)
-  | machine.PayerPay.AtNotifyConfirmed w =>
+  | generated.machine_gen.machine.PayerPay.AtNotifyConfirmed w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifyConfirmed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtNotifyDeemedReversed w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtNotifyDeemedReversed w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifyDeemedReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtNotifyReversalStart w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtNotifyReversalStart w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifyReversalStart.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtAwaitForcedReversal w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtAwaitForcedReversal w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.resume
+        generated.machine_gen.machine.AtAwaitForcedReversal.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigAwaitForcedReversalTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-  | machine.PayerPay.AtNotifyReversed w =>
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+  | generated.machine_gen.machine.PayerPay.AtNotifyReversed w =>
     match r with
-    | events.AnyResponse.Init _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Intent _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Mpin _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Unit =>
+    | generated.machine_gen.events.AnyResponse.PayerId _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.RawIntent _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Unit =>
       let n ←
-        machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
+        generated.machine_gen.machine.AtNotifyReversed.Insts.Driver_frameworkMachineWaitPointPayerPayTxnTerminalFlowConfigNotifyTuple.resume
           w () cfg
       ok (core.result.Result.Ok n)
-    | events.AnyResponse.Otp _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Approval _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.ReqPay _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Callback _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.Resolution _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
-    | events.AnyResponse.OpsDecision _ =>
-      ok (core.result.Result.Err machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Mpin _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OtpResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ApprovalResult _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.ReqPayResponse _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Callback _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.Resolution _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+    | generated.machine_gen.events.AnyResponse.OpsDecision _ =>
+      ok (core.result.Result.Err
+        generated.machine_gen.machine.Mismatch.ResponseMismatch)
+
+/-- [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::Mismatch}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 693:13-693:18
+    Visibility: public -/
+def generated.machine_gen.machine.Mismatch.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.machine.Mismatch) :
+  Result generated.machine_gen.machine.Mismatch
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::clone::Clone for psp_flow::generated::machine_gen::machine::Mismatch}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 693:13-693:18 -/
+@[reducible]
+def generated.machine_gen.machine.Mismatch.Insts.CoreCloneClone :
+  core.clone.Clone generated.machine_gen.machine.Mismatch := {
+  clone := generated.machine_gen.machine.Mismatch.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::machine::{impl core::marker::Copy for psp_flow::generated::machine_gen::machine::Mismatch}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 693:20-693:24 -/
+@[reducible]
+def generated.machine_gen.machine.Mismatch.Insts.CoreMarkerCopy :
+  core.marker.Copy generated.machine_gen.machine.Mismatch := {
+  cloneInst := generated.machine_gen.machine.Mismatch.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::{impl core::clone::Clone for psp_flow::generated::machine_gen::FlowContext}::clone]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 700:9-700:14
+    Visibility: public -/
+def generated.machine_gen.FlowContext.Insts.CoreCloneClone.clone
+  (self : generated.machine_gen.FlowContext) :
+  Result generated.machine_gen.FlowContext
+  := do
+  ok self
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::{impl core::clone::Clone for psp_flow::generated::machine_gen::FlowContext}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 700:9-700:14 -/
+@[reducible]
+def generated.machine_gen.FlowContext.Insts.CoreCloneClone : core.clone.Clone
+  generated.machine_gen.FlowContext := {
+  clone := generated.machine_gen.FlowContext.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::{impl core::marker::Copy for psp_flow::generated::machine_gen::FlowContext}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 700:16-700:20 -/
+@[reducible]
+def generated.machine_gen.FlowContext.Insts.CoreMarkerCopy : core.marker.Copy
+  generated.machine_gen.FlowContext := {
+  cloneInst := generated.machine_gen.FlowContext.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::generated::machine_gen::{impl core::default::Default for psp_flow::generated::machine_gen::FlowContext}::default]:
+    Source: 'psp-flow/src/generated/machine.rs', lines 700:22-700:29
+    Visibility: public -/
+def generated.machine_gen.FlowContext.Insts.CoreDefaultDefault.default
+  : Result generated.machine_gen.FlowContext := do
+  ok generated.machine_gen.FlowContext.Empty
+
+/-- Trait implementation: [psp_flow::generated::machine_gen::{impl core::default::Default for psp_flow::generated::machine_gen::FlowContext}]
+    Source: 'psp-flow/src/generated/machine.rs', lines 700:22-700:29 -/
+@[reducible]
+def generated.machine_gen.FlowContext.Insts.CoreDefaultDefault :
+  core.default.Default generated.machine_gen.FlowContext := {
+  default := generated.machine_gen.FlowContext.Insts.CoreDefaultDefault.default
+}
 
 /-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::PayerId}::clone]:
     Source: 'psp-flow/src/values.rs', lines 3:9-3:14
@@ -3260,15 +3574,26 @@ def values.PayRequest.Insts.CoreMarkerCopy : core.marker.Copy values.PayRequest
   cloneInst := values.PayRequest.Insts.CoreCloneClone
 }
 
+/-- [psp_flow::values::HIGH_VALUE_THRESHOLD]
+    Source: 'psp-flow/src/values.rs', lines 90:0-90:48
+    Visibility: public -/
+@[global_simps, irreducible]
+def values.HIGH_VALUE_THRESHOLD : Std.U64 := 1000000#u64
+
+/-- [psp_flow::values::MAX_OPS_RETRIES]
+    Source: 'psp-flow/src/values.rs', lines 102:0-102:34
+    Visibility: public -/
+@[global_simps, irreducible] def values.MAX_OPS_RETRIES : Std.U8 := 3#u8
+
 /-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::DeemedPolicy}::clone]:
-    Source: 'psp-flow/src/values.rs', lines 97:9-97:14
+    Source: 'psp-flow/src/values.rs', lines 125:9-125:14
     Visibility: public -/
 def values.DeemedPolicy.Insts.CoreCloneClone.clone
   (self : values.DeemedPolicy) : Result values.DeemedPolicy := do
   ok self
 
 /-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::DeemedPolicy}]
-    Source: 'psp-flow/src/values.rs', lines 97:9-97:14 -/
+    Source: 'psp-flow/src/values.rs', lines 125:9-125:14 -/
 @[reducible]
 def values.DeemedPolicy.Insts.CoreCloneClone : core.clone.Clone
   values.DeemedPolicy := {
@@ -3276,7 +3601,7 @@ def values.DeemedPolicy.Insts.CoreCloneClone : core.clone.Clone
 }
 
 /-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::DeemedPolicy}]
-    Source: 'psp-flow/src/values.rs', lines 97:16-97:20 -/
+    Source: 'psp-flow/src/values.rs', lines 125:16-125:20 -/
 @[reducible]
 def values.DeemedPolicy.Insts.CoreMarkerCopy : core.marker.Copy
   values.DeemedPolicy := {
@@ -3284,14 +3609,14 @@ def values.DeemedPolicy.Insts.CoreMarkerCopy : core.marker.Copy
 }
 
 /-- [psp_flow::values::{impl core::default::Default for psp_flow::values::DeemedPolicy}::default]:
-    Source: 'psp-flow/src/values.rs', lines 97:22-97:29
+    Source: 'psp-flow/src/values.rs', lines 125:22-125:29
     Visibility: public -/
 def values.DeemedPolicy.Insts.CoreDefaultDefault.default
   : Result values.DeemedPolicy := do
   ok values.DeemedPolicy.WaitForResolution
 
 /-- Trait implementation: [psp_flow::values::{impl core::default::Default for psp_flow::values::DeemedPolicy}]
-    Source: 'psp-flow/src/values.rs', lines 97:22-97:29 -/
+    Source: 'psp-flow/src/values.rs', lines 125:22-125:29 -/
 @[reducible]
 def values.DeemedPolicy.Insts.CoreDefaultDefault : core.default.Default
   values.DeemedPolicy := {
@@ -3299,14 +3624,14 @@ def values.DeemedPolicy.Insts.CoreDefaultDefault : core.default.Default
 }
 
 /-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::HighValueMode}::clone]:
-    Source: 'psp-flow/src/values.rs', lines 112:9-112:14
+    Source: 'psp-flow/src/values.rs', lines 140:9-140:14
     Visibility: public -/
 def values.HighValueMode.Insts.CoreCloneClone.clone
   (self : values.HighValueMode) : Result values.HighValueMode := do
   ok self
 
 /-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::HighValueMode}]
-    Source: 'psp-flow/src/values.rs', lines 112:9-112:14 -/
+    Source: 'psp-flow/src/values.rs', lines 140:9-140:14 -/
 @[reducible]
 def values.HighValueMode.Insts.CoreCloneClone : core.clone.Clone
   values.HighValueMode := {
@@ -3314,7 +3639,7 @@ def values.HighValueMode.Insts.CoreCloneClone : core.clone.Clone
 }
 
 /-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::HighValueMode}]
-    Source: 'psp-flow/src/values.rs', lines 112:16-112:20 -/
+    Source: 'psp-flow/src/values.rs', lines 140:16-140:20 -/
 @[reducible]
 def values.HighValueMode.Insts.CoreMarkerCopy : core.marker.Copy
   values.HighValueMode := {
@@ -3322,14 +3647,14 @@ def values.HighValueMode.Insts.CoreMarkerCopy : core.marker.Copy
 }
 
 /-- [psp_flow::values::{impl core::default::Default for psp_flow::values::HighValueMode}::default]:
-    Source: 'psp-flow/src/values.rs', lines 112:22-112:29
+    Source: 'psp-flow/src/values.rs', lines 140:22-140:29
     Visibility: public -/
 def values.HighValueMode.Insts.CoreDefaultDefault.default
   : Result values.HighValueMode := do
   ok values.HighValueMode.Standard
 
 /-- Trait implementation: [psp_flow::values::{impl core::default::Default for psp_flow::values::HighValueMode}]
-    Source: 'psp-flow/src/values.rs', lines 112:22-112:29 -/
+    Source: 'psp-flow/src/values.rs', lines 140:22-140:29 -/
 @[reducible]
 def values.HighValueMode.Insts.CoreDefaultDefault : core.default.Default
   values.HighValueMode := {
@@ -3337,14 +3662,14 @@ def values.HighValueMode.Insts.CoreDefaultDefault : core.default.Default
 }
 
 /-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::FlowConfig}::clone]:
-    Source: 'psp-flow/src/values.rs', lines 128:9-128:14
+    Source: 'psp-flow/src/values.rs', lines 156:9-156:14
     Visibility: public -/
 def values.FlowConfig.Insts.CoreCloneClone.clone
   (self : values.FlowConfig) : Result values.FlowConfig := do
   ok self
 
 /-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::FlowConfig}]
-    Source: 'psp-flow/src/values.rs', lines 128:9-128:14 -/
+    Source: 'psp-flow/src/values.rs', lines 156:9-156:14 -/
 @[reducible]
 def values.FlowConfig.Insts.CoreCloneClone : core.clone.Clone values.FlowConfig
   := {
@@ -3352,7 +3677,7 @@ def values.FlowConfig.Insts.CoreCloneClone : core.clone.Clone values.FlowConfig
 }
 
 /-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::FlowConfig}]
-    Source: 'psp-flow/src/values.rs', lines 128:16-128:20 -/
+    Source: 'psp-flow/src/values.rs', lines 156:16-156:20 -/
 @[reducible]
 def values.FlowConfig.Insts.CoreMarkerCopy : core.marker.Copy values.FlowConfig
   := {
@@ -3360,7 +3685,7 @@ def values.FlowConfig.Insts.CoreMarkerCopy : core.marker.Copy values.FlowConfig
 }
 
 /-- [psp_flow::values::{impl core::default::Default for psp_flow::values::FlowConfig}::default]:
-    Source: 'psp-flow/src/values.rs', lines 128:22-128:29
+    Source: 'psp-flow/src/values.rs', lines 156:22-156:29
     Visibility: public -/
 def values.FlowConfig.Insts.CoreDefaultDefault.default
   : Result values.FlowConfig := do
@@ -3369,11 +3694,149 @@ def values.FlowConfig.Insts.CoreDefaultDefault.default
   ok { deemed_policy := dp, high_value_mode := hvm }
 
 /-- Trait implementation: [psp_flow::values::{impl core::default::Default for psp_flow::values::FlowConfig}]
-    Source: 'psp-flow/src/values.rs', lines 128:22-128:29 -/
+    Source: 'psp-flow/src/values.rs', lines 156:22-156:29 -/
 @[reducible]
 def values.FlowConfig.Insts.CoreDefaultDefault : core.default.Default
   values.FlowConfig := {
   default := values.FlowConfig.Insts.CoreDefaultDefault.default
+}
+
+/-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::OtpResult}::clone]:
+    Source: 'psp-flow/src/values.rs', lines 171:9-171:14
+    Visibility: public -/
+def values.OtpResult.Insts.CoreCloneClone.clone
+  (self : values.OtpResult) : Result values.OtpResult := do
+  ok self
+
+/-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::OtpResult}]
+    Source: 'psp-flow/src/values.rs', lines 171:9-171:14 -/
+@[reducible]
+def values.OtpResult.Insts.CoreCloneClone : core.clone.Clone values.OtpResult
+  := {
+  clone := values.OtpResult.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::OtpResult}]
+    Source: 'psp-flow/src/values.rs', lines 171:16-171:20 -/
+@[reducible]
+def values.OtpResult.Insts.CoreMarkerCopy : core.marker.Copy values.OtpResult
+  := {
+  cloneInst := values.OtpResult.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::ApprovalResult}::clone]:
+    Source: 'psp-flow/src/values.rs', lines 181:9-181:14
+    Visibility: public -/
+def values.ApprovalResult.Insts.CoreCloneClone.clone
+  (self : values.ApprovalResult) : Result values.ApprovalResult := do
+  ok self
+
+/-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::ApprovalResult}]
+    Source: 'psp-flow/src/values.rs', lines 181:9-181:14 -/
+@[reducible]
+def values.ApprovalResult.Insts.CoreCloneClone : core.clone.Clone
+  values.ApprovalResult := {
+  clone := values.ApprovalResult.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::ApprovalResult}]
+    Source: 'psp-flow/src/values.rs', lines 181:16-181:20 -/
+@[reducible]
+def values.ApprovalResult.Insts.CoreMarkerCopy : core.marker.Copy
+  values.ApprovalResult := {
+  cloneInst := values.ApprovalResult.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::ReqPayResponse}::clone]:
+    Source: 'psp-flow/src/values.rs', lines 191:9-191:14
+    Visibility: public -/
+def values.ReqPayResponse.Insts.CoreCloneClone.clone
+  (self : values.ReqPayResponse) : Result values.ReqPayResponse := do
+  ok self
+
+/-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::ReqPayResponse}]
+    Source: 'psp-flow/src/values.rs', lines 191:9-191:14 -/
+@[reducible]
+def values.ReqPayResponse.Insts.CoreCloneClone : core.clone.Clone
+  values.ReqPayResponse := {
+  clone := values.ReqPayResponse.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::ReqPayResponse}]
+    Source: 'psp-flow/src/values.rs', lines 191:16-191:20 -/
+@[reducible]
+def values.ReqPayResponse.Insts.CoreMarkerCopy : core.marker.Copy
+  values.ReqPayResponse := {
+  cloneInst := values.ReqPayResponse.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::Callback}::clone]:
+    Source: 'psp-flow/src/values.rs', lines 200:9-200:14
+    Visibility: public -/
+def values.Callback.Insts.CoreCloneClone.clone
+  (self : values.Callback) : Result values.Callback := do
+  ok self
+
+/-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::Callback}]
+    Source: 'psp-flow/src/values.rs', lines 200:9-200:14 -/
+@[reducible]
+def values.Callback.Insts.CoreCloneClone : core.clone.Clone values.Callback
+  := {
+  clone := values.Callback.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::Callback}]
+    Source: 'psp-flow/src/values.rs', lines 200:16-200:20 -/
+@[reducible]
+def values.Callback.Insts.CoreMarkerCopy : core.marker.Copy values.Callback
+  := {
+  cloneInst := values.Callback.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::Resolution}::clone]:
+    Source: 'psp-flow/src/values.rs', lines 211:9-211:14
+    Visibility: public -/
+def values.Resolution.Insts.CoreCloneClone.clone
+  (self : values.Resolution) : Result values.Resolution := do
+  ok self
+
+/-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::Resolution}]
+    Source: 'psp-flow/src/values.rs', lines 211:9-211:14 -/
+@[reducible]
+def values.Resolution.Insts.CoreCloneClone : core.clone.Clone values.Resolution
+  := {
+  clone := values.Resolution.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::Resolution}]
+    Source: 'psp-flow/src/values.rs', lines 211:16-211:20 -/
+@[reducible]
+def values.Resolution.Insts.CoreMarkerCopy : core.marker.Copy values.Resolution
+  := {
+  cloneInst := values.Resolution.Insts.CoreCloneClone
+}
+
+/-- [psp_flow::values::{impl core::clone::Clone for psp_flow::values::OpsDecision}::clone]:
+    Source: 'psp-flow/src/values.rs', lines 221:9-221:14
+    Visibility: public -/
+def values.OpsDecision.Insts.CoreCloneClone.clone
+  (self : values.OpsDecision) : Result values.OpsDecision := do
+  ok self
+
+/-- Trait implementation: [psp_flow::values::{impl core::clone::Clone for psp_flow::values::OpsDecision}]
+    Source: 'psp-flow/src/values.rs', lines 221:9-221:14 -/
+@[reducible]
+def values.OpsDecision.Insts.CoreCloneClone : core.clone.Clone
+  values.OpsDecision := {
+  clone := values.OpsDecision.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [psp_flow::values::{impl core::marker::Copy for psp_flow::values::OpsDecision}]
+    Source: 'psp-flow/src/values.rs', lines 221:16-221:20 -/
+@[reducible]
+def values.OpsDecision.Insts.CoreMarkerCopy : core.marker.Copy
+  values.OpsDecision := {
+  cloneInst := values.OpsDecision.Insts.CoreCloneClone
 }
 
 end psp_flow

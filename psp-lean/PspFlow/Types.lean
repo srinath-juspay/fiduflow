@@ -10,6 +10,7 @@ set_option linter.unusedVariables false
 set_option linter.style.whitespace false
 set_option linter.style.setOption false
 set_option linter.style.longLine false
+-- set_option linter.internalConstructors false -- Not supported
 
 /- You can set the `maxHeartbeats` value with the `-max-heartbeats` CLI option -/
 set_option maxHeartbeats 1000000
@@ -56,10 +57,10 @@ structure driver_framework.machine.WaitPoint (Self : Type _) (S : Type _) (D :
 @[reducible]
 def values.PayerId := Std.U64
 
-/-- [psp_flow::entity::Initiated]
-    Source: 'psp-flow/src/entity.rs', lines 8:0-8:43
+/-- [psp_flow::generated::entity::Initiated]
+    Source: 'psp-flow/src/generated/entity.rs', lines 9:0-11:1
     Visibility: public -/
-structure entity.Initiated where
+structure generated.entity.Initiated where
   payer : values.PayerId
 
 /-- [psp_flow::values::Amount]
@@ -81,16 +82,23 @@ structure values.ValidIntent where
   payee : values.Vpa
   amount : values.Amount
 
+/-- [psp_flow::generated::entity::Validated]
+    Source: 'psp-flow/src/generated/entity.rs', lines 15:0-18:1
+    Visibility: public -/
+structure generated.entity.Validated where
+  payer : values.PayerId
+  intent : values.ValidIntent
+
 /-- [psp_flow::values::Mpin]
     Source: 'psp-flow/src/values.rs', lines 22:0-22:25
     Visibility: public -/
 @[reducible]
 def values.Mpin := Std.U32
 
-/-- [psp_flow::entity::Authenticated]
-    Source: 'psp-flow/src/entity.rs', lines 12:0-12:88
+/-- [psp_flow::generated::entity::Authenticated]
+    Source: 'psp-flow/src/generated/entity.rs', lines 22:0-26:1
     Visibility: public -/
-structure entity.Authenticated where
+structure generated.entity.Authenticated where
   payer : values.PayerId
   intent : values.ValidIntent
   mpin : values.Mpin
@@ -104,22 +112,22 @@ structure values.PayRequest where
   amount : values.Amount
   mpin : values.Mpin
 
-/-- [psp_flow::entity::Submitted]
-    Source: 'psp-flow/src/entity.rs', lines 16:0-16:44
+/-- [psp_flow::generated::entity::Submitted]
+    Source: 'psp-flow/src/generated/entity.rs', lines 30:0-32:1
     Visibility: public -/
-structure entity.Submitted where
+structure generated.entity.Submitted where
   req : values.PayRequest
 
-/-- [psp_flow::entity::Deemed]
-    Source: 'psp-flow/src/entity.rs', lines 20:0-20:41
+/-- [psp_flow::generated::entity::Deemed]
+    Source: 'psp-flow/src/generated/entity.rs', lines 36:0-38:1
     Visibility: public -/
-structure entity.Deemed where
+structure generated.entity.Deemed where
   req : values.PayRequest
 
-/-- [psp_flow::entity::ReversalPending]
-    Source: 'psp-flow/src/entity.rs', lines 24:0-24:50
+/-- [psp_flow::generated::entity::ReversalPending]
+    Source: 'psp-flow/src/generated/entity.rs', lines 42:0-44:1
     Visibility: public -/
-structure entity.ReversalPending where
+structure generated.entity.ReversalPending where
   req : values.PayRequest
 
 /-- [psp_flow::values::Ref]
@@ -128,10 +136,10 @@ structure entity.ReversalPending where
 @[reducible]
 def values.Ref := Std.U64
 
-/-- [psp_flow::entity::Success]
-    Source: 'psp-flow/src/entity.rs', lines 28:0-28:91
+/-- [psp_flow::generated::entity::Success]
+    Source: 'psp-flow/src/generated/entity.rs', lines 48:0-52:1
     Visibility: public -/
-structure entity.Success where
+structure generated.entity.Success where
   req : values.PayRequest
   debit_ref : Option values.Ref
   credit_ref : values.Ref
@@ -148,34 +156,34 @@ inductive values.Reason where
 | BankDeclined : values.Reason
 | RiskRejected : values.Reason
 
-/-- [psp_flow::entity::Failed]
-    Source: 'psp-flow/src/entity.rs', lines 32:0-32:61
+/-- [psp_flow::generated::entity::Failed]
+    Source: 'psp-flow/src/generated/entity.rs', lines 56:0-59:1
     Visibility: public -/
-structure entity.Failed where
+structure generated.entity.Failed where
   req : values.PayRequest
   reason : values.Reason
 
-/-- [psp_flow::entity::Reversed]
-    Source: 'psp-flow/src/entity.rs', lines 36:0-36:43
+/-- [psp_flow::generated::entity::Reversed]
+    Source: 'psp-flow/src/generated/entity.rs', lines 63:0-65:1
     Visibility: public -/
-structure entity.Reversed where
+structure generated.entity.Reversed where
   req : values.PayRequest
 
-/-- [psp_flow::entity::Abandoned]
-    Source: 'psp-flow/src/entity.rs', lines 40:0-40:43
+/-- [psp_flow::generated::entity::Abandoned]
+    Source: 'psp-flow/src/generated/entity.rs', lines 69:0-71:1
     Visibility: public -/
-structure entity.Abandoned where
+structure generated.entity.Abandoned where
   payer : values.PayerId
 
-/-- [psp_flow::entity::Terminal]
-    Source: 'psp-flow/src/entity.rs', lines 45:0-50:1
+/-- [psp_flow::generated::entity::Terminal]
+    Source: 'psp-flow/src/generated/entity.rs', lines 76:0-81:1
     Visibility: public -/
 @[discriminant isize]
-inductive entity.Terminal where
-| Success : entity.Success → entity.Terminal
-| Failed : entity.Failed → entity.Terminal
-| Reversed : entity.Reversed → entity.Terminal
-| Abandoned : entity.Abandoned → entity.Terminal
+inductive generated.entity.Terminal where
+| Success : generated.entity.Success → generated.entity.Terminal
+| Failed : generated.entity.Failed → generated.entity.Terminal
+| Reversed : generated.entity.Reversed → generated.entity.Terminal
+| Abandoned : generated.entity.Abandoned → generated.entity.Terminal
 
 /-- [psp_flow::values::TxnId]
     Source: 'psp-flow/src/values.rs', lines 32:0-32:26
@@ -183,32 +191,17 @@ inductive entity.Terminal where
 @[reducible]
 def values.TxnId := Std.U64
 
-/-- [psp_flow::entity::Txn]
-    Source: 'psp-flow/src/entity.rs', lines 57:0-60:1
+/-- [psp_flow::generated::entity::Txn]
+    Source: 'psp-flow/src/generated/entity.rs', lines 86:0-89:1
     Visibility: public -/
-structure entity.Txn (S : Type _) where
+structure generated.entity.Txn (S : Type _) where
   id : values.TxnId
   data : S
 
-/-- [psp_flow::events::Party]
-    Source: 'psp-flow/src/events.rs', lines 16:0-16:37
+/-- [psp_flow::generated::machine_gen::events::GetPaymentIntent]
+    Source: 'psp-flow/src/generated/machine.rs', lines 11:4-13:5
     Visibility: public -/
-@[discriminant isize]
-inductive events.Party where
-| System : events.Party
-| User : events.Party
-| Npci : events.Party
-
-/-- [psp_flow::events::Init]
-    Source: 'psp-flow/src/events.rs', lines 23:0-23:33
-    Visibility: public -/
-structure events.Init where
-  id : values.TxnId
-
-/-- [psp_flow::events::GetPaymentIntent]
-    Source: 'psp-flow/src/events.rs', lines 30:0-30:50
-    Visibility: public -/
-structure events.GetPaymentIntent where
+structure generated.machine_gen.events.GetPaymentIntent where
   payer : values.PayerId
 
 /-- [psp_flow::values::RawIntent]
@@ -218,16 +211,16 @@ structure values.RawIntent where
   payee : values.Vpa
   amount : values.Amount
 
-/-- [psp_flow::events::ShowError]
-    Source: 'psp-flow/src/events.rs', lines 35:0-35:43
+/-- [psp_flow::generated::machine_gen::events::ShowError]
+    Source: 'psp-flow/src/generated/machine.rs', lines 19:4-21:5
     Visibility: public -/
-structure events.ShowError where
+structure generated.machine_gen.events.ShowError where
   reason : values.Reason
 
-/-- [psp_flow::events::CollectMpin]
-    Source: 'psp-flow/src/events.rs', lines 40:0-40:70
+/-- [psp_flow::generated::machine_gen::events::CollectMpin]
+    Source: 'psp-flow/src/generated/machine.rs', lines 27:4-30:5
     Visibility: public -/
-structure events.CollectMpin where
+structure generated.machine_gen.events.CollectMpin where
   payer : values.PayerId
   intent : values.ValidIntent
 
@@ -243,295 +236,366 @@ inductive values.Status where
 | Reversed : values.Status
 | ReversalInProgress : values.Status
 
-/-- [psp_flow::events::Notify]
-    Source: 'psp-flow/src/events.rs', lines 45:0-45:40
+/-- [psp_flow::generated::machine_gen::events::Notify]
+    Source: 'psp-flow/src/generated/machine.rs', lines 36:4-38:5
     Visibility: public -/
-structure events.Notify where
+structure generated.machine_gen.events.Notify where
   status : values.Status
 
-/-- [psp_flow::events::AwaitOtp]
-    Source: 'psp-flow/src/events.rs', lines 53:0-53:42
+/-- [psp_flow::generated::machine_gen::events::AwaitOtp]
+    Source: 'psp-flow/src/generated/machine.rs', lines 44:4-46:5
     Visibility: public -/
-structure events.AwaitOtp where
+structure generated.machine_gen.events.AwaitOtp where
   payer : values.PayerId
 
-/-- [psp_flow::events::OtpResult]
-    Source: 'psp-flow/src/events.rs', lines 56:0-60:1
+/-- [psp_flow::values::OtpResult]
+    Source: 'psp-flow/src/values.rs', lines 174:0-178:1
     Visibility: public -/
 @[discriminant isize]
-inductive events.OtpResult where
-| Valid : events.OtpResult
-| Invalid : events.OtpResult
-| Timeout : events.OtpResult
+inductive values.OtpResult where
+| Valid : values.OtpResult
+| Invalid : values.OtpResult
+| Timeout : values.OtpResult
 
-/-- [psp_flow::events::AwaitApproval]
-    Source: 'psp-flow/src/events.rs', lines 66:0-66:48
+/-- [psp_flow::generated::machine_gen::events::AwaitApproval]
+    Source: 'psp-flow/src/generated/machine.rs', lines 52:4-54:5
     Visibility: public -/
-structure events.AwaitApproval where
+structure generated.machine_gen.events.AwaitApproval where
   req : values.PayRequest
 
-/-- [psp_flow::events::ApprovalResult]
-    Source: 'psp-flow/src/events.rs', lines 69:0-73:1
+/-- [psp_flow::values::ApprovalResult]
+    Source: 'psp-flow/src/values.rs', lines 184:0-188:1
     Visibility: public -/
 @[discriminant isize]
-inductive events.ApprovalResult where
-| Approved : events.ApprovalResult
-| Rejected : events.ApprovalResult
-| Timeout : events.ApprovalResult
+inductive values.ApprovalResult where
+| Approved : values.ApprovalResult
+| Rejected : values.ApprovalResult
+| Timeout : values.ApprovalResult
 
-/-- [psp_flow::events::EscalateToOps]
-    Source: 'psp-flow/src/events.rs', lines 81:0-81:46
+/-- [psp_flow::generated::machine_gen::events::ReqPay]
+    Source: 'psp-flow/src/generated/machine.rs', lines 60:4-62:5
     Visibility: public -/
-structure events.EscalateToOps where
-  txn_id : values.TxnId
-
-/-- [psp_flow::events::OpsDecision]
-    Source: 'psp-flow/src/events.rs', lines 84:0-91:1
-    Visibility: public -/
-@[discriminant isize]
-inductive events.OpsDecision where
-| Reverse : events.OpsDecision
-| Retry : events.OpsDecision
-| Fail : events.OpsDecision
-
-/-- [psp_flow::events::ReqPay]
-    Source: 'psp-flow/src/events.rs', lines 98:0-98:41
-    Visibility: public -/
-structure events.ReqPay where
+structure generated.machine_gen.events.ReqPay where
   req : values.PayRequest
 
-/-- [psp_flow::events::ReqPayResponse]
-    Source: 'psp-flow/src/events.rs', lines 101:0-101:60
+/-- [psp_flow::values::ReqPayResponse]
+    Source: 'psp-flow/src/values.rs', lines 194:0-197:1
     Visibility: public -/
 @[discriminant isize]
-inductive events.ReqPayResponse where
-| Ack : events.ReqPayResponse
-| Rejected : values.Reason → events.ReqPayResponse
+inductive values.ReqPayResponse where
+| Ack : values.ReqPayResponse
+| Rejected : values.Reason → values.ReqPayResponse
 
-/-- [psp_flow::events::AwaitCallback]
-    Source: 'psp-flow/src/events.rs', lines 106:0-106:50
+/-- [psp_flow::generated::machine_gen::events::AwaitCallback]
+    Source: 'psp-flow/src/generated/machine.rs', lines 68:4-70:5
     Visibility: public -/
-structure events.AwaitCallback where
+structure generated.machine_gen.events.AwaitCallback where
   timeout_secs : Std.U64
 
-/-- [psp_flow::events::Callback]
-    Source: 'psp-flow/src/events.rs', lines 109:0-114:1
+/-- [psp_flow::values::Callback]
+    Source: 'psp-flow/src/values.rs', lines 203:0-208:1
     Visibility: public -/
 @[discriminant isize]
-inductive events.Callback where
-| Success : values.Ref → values.Ref → events.Callback
-| Failed : values.Reason → events.Callback
-| Deemed : events.Callback
-| Timeout : events.Callback
+inductive values.Callback where
+| Success : values.Ref → values.Ref → values.Callback
+| Failed : values.Reason → values.Callback
+| Deemed : values.Callback
+| Timeout : values.Callback
 
-/-- [psp_flow::events::AwaitDeemedResolution]
-    Source: 'psp-flow/src/events.rs', lines 119:0-119:59
+/-- [psp_flow::generated::machine_gen::events::AwaitDeemedResolution]
+    Source: 'psp-flow/src/generated/machine.rs', lines 76:4-78:5
     Visibility: public -/
-structure events.AwaitDeemedResolution where
+structure generated.machine_gen.events.AwaitDeemedResolution where
   deadline_days : Std.U64
 
-/-- [psp_flow::events::Resolution]
-    Source: 'psp-flow/src/events.rs', lines 122:0-126:1
+/-- [psp_flow::values::Resolution]
+    Source: 'psp-flow/src/values.rs', lines 214:0-218:1
     Visibility: public -/
 @[discriminant isize]
-inductive events.Resolution where
-| DeemedSuccess : values.Ref → events.Resolution
-| DeemedFailed : events.Resolution
-| DeadlineExpired : events.Resolution
+inductive values.Resolution where
+| DeemedSuccess : values.Ref → values.Resolution
+| DeemedFailed : values.Resolution
+| DeadlineExpired : values.Resolution
 
-/-- [psp_flow::events::AwaitForcedReversal]
-    Source: 'psp-flow/src/events.rs', lines 131:0-131:57
+/-- [psp_flow::generated::machine_gen::events::EscalateToOps]
+    Source: 'psp-flow/src/generated/machine.rs', lines 84:4-86:5
     Visibility: public -/
-structure events.AwaitForcedReversal where
+structure generated.machine_gen.events.EscalateToOps where
+  txn_id : values.TxnId
+
+/-- [psp_flow::values::OpsDecision]
+    Source: 'psp-flow/src/values.rs', lines 224:0-231:1
+    Visibility: public -/
+@[discriminant isize]
+inductive values.OpsDecision where
+| Reverse : values.OpsDecision
+| Retry : values.OpsDecision
+| Fail : values.OpsDecision
+
+/-- [psp_flow::generated::machine_gen::events::AwaitForcedReversal]
+    Source: 'psp-flow/src/generated/machine.rs', lines 92:4-94:5
+    Visibility: public -/
+structure generated.machine_gen.events.AwaitForcedReversal where
   deadline_days : Std.U64
 
-/-- [psp_flow::events::AnyEvent]
-    Source: 'psp-flow/src/events.rs', lines 139:0-155:1
+/-- [psp_flow::generated::machine_gen::events::Init]
+    Source: 'psp-flow/src/generated/machine.rs', lines 100:4-102:5
     Visibility: public -/
-@[discriminant isize]
-inductive events.AnyEvent where
-| Init : events.Init → events.AnyEvent
-| GetPaymentIntent : events.GetPaymentIntent → events.AnyEvent
-| ShowError : events.ShowError → events.AnyEvent
-| CollectMpin : events.CollectMpin → events.AnyEvent
-| Notify : events.Notify → events.AnyEvent
-| AwaitOtp : events.AwaitOtp → events.AnyEvent
-| AwaitApproval : events.AwaitApproval → events.AnyEvent
-| ReqPay : events.ReqPay → events.AnyEvent
-| AwaitCallback : events.AwaitCallback → events.AnyEvent
-| AwaitDeemedResolution : events.AwaitDeemedResolution → events.AnyEvent
-| AwaitForcedReversal : events.AwaitForcedReversal → events.AnyEvent
-| EscalateToOps : events.EscalateToOps → events.AnyEvent
-
-/-- [psp_flow::events::AnyResponse]
-    Source: 'psp-flow/src/events.rs', lines 161:0-175:1
-    Visibility: public -/
-@[discriminant isize]
-inductive events.AnyResponse where
-| Init : values.PayerId → events.AnyResponse
-| Intent : values.RawIntent → events.AnyResponse
-| Mpin : values.Mpin → events.AnyResponse
-| Unit : events.AnyResponse
-| Otp : events.OtpResult → events.AnyResponse
-| Approval : events.ApprovalResult → events.AnyResponse
-| ReqPay : events.ReqPayResponse → events.AnyResponse
-| Callback : events.Callback → events.AnyResponse
-| Resolution : events.Resolution → events.AnyResponse
-| OpsDecision : events.OpsDecision → events.AnyResponse
-
-/-- [psp_flow::machine::AtInit]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 31:0-31:49
-    Visibility: public -/
-structure machine.AtInit where
+structure generated.machine_gen.events.Init where
   id : values.TxnId
 
-/-- [psp_flow::machine::AtGetPaymentIntent]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 32:0-32:59
+/-- [psp_flow::generated::machine_gen::events::AnyEvent]
+    Source: 'psp-flow/src/generated/machine.rs', lines 109:4-122:5
     Visibility: public -/
-structure machine.AtGetPaymentIntent where
-  txn : entity.Txn entity.Initiated
+@[discriminant isize]
+inductive generated.machine_gen.events.AnyEvent where
+| Init :
+  generated.machine_gen.events.Init →
+  generated.machine_gen.events.AnyEvent
+| GetPaymentIntent :
+  generated.machine_gen.events.GetPaymentIntent →
+  generated.machine_gen.events.AnyEvent
+| ShowError :
+  generated.machine_gen.events.ShowError →
+  generated.machine_gen.events.AnyEvent
+| CollectMpin :
+  generated.machine_gen.events.CollectMpin →
+  generated.machine_gen.events.AnyEvent
+| Notify :
+  generated.machine_gen.events.Notify →
+  generated.machine_gen.events.AnyEvent
+| AwaitOtp :
+  generated.machine_gen.events.AwaitOtp →
+  generated.machine_gen.events.AnyEvent
+| AwaitApproval :
+  generated.machine_gen.events.AwaitApproval →
+  generated.machine_gen.events.AnyEvent
+| ReqPay :
+  generated.machine_gen.events.ReqPay →
+  generated.machine_gen.events.AnyEvent
+| AwaitCallback :
+  generated.machine_gen.events.AwaitCallback →
+  generated.machine_gen.events.AnyEvent
+| AwaitDeemedResolution :
+  generated.machine_gen.events.AwaitDeemedResolution →
+  generated.machine_gen.events.AnyEvent
+| EscalateToOps :
+  generated.machine_gen.events.EscalateToOps →
+  generated.machine_gen.events.AnyEvent
+| AwaitForcedReversal :
+  generated.machine_gen.events.AwaitForcedReversal →
+  generated.machine_gen.events.AnyEvent
 
-/-- [psp_flow::machine::AtShowError]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 33:0-33:75
+/-- [psp_flow::generated::machine_gen::events::AnyResponse]
+    Source: 'psp-flow/src/generated/machine.rs', lines 135:4-146:5
     Visibility: public -/
-structure machine.AtShowError where
-  txn : entity.Txn entity.Initiated
+@[discriminant isize]
+inductive generated.machine_gen.events.AnyResponse where
+| PayerId : values.PayerId → generated.machine_gen.events.AnyResponse
+| RawIntent : values.RawIntent → generated.machine_gen.events.AnyResponse
+| Unit : generated.machine_gen.events.AnyResponse
+| Mpin : values.Mpin → generated.machine_gen.events.AnyResponse
+| OtpResult : values.OtpResult → generated.machine_gen.events.AnyResponse
+| ApprovalResult :
+  values.ApprovalResult →
+  generated.machine_gen.events.AnyResponse
+| ReqPayResponse :
+  values.ReqPayResponse →
+  generated.machine_gen.events.AnyResponse
+| Callback : values.Callback → generated.machine_gen.events.AnyResponse
+| Resolution : values.Resolution → generated.machine_gen.events.AnyResponse
+| OpsDecision : values.OpsDecision → generated.machine_gen.events.AnyResponse
+
+/-- [psp_flow::generated::machine_gen::machine::AtInit]
+    Source: 'psp-flow/src/generated/machine.rs', lines 154:4-156:5
+    Visibility: public -/
+structure generated.machine_gen.machine.AtInit where
+  id : values.TxnId
+
+/-- [psp_flow::generated::machine_gen::machine::AtGetPaymentIntent]
+    Source: 'psp-flow/src/generated/machine.rs', lines 159:4-161:5
+    Visibility: public -/
+structure generated.machine_gen.machine.AtGetPaymentIntent where
+  txn : generated.entity.Txn generated.entity.Initiated
+
+/-- [psp_flow::generated::machine_gen::machine::AtShowError]
+    Source: 'psp-flow/src/generated/machine.rs', lines 164:4-167:5
+    Visibility: public -/
+structure generated.machine_gen.machine.AtShowError where
+  txn : generated.entity.Txn generated.entity.Initiated
   reason : values.Reason
 
-/-- [psp_flow::machine::AtCollectMpin]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 34:0-34:80
+/-- [psp_flow::generated::machine_gen::machine::AtCollectMpin]
+    Source: 'psp-flow/src/generated/machine.rs', lines 170:4-172:5
     Visibility: public -/
-structure machine.AtCollectMpin where
-  txn : entity.Txn entity.Initiated
-  intent : values.ValidIntent
+structure generated.machine_gen.machine.AtCollectMpin where
+  txn : generated.entity.Txn generated.entity.Validated
 
-/-- [psp_flow::machine::AtAwaitOtp]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 36:0-36:80
+/-- [psp_flow::generated::machine_gen::machine::AtAwaitOtp]
+    Source: 'psp-flow/src/generated/machine.rs', lines 175:4-178:5
     Visibility: public -/
-structure machine.AtAwaitOtp where
-  txn : entity.Txn entity.Authenticated
+structure generated.machine_gen.machine.AtAwaitOtp where
+  txn : generated.entity.Txn generated.entity.Authenticated
   req : values.PayRequest
 
-/-- [psp_flow::machine::AtAwaitApproval]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 37:0-37:80
+/-- [psp_flow::generated::machine_gen::machine::AtAwaitApproval]
+    Source: 'psp-flow/src/generated/machine.rs', lines 181:4-184:5
     Visibility: public -/
-structure machine.AtAwaitApproval where
-  txn : entity.Txn entity.Authenticated
+structure generated.machine_gen.machine.AtAwaitApproval where
+  txn : generated.entity.Txn generated.entity.Authenticated
   req : values.PayRequest
 
-/-- [psp_flow::machine::AtReqPay]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 38:0-38:80
+/-- [psp_flow::generated::machine_gen::machine::AtReqPay]
+    Source: 'psp-flow/src/generated/machine.rs', lines 187:4-190:5
     Visibility: public -/
-structure machine.AtReqPay where
-  txn : entity.Txn entity.Authenticated
+structure generated.machine_gen.machine.AtReqPay where
+  txn : generated.entity.Txn generated.entity.Authenticated
   req : values.PayRequest
 
-/-- [psp_flow::machine::AtNotifyRejected]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 39:0-39:96
+/-- [psp_flow::generated::machine_gen::machine::AtNotifyRejected]
+    Source: 'psp-flow/src/generated/machine.rs', lines 193:4-197:5
     Visibility: public -/
-structure machine.AtNotifyRejected where
-  txn : entity.Txn entity.Authenticated
+structure generated.machine_gen.machine.AtNotifyRejected where
+  txn : generated.entity.Txn generated.entity.Authenticated
   req : values.PayRequest
   reason : values.Reason
 
-/-- [psp_flow::machine::AtAwaitCallback]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 40:0-40:59
+/-- [psp_flow::generated::machine_gen::machine::AtAwaitCallback]
+    Source: 'psp-flow/src/generated/machine.rs', lines 200:4-202:5
     Visibility: public -/
-structure machine.AtAwaitCallback where
-  txn : entity.Txn entity.Submitted
+structure generated.machine_gen.machine.AtAwaitCallback where
+  txn : generated.entity.Txn generated.entity.Submitted
 
-/-- [psp_flow::machine::AtNotifySuccess]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 41:0-41:92
+/-- [psp_flow::generated::machine_gen::machine::AtNotifySuccess]
+    Source: 'psp-flow/src/generated/machine.rs', lines 205:4-209:5
     Visibility: public -/
-structure machine.AtNotifySuccess where
-  txn : entity.Txn entity.Submitted
+structure generated.machine_gen.machine.AtNotifySuccess where
+  txn : generated.entity.Txn generated.entity.Submitted
   debit_ref : values.Ref
   credit_ref : values.Ref
 
-/-- [psp_flow::machine::AtNotifyFailed]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 42:0-42:75
+/-- [psp_flow::generated::machine_gen::machine::AtNotifyFailed]
+    Source: 'psp-flow/src/generated/machine.rs', lines 212:4-215:5
     Visibility: public -/
-structure machine.AtNotifyFailed where
-  txn : entity.Txn entity.Submitted
+structure generated.machine_gen.machine.AtNotifyFailed where
+  txn : generated.entity.Txn generated.entity.Submitted
   reason : values.Reason
 
-/-- [psp_flow::machine::AtNotifyProcessing]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 43:0-43:59
+/-- [psp_flow::generated::machine_gen::machine::AtNotifyProcessing]
+    Source: 'psp-flow/src/generated/machine.rs', lines 218:4-220:5
     Visibility: public -/
-structure machine.AtNotifyProcessing where
-  txn : entity.Txn entity.Submitted
+structure generated.machine_gen.machine.AtNotifyProcessing where
+  txn : generated.entity.Txn generated.entity.Submitted
 
-/-- [psp_flow::machine::AtAwaitDeemed]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 44:0-44:56
+/-- [psp_flow::generated::machine_gen::machine::AtAwaitDeemed]
+    Source: 'psp-flow/src/generated/machine.rs', lines 223:4-225:5
     Visibility: public -/
-structure machine.AtAwaitDeemed where
-  txn : entity.Txn entity.Deemed
+structure generated.machine_gen.machine.AtAwaitDeemed where
+  txn : generated.entity.Txn generated.entity.Deemed
 
-/-- [psp_flow::machine::AtEscalateToOps]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 46:0-46:79
+/-- [psp_flow::generated::machine_gen::machine::AtEscalateToOps]
+    Source: 'psp-flow/src/generated/machine.rs', lines 228:4-231:5
     Visibility: public -/
-structure machine.AtEscalateToOps where
-  txn : entity.Txn entity.Deemed
+structure generated.machine_gen.machine.AtEscalateToOps where
+  txn : generated.entity.Txn generated.entity.Deemed
   retries_remaining : Std.U8
 
-/-- [psp_flow::machine::AtNotifyConfirmed]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 47:0-47:73
+/-- [psp_flow::generated::machine_gen::machine::AtNotifyConfirmed]
+    Source: 'psp-flow/src/generated/machine.rs', lines 234:4-237:5
     Visibility: public -/
-structure machine.AtNotifyConfirmed where
-  txn : entity.Txn entity.Deemed
+structure generated.machine_gen.machine.AtNotifyConfirmed where
+  txn : generated.entity.Txn generated.entity.Deemed
   credit_ref : values.Ref
 
-/-- [psp_flow::machine::AtNotifyDeemedReversed]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 48:0-48:56
+/-- [psp_flow::generated::machine_gen::machine::AtNotifyDeemedReversed]
+    Source: 'psp-flow/src/generated/machine.rs', lines 240:4-242:5
     Visibility: public -/
-structure machine.AtNotifyDeemedReversed where
-  txn : entity.Txn entity.Deemed
+structure generated.machine_gen.machine.AtNotifyDeemedReversed where
+  txn : generated.entity.Txn generated.entity.Deemed
 
-/-- [psp_flow::machine::AtNotifyReversalStart]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 49:0-49:65
+/-- [psp_flow::generated::machine_gen::machine::AtNotifyReversalStart]
+    Source: 'psp-flow/src/generated/machine.rs', lines 245:4-247:5
     Visibility: public -/
-structure machine.AtNotifyReversalStart where
-  txn : entity.Txn entity.ReversalPending
+structure generated.machine_gen.machine.AtNotifyReversalStart where
+  txn : generated.entity.Txn generated.entity.ReversalPending
 
-/-- [psp_flow::machine::AtAwaitForcedReversal]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 50:0-50:65
+/-- [psp_flow::generated::machine_gen::machine::AtAwaitForcedReversal]
+    Source: 'psp-flow/src/generated/machine.rs', lines 250:4-252:5
     Visibility: public -/
-structure machine.AtAwaitForcedReversal where
-  txn : entity.Txn entity.ReversalPending
+structure generated.machine_gen.machine.AtAwaitForcedReversal where
+  txn : generated.entity.Txn generated.entity.ReversalPending
 
-/-- [psp_flow::machine::AtNotifyReversed]
-    Source: 'psp-flow/src/machine.rs', lines 26:8-26:49; this code is generated from a macro invocation at: 'psp-flow/src/machine.rs', lines 51:0-51:65
+/-- [psp_flow::generated::machine_gen::machine::AtNotifyReversed]
+    Source: 'psp-flow/src/generated/machine.rs', lines 255:4-257:5
     Visibility: public -/
-structure machine.AtNotifyReversed where
-  txn : entity.Txn entity.ReversalPending
+structure generated.machine_gen.machine.AtNotifyReversed where
+  txn : generated.entity.Txn generated.entity.ReversalPending
 
-/-- [psp_flow::machine::PayerPay]
-    Source: 'psp-flow/src/machine.rs', lines 56:0-78:1
+/-- [psp_flow::generated::machine_gen::machine::PayerPay]
+    Source: 'psp-flow/src/generated/machine.rs', lines 261:4-281:5
     Visibility: public -/
 @[discriminant isize]
-inductive machine.PayerPay where
-| AtInit : machine.AtInit → machine.PayerPay
-| AtGetPaymentIntent : machine.AtGetPaymentIntent → machine.PayerPay
-| AtShowError : machine.AtShowError → machine.PayerPay
-| AtCollectMpin : machine.AtCollectMpin → machine.PayerPay
-| AtAwaitOtp : machine.AtAwaitOtp → machine.PayerPay
-| AtAwaitApproval : machine.AtAwaitApproval → machine.PayerPay
-| AtReqPay : machine.AtReqPay → machine.PayerPay
-| AtNotifyRejected : machine.AtNotifyRejected → machine.PayerPay
-| AtAwaitCallback : machine.AtAwaitCallback → machine.PayerPay
-| AtNotifySuccess : machine.AtNotifySuccess → machine.PayerPay
-| AtNotifyFailed : machine.AtNotifyFailed → machine.PayerPay
-| AtNotifyProcessing : machine.AtNotifyProcessing → machine.PayerPay
-| AtAwaitDeemed : machine.AtAwaitDeemed → machine.PayerPay
-| AtEscalateToOps : machine.AtEscalateToOps → machine.PayerPay
-| AtNotifyConfirmed : machine.AtNotifyConfirmed → machine.PayerPay
-| AtNotifyDeemedReversed : machine.AtNotifyDeemedReversed → machine.PayerPay
-| AtNotifyReversalStart : machine.AtNotifyReversalStart → machine.PayerPay
-| AtAwaitForcedReversal : machine.AtAwaitForcedReversal → machine.PayerPay
-| AtNotifyReversed : machine.AtNotifyReversed → machine.PayerPay
+inductive generated.machine_gen.machine.PayerPay where
+| AtInit :
+  generated.machine_gen.machine.AtInit →
+  generated.machine_gen.machine.PayerPay
+| AtGetPaymentIntent :
+  generated.machine_gen.machine.AtGetPaymentIntent →
+  generated.machine_gen.machine.PayerPay
+| AtShowError :
+  generated.machine_gen.machine.AtShowError →
+  generated.machine_gen.machine.PayerPay
+| AtCollectMpin :
+  generated.machine_gen.machine.AtCollectMpin →
+  generated.machine_gen.machine.PayerPay
+| AtAwaitOtp :
+  generated.machine_gen.machine.AtAwaitOtp →
+  generated.machine_gen.machine.PayerPay
+| AtAwaitApproval :
+  generated.machine_gen.machine.AtAwaitApproval →
+  generated.machine_gen.machine.PayerPay
+| AtReqPay :
+  generated.machine_gen.machine.AtReqPay →
+  generated.machine_gen.machine.PayerPay
+| AtNotifyRejected :
+  generated.machine_gen.machine.AtNotifyRejected →
+  generated.machine_gen.machine.PayerPay
+| AtAwaitCallback :
+  generated.machine_gen.machine.AtAwaitCallback →
+  generated.machine_gen.machine.PayerPay
+| AtNotifySuccess :
+  generated.machine_gen.machine.AtNotifySuccess →
+  generated.machine_gen.machine.PayerPay
+| AtNotifyFailed :
+  generated.machine_gen.machine.AtNotifyFailed →
+  generated.machine_gen.machine.PayerPay
+| AtNotifyProcessing :
+  generated.machine_gen.machine.AtNotifyProcessing →
+  generated.machine_gen.machine.PayerPay
+| AtAwaitDeemed :
+  generated.machine_gen.machine.AtAwaitDeemed →
+  generated.machine_gen.machine.PayerPay
+| AtEscalateToOps :
+  generated.machine_gen.machine.AtEscalateToOps →
+  generated.machine_gen.machine.PayerPay
+| AtNotifyConfirmed :
+  generated.machine_gen.machine.AtNotifyConfirmed →
+  generated.machine_gen.machine.PayerPay
+| AtNotifyDeemedReversed :
+  generated.machine_gen.machine.AtNotifyDeemedReversed →
+  generated.machine_gen.machine.PayerPay
+| AtNotifyReversalStart :
+  generated.machine_gen.machine.AtNotifyReversalStart →
+  generated.machine_gen.machine.PayerPay
+| AtAwaitForcedReversal :
+  generated.machine_gen.machine.AtAwaitForcedReversal →
+  generated.machine_gen.machine.PayerPay
+| AtNotifyReversed :
+  generated.machine_gen.machine.AtNotifyReversed →
+  generated.machine_gen.machine.PayerPay
 
 /-- [psp_flow::values::HighValueMode]
-    Source: 'psp-flow/src/values.rs', lines 115:0-123:1
+    Source: 'psp-flow/src/values.rs', lines 143:0-151:1
     Visibility: public -/
 @[discriminant isize]
 inductive values.HighValueMode where
@@ -540,7 +604,7 @@ inductive values.HighValueMode where
 | RequireApproval : values.HighValueMode
 
 /-- [psp_flow::values::DeemedPolicy]
-    Source: 'psp-flow/src/values.rs', lines 100:0-109:1
+    Source: 'psp-flow/src/values.rs', lines 128:0-137:1
     Visibility: public -/
 @[discriminant isize]
 inductive values.DeemedPolicy where
@@ -549,17 +613,39 @@ inductive values.DeemedPolicy where
 | Escalate : values.DeemedPolicy
 
 /-- [psp_flow::values::FlowConfig]
-    Source: 'psp-flow/src/values.rs', lines 131:0-136:1
+    Source: 'psp-flow/src/values.rs', lines 159:0-164:1
     Visibility: public -/
 structure values.FlowConfig where
   deemed_policy : values.DeemedPolicy
   high_value_mode : values.HighValueMode
 
-/-- [psp_flow::machine::Mismatch]
-    Source: 'psp-flow/src/machine.rs', lines 375:0-377:1
+/-- [psp_flow::generated::machine_gen::machine::Mismatch]
+    Source: 'psp-flow/src/generated/machine.rs', lines 695:4-697:5
     Visibility: public -/
 @[discriminant isize]
-inductive machine.Mismatch where
-| ResponseMismatch : machine.Mismatch
+inductive generated.machine_gen.machine.Mismatch where
+| ResponseMismatch : generated.machine_gen.machine.Mismatch
+
+/-- [psp_flow::generated::machine_gen::FlowContext]
+    Source: 'psp-flow/src/generated/machine.rs', lines 703:0-735:1
+    Visibility: public -/
+@[discriminant isize]
+inductive generated.machine_gen.FlowContext where
+| Empty : generated.machine_gen.FlowContext
+| AtShowError : values.Reason → generated.machine_gen.FlowContext
+| AtAwaitOtp : values.PayRequest → generated.machine_gen.FlowContext
+| AtAwaitApproval : values.PayRequest → generated.machine_gen.FlowContext
+| AtReqPay : values.PayRequest → generated.machine_gen.FlowContext
+| AtNotifyRejected :
+  values.PayRequest →
+  values.Reason →
+  generated.machine_gen.FlowContext
+| AtNotifySuccess :
+  values.Ref →
+  values.Ref →
+  generated.machine_gen.FlowContext
+| AtNotifyFailed : values.Reason → generated.machine_gen.FlowContext
+| AtEscalateToOps : Std.U8 → generated.machine_gen.FlowContext
+| AtNotifyConfirmed : values.Ref → generated.machine_gen.FlowContext
 
 end psp_flow

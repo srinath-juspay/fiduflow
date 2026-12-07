@@ -11,3 +11,7 @@ proc-macro = true
 syn = { version = "2", features = ["full", "visit", "visit-mut", "extra-traits"] }
 quote = "1"
 proc-macro2 = "1"
+flow-macro-core = { path = "../flow-macro-core" }
+
+[dev-dependencies]
+driver-framework = { path = "../driver-framework" }

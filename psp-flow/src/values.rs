@@ -83,11 +83,39 @@ pub struct PayRequest {
     pub mpin: Mpin,
 }
 
-/// Rs 1,00,000 per-transaction cap, in paise.
+/// Rs 1,00,000 per-transaction cap, in paise (= 100000 * 100).
 pub const MAX_AMOUNT_PAISE: u64 = 10_000_000;
 
-/// High-value transaction threshold, in paise (Rs 1,00,000).
-pub const HIGH_VALUE_THRESHOLD: u64 = 100_000;
+/// High-value transaction threshold, in paise (Rs 10,000 = 10000 * 100).
+pub const HIGH_VALUE_THRESHOLD: u64 = 1_000_000;
+
+/// Callback timeout in seconds.
+pub const CALLBACK_TIMEOUT_SECS: u64 = 30;
+
+/// Deemed transaction deadline in days.
+pub const DEEMED_DEADLINE_DAYS: u64 = 3;
+
+/// Forced reversal deadline in days.
+pub const FORCED_REVERSAL_DEADLINE_DAYS: u64 = 5;
+
+/// Maximum ops retries.
+pub const MAX_OPS_RETRIES: u8 = 3;
+
+// ============================================================================
+// Pure helper functions for DSL
+// ============================================================================
+
+/// Check if we can still retry (retries_remaining > 0).
+#[inline]
+pub const fn can_retry(retries: u8) -> bool {
+    retries > 0
+}
+
+/// Decrement retries counter (saturating to avoid underflow).
+#[inline]
+pub const fn decr_retry(retries: u8) -> u8 {
+    retries.saturating_sub(1)
+}
 
 // ============================================================================
 // Flow Configuration
@@ -135,6 +163,77 @@ pub struct FlowConfig {
     pub high_value_mode: HighValueMode,
 }
 
+// ============================================================================
+// Event Response Types
+// ============================================================================
+
+/// OTP verification result for high-value transactions.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
+#[cfg_attr(feature = "persist", derive(serde::Serialize, serde::Deserialize))]
+pub enum OtpResult {
+    Valid,
+    Invalid,
+    Timeout,
+}
+
+/// Manual approval result for high-value transactions.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
+#[cfg_attr(feature = "persist", derive(serde::Serialize, serde::Deserialize))]
+pub enum ApprovalResult {
+    Approved,
+    Rejected,
+    Timeout,
+}
+
+/// Response from NPCI ReqPay submission.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
+#[cfg_attr(feature = "persist", derive(serde::Serialize, serde::Deserialize))]
+pub enum ReqPayResponse {
+    Ack,
+    Rejected { reason: Reason },
+}
+
+/// NPCI callback result.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
+#[cfg_attr(feature = "persist", derive(serde::Serialize, serde::Deserialize))]
+pub enum Callback {
+    Success { debit_ref: Ref, credit_ref: Ref },
+    Failed { reason: Reason },
+    Deemed,
+    Timeout,
+}
+
+/// Resolution of a deemed transaction.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
+#[cfg_attr(feature = "persist", derive(serde::Serialize, serde::Deserialize))]
+pub enum Resolution {
+    DeemedSuccess { credit_ref: Ref },
+    DeemedFailed,
+    DeadlineExpired,
+}
+
+/// Ops team decision for escalated transactions.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "runtime", derive(Debug, PartialEq, Eq))]
+#[cfg_attr(feature = "persist", derive(serde::Serialize, serde::Deserialize))]
+pub enum OpsDecision {
+    /// Ops decided to reverse the transaction.
+    Reverse,
+    /// Ops decided to retry/wait for resolution.
+    Retry,
+    /// Ops decided to mark as failed.
+    Fail,
+}
+
+// ============================================================================
+// Pure Functions
+// ============================================================================
+
 /// Pure decision. `Tau(validate_pay_intent(intent))` in the document.
 pub fn validate_pay_intent(payer: PayerId, raw: RawIntent) -> Result<ValidIntent, Reason> {
     if raw.amount.0 == 0 || raw.amount.0 > MAX_AMOUNT_PAISE {
@@ -148,3 +247,5 @@ pub fn validate_pay_intent(payer: PayerId, raw: RawIntent) -> Result<ValidIntent
     }
     Ok(ValidIntent { payee: raw.payee, amount: raw.amount })
 }
+
+// Note: FlowContext is now generated from the DSL in generated/machine.rs

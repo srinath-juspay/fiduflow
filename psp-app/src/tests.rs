@@ -53,7 +53,7 @@ mod driver_tests {
 
         // Deliver Init response (payer ID)
         let result = driver
-            .deliver(txn_id, AnyResponse::Init(payer), &cfg())
+            .deliver(txn_id, AnyResponse::PayerId(payer), &cfg())
             .await
             .unwrap();
 
@@ -79,7 +79,7 @@ mod driver_tests {
 
         // Init with payer
         driver
-            .deliver(txn_id, AnyResponse::Init(payer), &cfg())
+            .deliver(txn_id, AnyResponse::PayerId(payer), &cfg())
             .await
             .unwrap();
 
@@ -89,7 +89,7 @@ mod driver_tests {
             amount: Amount(5000),
         };
         let result = driver
-            .deliver(txn_id, AnyResponse::Intent(raw_intent), &cfg())
+            .deliver(txn_id, AnyResponse::RawIntent(raw_intent), &cfg())
             .await
             .unwrap();
 
@@ -113,7 +113,7 @@ mod driver_tests {
         // Start flow and init
         driver.start(txn_id).await.unwrap();
         driver
-            .deliver(txn_id, AnyResponse::Init(payer), &cfg())
+            .deliver(txn_id, AnyResponse::PayerId(payer), &cfg())
             .await
             .unwrap();
 
@@ -123,7 +123,7 @@ mod driver_tests {
             amount: Amount(5000),
         };
         driver
-            .deliver(txn_id, AnyResponse::Intent(raw_intent), &cfg())
+            .deliver(txn_id, AnyResponse::RawIntent(raw_intent), &cfg())
             .await
             .unwrap();
 
@@ -276,7 +276,7 @@ mod recovery_tests {
 
             // Continue the flow
             let result = driver
-                .deliver(TxnId(1), AnyResponse::Init(PayerId(42)), &cfg())
+                .deliver(TxnId(1), AnyResponse::PayerId(PayerId(42)), &cfg())
                 .await
                 .unwrap();
             match result {
@@ -299,7 +299,7 @@ mod recovery_tests {
             let driver = connect_driver(&db_path).await;
             driver.start(TxnId(1)).await.unwrap();
             driver
-                .deliver(TxnId(1), AnyResponse::Init(PayerId(42)), &cfg())
+                .deliver(TxnId(1), AnyResponse::PayerId(PayerId(42)), &cfg())
                 .await
                 .unwrap();
             // Crash at GetPaymentIntent
@@ -327,7 +327,7 @@ mod recovery_tests {
                 amount: Amount(5000),
             };
             let result = driver
-                .deliver(TxnId(1), AnyResponse::Intent(intent), &cfg())
+                .deliver(TxnId(1), AnyResponse::RawIntent(intent), &cfg())
                 .await
                 .unwrap();
             match result {
@@ -350,7 +350,7 @@ mod recovery_tests {
             let driver = connect_driver(&db_path).await;
             driver.start(TxnId(1)).await.unwrap();
             driver
-                .deliver(TxnId(1), AnyResponse::Init(PayerId(42)), &cfg())
+                .deliver(TxnId(1), AnyResponse::PayerId(PayerId(42)), &cfg())
                 .await
                 .unwrap();
             let intent = RawIntent {
@@ -358,7 +358,7 @@ mod recovery_tests {
                 amount: Amount(5000),
             };
             driver
-                .deliver(TxnId(1), AnyResponse::Intent(intent), &cfg())
+                .deliver(TxnId(1), AnyResponse::RawIntent(intent), &cfg())
                 .await
                 .unwrap();
             // Crash at CollectMpin
@@ -374,8 +374,8 @@ mod recovery_tests {
             match bookmark.unwrap() {
                 PayerPay::AtCollectMpin(w) => {
                     // Verify the intent was preserved
-                    assert_eq!(w.intent.payee.0, 100);
-                    assert_eq!(w.intent.amount.0, 5000);
+                    assert_eq!(w.txn.data.intent.payee.0, 100);
+                    assert_eq!(w.txn.data.intent.amount.0, 5000);
                 }
                 other => panic!("Expected AtCollectMpin, got {:?}", other),
             }
@@ -405,7 +405,7 @@ mod recovery_tests {
             let driver = connect_driver(&db_path).await;
             driver.start(TxnId(1)).await.unwrap();
             driver
-                .deliver(TxnId(1), AnyResponse::Init(PayerId(42)), &cfg())
+                .deliver(TxnId(1), AnyResponse::PayerId(PayerId(42)), &cfg())
                 .await
                 .unwrap();
             // Invalid intent: payee same as payer
@@ -414,7 +414,7 @@ mod recovery_tests {
                 amount: Amount(5000),
             };
             driver
-                .deliver(TxnId(1), AnyResponse::Intent(intent), &cfg())
+                .deliver(TxnId(1), AnyResponse::RawIntent(intent), &cfg())
                 .await
                 .unwrap();
             // Crash at ShowError
@@ -463,14 +463,14 @@ mod recovery_tests {
             // Txn 2: At GetPaymentIntent
             driver.start(TxnId(2)).await.unwrap();
             driver
-                .deliver(TxnId(2), AnyResponse::Init(PayerId(100)), &cfg())
+                .deliver(TxnId(2), AnyResponse::PayerId(PayerId(100)), &cfg())
                 .await
                 .unwrap();
 
             // Txn 3: At CollectMpin
             driver.start(TxnId(3)).await.unwrap();
             driver
-                .deliver(TxnId(3), AnyResponse::Init(PayerId(200)), &cfg())
+                .deliver(TxnId(3), AnyResponse::PayerId(PayerId(200)), &cfg())
                 .await
                 .unwrap();
             let intent = RawIntent {
@@ -478,7 +478,7 @@ mod recovery_tests {
                 amount: Amount(10000),
             };
             driver
-                .deliver(TxnId(3), AnyResponse::Intent(intent), &cfg())
+                .deliver(TxnId(3), AnyResponse::RawIntent(intent), &cfg())
                 .await
                 .unwrap();
 
@@ -506,11 +506,11 @@ mod recovery_tests {
 
             // Continue each transaction
             driver
-                .deliver(TxnId(1), AnyResponse::Init(PayerId(1)), &cfg())
+                .deliver(TxnId(1), AnyResponse::PayerId(PayerId(1)), &cfg())
                 .await
                 .unwrap();
             driver
-                .deliver(TxnId(2), AnyResponse::Intent(RawIntent {
+                .deliver(TxnId(2), AnyResponse::RawIntent(RawIntent {
                     payee: Vpa(101),
                     amount: Amount(1000),
                 }), &cfg())
@@ -546,7 +546,7 @@ mod recovery_tests {
             // Start and complete with error (abandon)
             driver.start(TxnId(1)).await.unwrap();
             driver
-                .deliver(TxnId(1), AnyResponse::Init(PayerId(42)), &cfg())
+                .deliver(TxnId(1), AnyResponse::PayerId(PayerId(42)), &cfg())
                 .await
                 .unwrap();
             let intent = RawIntent {
@@ -554,7 +554,7 @@ mod recovery_tests {
                 amount: Amount(5000),
             };
             driver
-                .deliver(TxnId(1), AnyResponse::Intent(intent), &cfg())
+                .deliver(TxnId(1), AnyResponse::RawIntent(intent), &cfg())
                 .await
                 .unwrap();
             driver
@@ -593,7 +593,7 @@ mod recovery_tests {
             let driver = connect_driver(&db_path).await;
             driver.start(TxnId(1)).await.unwrap();
             driver
-                .deliver(TxnId(1), AnyResponse::Init(PayerId(42)), &cfg())
+                .deliver(TxnId(1), AnyResponse::PayerId(PayerId(42)), &cfg())
                 .await
                 .unwrap();
             let intent = RawIntent {
@@ -601,7 +601,7 @@ mod recovery_tests {
                 amount: Amount(5000),
             };
             driver
-                .deliver(TxnId(1), AnyResponse::Intent(intent), &cfg())
+                .deliver(TxnId(1), AnyResponse::RawIntent(intent), &cfg())
                 .await
                 .unwrap();
             // Crash at CollectMpin

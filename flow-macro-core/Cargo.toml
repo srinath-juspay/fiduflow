@@ -1,0 +1,10 @@
+[package]
+name = "flow-macro-core"
+edition.workspace = true
+version.workspace = true
+description = "Core AST and code generation for flow macros. Used by flow-macro (proc-macro) and flow-gen (binary)."
+
+[dependencies]
+syn = { version = "2", features = ["full", "visit", "visit-mut", "extra-traits", "parsing"] }
+quote = "1"
+proc-macro2 = "1"

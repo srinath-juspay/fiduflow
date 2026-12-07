@@ -414,7 +414,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn test_save_load_context_with_high_value() {
+    async fn test_save_load_context_with_data() {
         let store = setup_test_db().await;
         let id = TxnId(1);
 
@@ -425,21 +425,21 @@ mod tests {
         });
         store.save_entity(id, &entity).await.unwrap();
 
-        // Save context with is_high_value = true
-        let ctx = FlowContext::with_high_value(true);
+        // Save context with error reason
+        let ctx = FlowContext::AtShowError { reason: Reason::InvalidAmount };
         store.save_context(id, &ctx).await.unwrap();
 
         // Load and verify
         let loaded = store.load_context(id).await.unwrap();
-        assert!(loaded.is_high_value);
+        assert_eq!(loaded, ctx);
 
-        // Update context with is_high_value = false
-        let ctx2 = FlowContext::with_high_value(false);
+        // Update context with different variant
+        let ctx2 = FlowContext::AtNotifyFailed { reason: Reason::BankDeclined };
         store.save_context(id, &ctx2).await.unwrap();
 
         // Load and verify update
         let loaded2 = store.load_context(id).await.unwrap();
-        assert!(!loaded2.is_high_value);
+        assert_eq!(loaded2, ctx2);
     }
 
     #[tokio::test]
@@ -450,6 +450,6 @@ mod tests {
         // Load context for non-existent transaction
         let ctx = store.load_context(id).await.unwrap();
         assert_eq!(ctx, FlowContext::default());
-        assert!(!ctx.is_high_value);
+        assert_eq!(ctx, FlowContext::Empty);
     }
 }

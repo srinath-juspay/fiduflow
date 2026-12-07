@@ -48,7 +48,7 @@ impl Flow for PayFlow {
     type Config = FlowConfig;
 
     fn initial(id: TxnId) -> PayerPay {
-        psp_flow::machine::initial(id)
+        psp_flow::initial(id)
     }
 
     fn event(s: &PayerPay) -> AnyEvent {
