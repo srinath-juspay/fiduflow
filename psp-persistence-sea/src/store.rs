@@ -288,7 +288,7 @@ impl FlowStore for SeaFlowStore {
 #[cfg(all(test, feature = "sqlite"))]
 mod tests {
     use super::*;
-    use psp_flow::persist::UserCommand;
+    use psp_flow::GetPaymentIntent;
     use psp_flow::values::*;
     use psp_persistence::entity::InitiatedEntity;
     use psp_persistence::{Actor, Method};
@@ -328,11 +328,11 @@ mod tests {
         });
         store.save_entity(txn_id, &entity).await.unwrap();
 
-        let cmd = UserCommand::GetPaymentIntent { payer: PayerId(42) };
+        let event = GetPaymentIntent { payer: PayerId(42) };
         // Request to user, expects async response
         let message = MessageRecord::request_to_user_async(
-            cmd.event_type(),
-            serde_json::to_value(&cmd).unwrap(),
+            "GetPaymentIntent",
+            serde_json::to_value(&event).unwrap(),
         );
         let inserted = store.insert_message(txn_id, message).await.unwrap();
 

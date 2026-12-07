@@ -16,9 +16,6 @@
 // Hand-written modules
 pub mod values;
 
-#[cfg(feature = "persist")]
-pub mod persist;
-
 // Generated modules
 mod generated {
     // Entity needs access to values
