@@ -1,0 +1,218 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Flow DSL",
+  "scopeName": "source.fdsl",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#flow" },
+    { "include": "#keywords" },
+    { "include": "#message-kinds" },
+    { "include": "#types" },
+    { "include": "#operators" },
+    { "include": "#constants" },
+    { "include": "#identifiers" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.double-slash.fdsl",
+      "match": "//.*$"
+    },
+    "flow": {
+      "begin": "\\b(flow)\\s+([A-Z][a-zA-Z0-9_]*)\\s+(for)\\s+([A-Z][a-zA-Z0-9_]*)\\s*(->)\\s*([A-Z][a-zA-Z0-9_]*)\\s*\\{",
+      "beginCaptures": {
+        "1": { "name": "keyword.declaration.flow.fdsl" },
+        "2": { "name": "entity.name.type.flow.fdsl" },
+        "3": { "name": "keyword.other.for.fdsl" },
+        "4": { "name": "entity.name.type.entity.fdsl" },
+        "5": { "name": "keyword.operator.arrow.fdsl" },
+        "6": { "name": "entity.name.type.terminal.fdsl" }
+      },
+      "end": "\\}",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#sections" },
+        { "include": "#wait-point" },
+        { "include": "#initial-block" },
+        { "include": "#message-line" },
+        { "include": "#resume-block" },
+        { "include": "#match-block" },
+        { "include": "#keywords" },
+        { "include": "#message-kinds" },
+        { "include": "#types" },
+        { "include": "#operators" },
+        { "include": "#constants" },
+        { "include": "#identifiers" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "sections": {
+      "patterns": [
+        {
+          "name": "keyword.other.section.fdsl",
+          "match": "\\b(config|events|wait_points|initial)\\b"
+        }
+      ]
+    },
+    "wait-point": {
+      "match": "\\b(At[A-Z][a-zA-Z0-9_]*)\\s*(@)\\s*([A-Z][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "entity.name.function.waitpoint.fdsl" },
+        "2": { "name": "keyword.operator.at.fdsl" },
+        "3": { "name": "entity.name.type.state.fdsl" }
+      }
+    },
+    "initial-block": {
+      "match": "\\b(initial)\\s+(At[A-Z][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.other.initial.fdsl" },
+        "2": { "name": "entity.name.function.waitpoint.fdsl" }
+      }
+    },
+    "message-line": {
+      "match": "\\b(message)\\s*:\\s*(internal|request_to_user|request_to_user_ack|request_to_system|await_from_system)\\s+([A-Z][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.other.message.fdsl" },
+        "2": { "name": "constant.language.message-kind.fdsl" },
+        "3": { "name": "entity.name.type.event.fdsl" }
+      }
+    },
+    "resume-block": {
+      "begin": "\\b(resume)\\s*\\(",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.resume.fdsl" }
+      },
+      "end": "\\)",
+      "patterns": [
+        {
+          "name": "variable.parameter.fdsl",
+          "match": "[a-z_][a-z0-9_]*"
+        }
+      ]
+    },
+    "match-block": {
+      "begin": "\\b(match)\\b",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.match.fdsl" }
+      },
+      "end": "(?=\\})",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#keywords" },
+        { "include": "#types" },
+        { "include": "#operators" },
+        { "include": "#constants" },
+        { "include": "#identifiers" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.declaration.fdsl",
+          "match": "\\b(flow|for)\\b"
+        },
+        {
+          "name": "keyword.control.fdsl",
+          "match": "\\b(match|if|else|resume|Done|let)\\b"
+        },
+        {
+          "name": "keyword.other.fdsl",
+          "match": "\\b(message|initial|config|events|wait_points|self)\\b"
+        }
+      ]
+    },
+    "message-kinds": {
+      "patterns": [
+        {
+          "name": "constant.language.message-kind.fdsl",
+          "match": "\\b(internal|request_to_user|request_to_user_ack|request_to_system|await_from_system)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.fdsl",
+          "match": "\\b(Option|Result)\\b"
+        },
+        {
+          "name": "entity.name.type.fdsl",
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.fdsl",
+          "match": "\\b(None|Some|Ok|Err|true|false)\\b"
+        },
+        {
+          "name": "constant.numeric.fdsl",
+          "match": "\\b[0-9]+\\b"
+        },
+        {
+          "name": "constant.other.caps.fdsl",
+          "match": "\\b[A-Z][A-Z0-9_]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.transition.fdsl",
+          "match": "<-"
+        },
+        {
+          "name": "keyword.operator.arrow.fdsl",
+          "match": "->"
+        },
+        {
+          "name": "keyword.operator.fat-arrow.fdsl",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.at.fdsl",
+          "match": "@"
+        },
+        {
+          "name": "keyword.operator.plus.fdsl",
+          "match": "\\+"
+        },
+        {
+          "name": "keyword.operator.namespace.fdsl",
+          "match": "::"
+        },
+        {
+          "name": "keyword.operator.colon.fdsl",
+          "match": ":"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.fdsl",
+          "match": "\\b[a-z_][a-z0-9_]*\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.block.fdsl",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.separator.fdsl",
+          "match": "[,;]"
+        },
+        {
+          "name": "punctuation.definition.parameters.fdsl",
+          "match": "[()]"
+        }
+      ]
+    }
+  }
+}

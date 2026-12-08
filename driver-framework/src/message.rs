@@ -240,29 +240,51 @@ impl MessageRecord {
         }
     }
 
-    // === Convenience constructors for common patterns ===
+    // === Convenience constructors matching DSL message kinds ===
 
-    /// Request from ThisSystem to User (ack only).
-    pub fn request_to_user(message_type: impl Into<String>, body: JsonValue) -> Self {
-        Self::request(Actor::ThisSystem, Actor::User, false, message_type, body)
+    /// Internal request (ThisSystem -> ThisSystem, expects async).
+    /// DSL: `message: internal EventName { ... }`
+    pub fn internal(message_type: impl Into<String>, body: JsonValue) -> Self {
+        Self::request(Actor::ThisSystem, Actor::ThisSystem, true, message_type, body)
     }
 
-    /// Request from ThisSystem to User (expects async response).
-    pub fn request_to_user_async(message_type: impl Into<String>, body: JsonValue) -> Self {
+    /// Request to user expecting async response.
+    /// DSL: `message: request_to_user EventName { ... }`
+    pub fn request_to_user(message_type: impl Into<String>, body: JsonValue) -> Self {
         Self::request(Actor::ThisSystem, Actor::User, true, message_type, body)
     }
 
-    /// Request from ThisSystem to ExternalSystem (ack only).
-    pub fn request_to_system(message_type: impl Into<String>, body: JsonValue) -> Self {
-        Self::request(Actor::ThisSystem, Actor::ExternalSystem, false, message_type, body)
+    /// Request to user expecting ack only.
+    /// DSL: `message: request_to_user_ack EventName { ... }`
+    pub fn request_to_user_ack(message_type: impl Into<String>, body: JsonValue) -> Self {
+        Self::request(Actor::ThisSystem, Actor::User, false, message_type, body)
     }
 
-    /// Request from ThisSystem to ExternalSystem (expects async response).
-    pub fn request_to_system_async(message_type: impl Into<String>, body: JsonValue) -> Self {
+    /// Request to external system (expects async callback).
+    /// DSL: `message: request_to_system EventName { ... }`
+    pub fn request_to_system(message_type: impl Into<String>, body: JsonValue) -> Self {
         Self::request(Actor::ThisSystem, Actor::ExternalSystem, true, message_type, body)
     }
 
-    /// AsyncResponse from ExternalSystem to ThisSystem.
+    /// Awaiting async callback from external system.
+    /// DSL: `message: await_from_system EventName { ... }`
+    pub fn await_from_system(message_type: impl Into<String>, body: JsonValue) -> Self {
+        Self {
+            id: None,
+            source: Actor::ExternalSystem,
+            target: Actor::ThisSystem,
+            method: Method::AsyncResponse,
+            in_response_to: None,
+            expects_async: false,
+            message_type: message_type.into(),
+            message_body: body,
+            status: MessageStatus::Pending,
+        }
+    }
+
+    // === Other convenience constructors ===
+
+    /// AsyncResponse from ExternalSystem to ThisSystem (with correlation).
     pub fn async_response_from_system(
         in_response_to: impl Into<String>,
         message_type: impl Into<String>,
@@ -271,7 +293,7 @@ impl MessageRecord {
         Self::async_response(Actor::ExternalSystem, Actor::ThisSystem, in_response_to, message_type, body)
     }
 
-    /// AsyncResponse from User to ThisSystem.
+    /// AsyncResponse from User to ThisSystem (with correlation).
     pub fn async_response_from_user(
         in_response_to: impl Into<String>,
         message_type: impl Into<String>,

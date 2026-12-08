@@ -20,8 +20,8 @@ echo "Building flow-gen..."
 echo ""
 echo "Generating code from DSL files..."
 ./target/release/flow-gen \
-    --entity psp-flow/dsl/entity.dsl \
-    --flow psp-flow/dsl/flow.dsl \
+    --entity psp-flow/dsl/entity.edsl \
+    --flow psp-flow/dsl/flow.fdsl \
     --out psp-flow/src/generated
 
 echo ""

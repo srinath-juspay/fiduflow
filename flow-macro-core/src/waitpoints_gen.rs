@@ -849,7 +849,7 @@ fn generate_persist(def: &FlowDef) -> TokenStream {
         pub mod persist {
             use super::*;
             use super::machine::*;
-            use driver_framework::{MessageRecord, Actor, Method, MessageStatus, ReconstructError};
+            use driver_framework::{MessageRecord, MessageStatus, ReconstructError};
 
             #message_type_fn
             #decompose_fn
@@ -903,29 +903,14 @@ fn generate_decompose(def: &FlowDef) -> TokenStream {
         let wp_name = &initial.name;
         let event_name = &initial.event.name;
         let event_name_str = event_name.to_string();
-
-        let (source, target, method, expects_async) = message_kind_to_actors(&initial.event.message_kind);
+        let builder = message_kind_to_builder(&initial.event.message_kind);
 
         arms.push(quote! {
-            #flow_name::#wp_name(w) => {
-                // Initial state uses Uninitialized entity snapshot
-                let entity = EntitySnapshot::Uninitialized(UninitializedSnapshot { id: w.id });
-                let ctx = FlowContext::default();
-                // Use the event() method to get the event struct, then serialize it
-                let event = w.event();
-                let message = MessageRecord {
-                    id: None,
-                    source: #source,
-                    target: #target,
-                    method: #method,
-                    in_response_to: None,
-                    expects_async: #expects_async,
-                    message_type: #event_name_str.to_string(),
-                    message_body: serde_json::to_value(&event).unwrap_or_default(),
-                    status: MessageStatus::Pending,
-                };
-                (entity, ctx, message)
-            }
+            #flow_name::#wp_name(w) => (
+                EntitySnapshot::Uninitialized(UninitializedSnapshot { id: w.id }),
+                FlowContext::default(),
+                MessageRecord::#builder(#event_name_str, serde_json::to_value(&w.event()).unwrap_or_default()),
+            )
         });
     }
 
@@ -934,8 +919,7 @@ fn generate_decompose(def: &FlowDef) -> TokenStream {
         let wp_name = &wp.name;
         let event_name = &wp.event.event_name;
         let event_name_str = event_name.to_string();
-
-        let (source, target, method, expects_async) = message_kind_to_actors(&wp.event.message_kind);
+        let builder = message_kind_to_builder(&wp.event.message_kind);
 
         // Build FlowContext
         let ctx_expr = if wp.extras.is_empty() {
@@ -949,24 +933,11 @@ fn generate_decompose(def: &FlowDef) -> TokenStream {
         };
 
         arms.push(quote! {
-            #flow_name::#wp_name(w) => {
-                let entity = w.txn.to_snapshot();
-                let ctx = #ctx_expr;
-                // Use the event() method to get the event struct, then serialize it
-                let event = w.event();
-                let message = MessageRecord {
-                    id: None,
-                    source: #source,
-                    target: #target,
-                    method: #method,
-                    in_response_to: None,
-                    expects_async: #expects_async,
-                    message_type: #event_name_str.to_string(),
-                    message_body: serde_json::to_value(&event).unwrap_or_default(),
-                    status: MessageStatus::Pending,
-                };
-                (entity, ctx, message)
-            }
+            #flow_name::#wp_name(w) => (
+                w.txn.to_snapshot(),
+                #ctx_expr,
+                MessageRecord::#builder(#event_name_str, serde_json::to_value(&w.event()).unwrap_or_default()),
+            )
         });
     }
 
@@ -980,42 +951,18 @@ fn generate_decompose(def: &FlowDef) -> TokenStream {
     }
 }
 
-/// Convert MessageKind to (source, target, method, expects_async) token streams.
-fn message_kind_to_actors(kind: &crate::waitpoints_ast::MessageKind) -> (TokenStream, TokenStream, TokenStream, bool) {
+/// Convert MessageKind to the MessageRecord builder method name.
+fn message_kind_to_builder(kind: &crate::waitpoints_ast::MessageKind) -> syn::Ident {
     use crate::waitpoints_ast::MessageKind;
 
-    match kind {
-        MessageKind::RequestToUser => (
-            quote! { Actor::ThisSystem },
-            quote! { Actor::User },
-            quote! { Method::Request },
-            true,
-        ),
-        MessageKind::RequestToUserAck => (
-            quote! { Actor::ThisSystem },
-            quote! { Actor::User },
-            quote! { Method::Request },
-            false,
-        ),
-        MessageKind::RequestToSystem => (
-            quote! { Actor::ThisSystem },
-            quote! { Actor::ExternalSystem },
-            quote! { Method::Request },
-            true,
-        ),
-        MessageKind::AwaitFromSystem => (
-            quote! { Actor::ExternalSystem },
-            quote! { Actor::ThisSystem },
-            quote! { Method::AsyncResponse },
-            false,
-        ),
-        MessageKind::Internal => (
-            quote! { Actor::ThisSystem },
-            quote! { Actor::ThisSystem },
-            quote! { Method::Request },
-            true,
-        ),
-    }
+    let name = match kind {
+        MessageKind::Internal => "internal",
+        MessageKind::RequestToUser => "request_to_user",
+        MessageKind::RequestToUserAck => "request_to_user_ack",
+        MessageKind::RequestToSystem => "request_to_system",
+        MessageKind::AwaitFromSystem => "await_from_system",
+    };
+    syn::Ident::new(name, proc_macro2::Span::call_site())
 }
 
 /// Generate the reconstruct function.
