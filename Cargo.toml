@@ -1,8 +1,6 @@
 [workspace]
 resolver = "2"
 members = ["psp-flow", "driver-framework", "psp-app", "flow-macro", "flow-macro-core", "flow-gen", "psp-persistence", "psp-persistence-sea"]
-exclude = ["psp-flow-dsl"]
-# psp-flow-dsl excluded temporarily - macro needs update for config parameter
 # store-framework excluded - uses rusqlite which conflicts with sea-orm's sqlx
 
 [workspace.package]
