@@ -23,7 +23,7 @@ pub use driver_framework::{
 
 // Re-export the persistence layer types
 pub use psp_persistence::{
-    decompose, reconstruct, EntitySnapshot, FlowContext, MessageRecord, MessageStatus, Segment,
+    decompose, reconstruct, EntitySnapshot, FlowContext, MessageRecord, MessageStatus,
 };
 
 // Re-export the SeaORM store

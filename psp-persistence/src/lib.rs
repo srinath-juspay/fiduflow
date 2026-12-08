@@ -14,7 +14,7 @@ pub mod message_data;
 pub mod reconstruct;
 pub mod store;
 
-pub use context::{ContextData, FlowContext, Segment};
+pub use context::{ContextData, FlowContext};
 pub use decompose::decompose;
 pub use entity::EntitySnapshot;
 pub use message_data::{Actor, MessageRecord, MessageStatus, Method};

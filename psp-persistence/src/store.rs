@@ -3,7 +3,7 @@
 //! This trait defines the async interface that database implementations must provide.
 //! It is deliberately backend-agnostic to allow different implementations (SeaORM, SQLx, etc).
 
-use crate::context::{FlowContext, Segment};
+use crate::context::FlowContext;
 use crate::entity::EntitySnapshot;
 use crate::message_data::{MessageRecord, MessageStatus};
 use psp_flow::values::TxnId;
@@ -86,10 +86,13 @@ pub trait FlowStore: Send + Sync {
 
     // ---- Query operations ----
 
-    /// Find all transactions currently in a specific segment.
+    /// Find all transactions currently in a specific state.
+    ///
+    /// The state string should match the entity's `state_name()` output
+    /// (e.g., "Initiated", "Validated", "Deemed").
     fn find_by_state(
         &self,
-        state: Segment,
+        state: &str,
     ) -> impl Future<Output = Result<Vec<TxnId>, Self::Error>> + Send;
 }
 

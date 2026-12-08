@@ -7,7 +7,7 @@ use crate::conversions::{
 use crate::models::{events, flow_context, upi_txn};
 use chrono::Utc;
 use psp_flow::values::TxnId;
-use psp_persistence::context::{FlowContext, Segment};
+use psp_persistence::context::FlowContext;
 use psp_persistence::entity::EntitySnapshot;
 use psp_persistence::{MessageRecord, MessageStatus};
 use psp_persistence::store::FlowStore;
@@ -275,9 +275,9 @@ impl FlowStore for SeaFlowStore {
         Ok(models.iter().map(|m| TxnId(m.id as u64)).collect())
     }
 
-    async fn find_by_state(&self, state: Segment) -> Result<Vec<TxnId>, Self::Error> {
+    async fn find_by_state(&self, state: &str) -> Result<Vec<TxnId>, Self::Error> {
         let models = upi_txn::Entity::find()
-            .filter(upi_txn::Column::State.eq(state.as_str()))
+            .filter(upi_txn::Column::State.eq(state))
             .all(&self.db)
             .await?;
 
@@ -330,7 +330,7 @@ mod tests {
 
         let event = GetPaymentIntent { payer: PayerId(42) };
         // Request to user, expects async response
-        let message = MessageRecord::request_to_user_async(
+        let message = MessageRecord::request_to_user(
             "GetPaymentIntent",
             serde_json::to_value(&event).unwrap(),
         );
@@ -361,10 +361,10 @@ mod tests {
         });
         store.save_entity(txn_id, &entity).await.unwrap();
 
-        let cmd = UserCommand::GetPaymentIntent { payer: PayerId(42) };
-        let message = MessageRecord::request_to_user_async(
-            cmd.event_type(),
-            serde_json::to_value(&cmd).unwrap(),
+        let event = GetPaymentIntent { payer: PayerId(42) };
+        let message = MessageRecord::request_to_user(
+            "GetPaymentIntent",
+            serde_json::to_value(&event).unwrap(),
         );
         let inserted = store.insert_message(txn_id, message).await.unwrap();
         let message_id = inserted.id();
