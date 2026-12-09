@@ -2,7 +2,13 @@
 name = "driver-framework"
 edition.workspace = true
 version.workspace = true
-description = "Domain-agnostic flow runtime: the Flow abstraction, the Persist contract, and the Driver that saves before every wait and loads on every response."
+description = "Domain-agnostic flow runtime: the Flow abstraction and the machine model."
+
+[features]
+default = []
+# Persistence support: generic EventData with JSON storage
+persist = ["dep:serde", "dep:serde_json"]
 
 [dependencies]
-store-framework = { path = "../store-framework", default-features = false }
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }

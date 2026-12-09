@@ -1,0 +1,16 @@
+[package]
+name = "flow-gen"
+edition.workspace = true
+version.workspace = true
+description = "Code generator for flow DSL files. Reads .dsl files and generates Rust code."
+
+[[bin]]
+name = "flow-gen"
+path = "src/main.rs"
+
+[dependencies]
+flow-macro-core = { path = "../flow-macro-core" }
+syn = { version = "2", features = ["full", "parsing"] }
+quote = "1"
+proc-macro2 = "1"
+clap = { version = "4", features = ["derive"] }

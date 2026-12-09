@@ -1,0 +1,41 @@
+{
+  "name": "fiduflow-dsl",
+  "displayName": "FiduFlow DSL",
+  "description": "Syntax highlighting for FiduFlow Entity DSL (.edsl) and Flow DSL (.fdsl)",
+  "version": "0.1.0",
+  "publisher": "fiduflow",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "edsl",
+        "aliases": ["Entity DSL", "edsl"],
+        "extensions": [".edsl"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "fdsl",
+        "aliases": ["Flow DSL", "fdsl"],
+        "extensions": [".fdsl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "edsl",
+        "scopeName": "source.edsl",
+        "path": "./syntaxes/edsl.tmLanguage.json"
+      },
+      {
+        "language": "fdsl",
+        "scopeName": "source.fdsl",
+        "path": "./syntaxes/fdsl.tmLanguage.json"
+      }
+    ]
+  }
+}
